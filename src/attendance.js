@@ -258,8 +258,11 @@ function printSlip(i) {
   const paper = document.createElement('section')
   paper.id = 'payPrint'
   paper.innerHTML = '<h1>Draft payslip</h1>' + $('editor').innerHTML
-  for (const input of paper.querySelectorAll('input'))
-    input.replaceWith(money(+d[input.name]))
+  for (const input of paper.querySelectorAll('input')) {
+    const amount = document.createElement('strong')
+    amount.textContent = money(+d[input.name])
+    input.replaceWith(amount)
+  }
   paper.querySelector('button')?.remove()
   document.body.append(paper)
   try {

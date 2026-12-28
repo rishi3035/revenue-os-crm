@@ -407,6 +407,12 @@ button.plain.staffLabel {
   }
 }
 @media print {
+  body:has(#payPrint) {
+    min-height: 0;
+    height: auto;
+    margin: 0;
+    padding: 0;
+  }
   body:has(#payPrint) > :not(#payPrint),
   body:has(#payPrint)::before,
   body:has(#payPrint)::after,
@@ -417,11 +423,18 @@ button.plain.staffLabel {
     display: block;
     color: #161616;
     font-size: 15px;
-    margin: 30px;
+    padding: 34px;
+    margin: 0;
+  }
+  #payPrint .grid {
+    display: block;
+    margin: 0;
   }
   #payPrint label {
-    display: block;
-    margin: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    margin: 18px 0;
   }
   #payPrint .line,
   #payPrint .slipHead {
