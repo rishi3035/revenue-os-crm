@@ -399,11 +399,11 @@ function dashboard() {
         ? `${met} of ${reps.length} employees reached today's call target. ${ls.filter(late).length} callbacks are overdue.`
         : `${calls.length} of ${target()} calls logged today. ${ls.filter(late).length} overdue callbacks and ${ls.filter(dueNow).length} due by tonight.`
   const selectedCalls = rangeCalls()
-  const top = `<div class="heroTitle"><div class="intro"><div class="row introLine"><div class="datePill"><i></i>${dayOf(today(), { weekday: 'long', month: 'long', day: 'numeric' })} · ${roles[role]}</div>${presenceSummary()}</div>
+  const top = `<div class="heroTitle"><div class="intro"><div class="row introLine"><div class="datePill"><i></i>${dayOf(today(), { weekday: 'long', month: 'long', day: 'numeric' })} · ${roles[role]}</div>${role === 2 ? presenceSummary() : ''}</div>
  <h1>Good ${greeting}, ${profileName().split(' ')[0]}</h1><p>${overall}</p></div>
  <div class="heroControls">${scope()}${rangeSelect()}${action('sliders-horizontal', filterText, 'chooseFilters()')}${logButton()}</div></div>
  ${activeFilters.length ? `<div class="row filters"><b>${esc(activeFilters.join(' · '))}</b>${linkTo('Clear filters', 'resetFilters();draw()')}${region || channel ? '<small>Location and partner filters include related calls.</small>' : ''}</div>` : ''}
- ${periodSummary(selectedCalls)}<div class="heroPanels">${bookedChart()}${monthPace(wins, goal)}${nextAgenda()}</div>`
+ ${role === 2 ? '' : dayPriorities(ls)}${periodSummary(selectedCalls)}<div class="heroPanels">${bookedChart()}${monthPace(wins, goal)}${role === 2 ? executiveBrief(ls) : nextAgenda()}</div>`
   const changeText =
     (change === 0
       ? 'No change'
@@ -467,15 +467,20 @@ function dashboard() {
     `<div class="row sectionTitle"><h2>Live pipeline</h2><small>Current stages and callbacks</small></div>` +
     liveMetrics(ls) +
     `<div class="grid">${byStage(ls)}${byPlan(ls)}</div><div class="grid">${byArea(ls.filter(active))}${panel('Pipeline health', health(ls), '<small>Current leads</small>')}</div>`
+  if (role === 2)
+    return (
+      top +
+      `<div class="detailStack">
+  <details><summary>Monthly results by employee and department · ${mon(month)}</summary>${report}</details>
+  <details><summary>Pipeline breakdown and callbacks</summary>${liveSection + urgent(ls)}</details>
+  <details><summary>Recent calls and employee activity</summary>${recentPanel(selectedCalls)}</details></div>`
+    )
   return (
     top +
     recentPanel(selectedCalls) +
-    (role === 2
-      ? report + liveSection + urgent(ls)
-      : (role ? dailyRows(dayCalls(), ls) : '') +
-        urgent(ls) +
-        liveSection +
-        report)
+    (role ? dailyRows(dayCalls(), ls) : '') +
+    liveSection +
+    report
   )
 }
 function monthlyActivity() {

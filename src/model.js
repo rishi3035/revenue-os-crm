@@ -315,7 +315,8 @@ function seed(from = 0, list = [], logs = []) {
     rosterSize: people.length,
   }
 }
-function enter(r, id = 0) {
+function enter(r, id = 0, explicit = false) {
+  stopSession()
   profileId = id
   role = r
   trendRange = 0
@@ -360,7 +361,7 @@ function enter(r, id = 0) {
   mode = role ? 'team' : 'week'
   resetFilters()
   if (role === 1) dept = profileId
-  enterAttendance()
+  enterAttendance(explicit)
   if (firstVisit) save()
   navigate(r === 0 ? 4 : 0)
 }
@@ -372,6 +373,7 @@ function navigate(i) {
   logPage = 0
   callFilter = 0
   page = i
+  if (i === 8) fetchMonth(key(staffMonth))
   if (page === 5) planFilter = -1
   if (page === 1) boardMode = 0
   segmentFilter = ''

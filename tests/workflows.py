@@ -25,6 +25,7 @@ with sync_playwright() as p:
     for product in [0, 1]:
         t.evaluate(f'login({product})')
         t.locator('[data-role="0"][data-person="0"]').click()
+        hit("Check in")
         check("staffRecord(0,today()).start && Object.keys(ledger.days[today()]).length===1")
         hit('Attendance')
         check("!document.body.innerText.includes('Payroll') && document.querySelectorAll('tbody tr').length===2")
@@ -41,6 +42,7 @@ with sync_playwright() as p:
         t.locator('#callChoices button').first.click()
         t.select_option('#editor [name=out]', '3' if product else '8')
         t.fill('#editor [name=note]', 'Send the outline <today> & confirm terms.')
+        t.locator('.moreCall summary').click()
         t.fill('#editor [name=next]', 'Confirm the time')
         hit('Tomorrow')
         check("editor.elements.stage.value===(h?'2':'8') && callSummary.innerText.includes('Callback')")

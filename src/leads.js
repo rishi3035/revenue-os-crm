@@ -42,6 +42,11 @@ function error(t) {
   $('err').scrollIntoView()
 }
 function move(l, s) {
+  if (l.stage !== s)
+    l.changes = [
+      ...(l.changes || []),
+      { time: now(), from: l.stage, to: s, by: profileName() },
+    ]
   if (isWonStage(s)) {
     if (!isWonStage(l.stage) || !l.won) l.won = today()
   } else l.won = ''
@@ -51,6 +56,10 @@ function move(l, s) {
   if (l.owner < 0 && role === 0 && (s || l.verified)) l.owner = profileId
 }
 function detail(id, destination) {
+  if (id >= 0 && destination === undefined) return leadSummary(id)
+  return editLead(id, destination)
+}
+function editLead(id, destination) {
   let fresh = id < 0,
     l = fresh
       ? {
@@ -60,20 +69,10 @@ function detail(id, destination) {
           partner: 'Direct',
           plan: h ? 0 : 2,
         }
-      : db.list[id],
-    history = fresh
-      ? ''
-      : callPreview(l, true) +
-        (l.legacyPilot
-          ? '<small>Previously recorded as Pilot live. The original booking date is preserved.</small>'
-          : '')
-  let upcoming = events().filter((e) => e.lead === id && !ended(e))
-  if (upcoming.length)
-    history +=
-      '<div class="leadEvents">' + upcoming.map(agendaEntry).join('') + '</div>'
+      : db.list[id]
   openForm(
     fresh ? 'Add ' + (h ? 'lead' : 'college') : l.name,
-    `${fresh ? '<p>New leads start in the shared pool.</p>' : (role === 2 ? '' : logAction(id) + meetLink(id)) + history}${field('name', h ? 'Company' : 'College / University', l.name, 'text', 'required pattern=".*\\S.*"')}<div class="grid">${
+    `${fresh ? '<p>New leads start in the shared pool.</p>' : btn('View summary', 'detail(' + id + ')', 'ghost')}${field('name', h ? 'Company' : 'College / University', l.name, 'text', 'required pattern=".*\\S.*"')}<div class="grid">${
       field('area', h ? 'Segment' : 'City / district', l.area) +
       field('extra', h ? 'Website' : 'State', l.extra) +
       field('info', h ? 'Technology stack' : 'Tier / affiliation', l.info) +

@@ -4326,9 +4326,979 @@ button.plain.staffLabel {
     max-width: 160px;
   }
 }
+/* Solid working surfaces. The warm accent and the existing chart motion stay consistent. */
+body.dark {
+  --bg: #141416;
+  --solid: #232326;
+  --glass: #212124;
+  --stroke: #414146;
+  --rim: #36363c;
+  --ink: #faf9f7;
+  --text: #c6c5c9;
+  --rail: #39393f;
+  --p: #3d2e29;
+  --elevated: #2c2c31;
+  --line: #ffad82;
+  --a: #ffb78f;
+  --success: #8de2ba;
+  --danger: #ffa498;
+  font-size: 15px;
+}
+body.work:before,
+body.work:after {
+  display: none;
+}
+body.work #root {
+  padding: 0;
+}
+body.work .appShell {
+  display: grid;
+  grid-template-columns: 208px minmax(0, 1fr);
+  max-width: 1920px;
+  gap: 0;
+}
+.sidePanel {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #1c1c1f;
+  border-right: 1px solid #343438;
+  padding: 22px 13px 16px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.sidePanel .identity {
+  margin: 0 4px 12px;
+  gap: 11px;
+}
+.sidePanel .identity > svg {
+  margin-left: auto;
+  color: var(--text);
+}
+.sidePanel .identity small {
+  font-size: 13px;
+}
+.sidePanel nav.pills {
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  gap: 3px;
+}
+.sidePanel .pills > small {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 550;
+  color: #aaa9b1;
+  padding: 19px 12px 6px;
+}
+.sidePanel .pills .tab {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  font-size: 15px;
+  font-weight: 440;
+  color: #dddbe0;
+}
+.sidePanel .pills .tab.active,
+.sidePanel .pills .tab:hover {
+  color: #ffbc98;
+}
+.sidePanel .tab:not(.active):hover {
+  background: #29292d;
+}
+.sidePanel .slider {
+  top: 0;
+  bottom: auto;
+  left: 0;
+  right: 0;
+  border-radius: 10px;
+  background: #49352d;
+  border: 1px solid #654536;
+}
+.navBadge {
+  background: #573832;
+  color: #ffc0aa;
+  font-size: 12px;
+  min-width: 23px;
+  padding: 1px 5px;
+  border-radius: 7px;
+}
+.sideProfile {
+  margin-top: auto;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 9px;
+  font-size: 14px;
+  padding: 12px 7px;
+  white-space: normal;
+  background: none;
+  border: 0;
+}
+.sideProfile .avatar {
+  margin: 0;
+  flex-shrink: 0;
+}
+.sideProfile small {
+  display: block;
+  font-weight: 400;
+}
+.sideProfile > svg {
+  margin-left: auto;
+}
+.workArea {
+  min-width: 0;
+  padding: 0 clamp(16px, 2vw, 35px) 15px;
+}
+.workArea header.topbar {
+  min-height: 73px;
+  padding: 10px 0;
+  border-radius: 0;
+  border-width: 0 0 1px;
+  background: var(--bg);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-size: 14px;
+}
+.crumb b {
+  color: var(--ink);
+  font-weight: 500;
+}
+.workArea .tools {
+  gap: 9px;
+}
+.workArea .tools button:not(.profileButton, .icon) {
+  width: auto;
+  min-height: 38px;
+  padding: 8px 12px;
+  font-size: 14px;
+  border-radius: 11px;
+}
+.workArea .tools .reviewButton,
+.workArea .myClock {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.workArea .myClock {
+  color: var(--success);
+  background: #1d312a;
+}
+.attention,
+.workArea button.attention {
+  color: #ffc78d;
+}
+.workArea .tools .newBtn {
+  white-space: nowrap;
+}
+.workArea #content {
+  margin-top: 24px;
+}
+body.work p,
+.work .box p,
+.work td,
+.work th,
+.work .header,
+.work select,
+.work input,
+.work textarea,
+.work
+  button:not(
+    .icon,
+    .profileButton,
+    .plain,
+    .tab,
+    .evBody,
+    .slot,
+    .calHead,
+    .later,
+    .summaryStage,
+    .accountMetric,
+    .stageRow,
+    .delta
+  ) {
+  font-size: 14px;
+}
+body.work small,
+.work .box small,
+.work label,
+.work .datePill,
+.work .periodSummary small,
+.work .introLine button,
+.work .card small,
+.work .accountCard .plain small,
+.work .queueRow small,
+.work .staffTable td {
+  font-size: 13px;
+  line-height: 1.4;
+}
+.work .card .plain b,
+.work td button.plain,
+.work .queueRow b {
+  font-size: 15px;
+}
+.work .badge {
+  font-size: 12.5px;
+}
+.work .box,
+.work .upnext,
+.work .calendar,
+body .popover {
+  backdrop-filter: none;
+}
+.work .heroTitle h1,
+.work .pageTitle h1 {
+  font-size: clamp(28px, 2.45vw, 41px);
+  font-weight: 530;
+  letter-spacing: -0.035em;
+}
+.work .heroTitle {
+  align-items: flex-end;
+}
+.work .box h2 {
+  font-size: 18px;
+}
+.work .metrics .box p,
+.work .heroControls select,
+.work .pageTitle p,
+.work .intro p {
+  font-size: 14px;
+}
+.work .heroControls {
+  justify-content: flex-end;
+}
+.work .heroPanels {
+  min-height: 457px;
+  grid-template-columns: minmax(0, 1.8fr) minmax(320px, 1fr);
+}
+.work .heroPanels .pace {
+  gap: 3px;
+}
+.work .periodSummary {
+  padding: 14px 16px;
+}
+.work .periodSummary button.plain {
+  padding-left: 14px;
+  gap: 9px;
+}
+.work .mixLabels button {
+  font-size: 13px;
+}
+.work .periodSummary strong {
+  font-size: 23px;
+}
+.work .yLabels span,
+.work .xLabels span,
+.work .paceAxis span {
+  font-size: 12px;
+  color: var(--text);
+}
+.priorities .row {
+  gap: 12px;
+}
+.priorities .row button {
+  background: #41312a;
+  color: var(--a);
+  border-color: #674935;
+}
+.priorityList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.priorityItem {
+  background: #2b2b2f;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  padding: 13px;
+  gap: 7px;
+  min-width: 0;
+}
+.priorityItem .grow {
+  min-width: 0;
+}
+.priorityItem :is(b, small) {
+  display: block;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.priorityItem b {
+  font-weight: 550;
+  margin: 3px 0;
+  font-size: 16px;
+}
+.priorityItem .icon {
+  background: #47332a;
+  color: #ffbd96;
+}
+.attentionBox .row {
+  margin-bottom: 7px;
+}
+.attentionBox button {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid var(--stroke);
+  padding: 12px 0;
+  text-align: left;
+  justify-content: flex-start;
+  background: none;
+  font-weight: 400;
+}
+.attentionBox button:hover {
+  color: var(--a);
+}
+.attentionBox button > span {
+  margin-right: auto;
+}
+.attentionBox button b {
+  font-size: 16px;
+  font-weight: 550;
+}
+.detailStack > details {
+  border: 1px solid var(--stroke);
+  background: var(--glass);
+  margin-bottom: 10px;
+  border-radius: 15px;
+  padding: 0 18px;
+}
+.detailStack > details > summary {
+  padding: 18px 0;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.detailStack > details > summary::marker {
+  color: var(--a);
+}
+.work .board .lane {
+  background: color-mix(in srgb, var(--tone) 6%, #1b1b1f);
+  border-color: color-mix(in srgb, var(--tone) 24%, #1b1b1f);
+  border-top: 3px solid var(--tone);
+  flex: 0 0 max(264px, calc((100% - 36px) / 4));
+  max-height: max(480px, calc(100dvh - 370px));
+}
+.work .board .lane h3 {
+  color: var(--tone);
+  font-size: 15px;
+}
+.work .board .lane.over {
+  outline: 2px dashed var(--tone);
+  outline-offset: -3px;
+}
+.work .board .card {
+  background: color-mix(in srgb, var(--tone) 7%, #222226);
+  border-color: color-mix(in srgb, var(--tone) 24%, #25252a);
+  border-left: 3px solid var(--tone);
+}
+.work .board .card:hover {
+  border-color: var(--tone);
+}
+.work #steps .summaryStage {
+  border-top: 2px solid var(--tone);
+  flex-basis: 163px;
+  font-size: 13px;
+}
+.work .summaryStage > span {
+  color: var(--tone);
+}
+.work button.plain.callPreview {
+  font-size: 14px;
+  background: #1c1c20;
+}
+.work .card .stagePick {
+  font-size: 13px;
+}
+.work .summaryDialog {
+  width: min(610px, 95vw);
+  padding-top: 0;
+}
+.summaryDialog > .row,
+.leadActions {
+  position: sticky;
+  background: var(--solid);
+  z-index: 3;
+}
+.summaryDialog > .row {
+  top: 0;
+  padding: 17px 0 10px;
+}
+.leadActions {
+  top: 66px;
+  margin: 0 0 16px;
+  padding: 10px 0 14px;
+  border-bottom: 1px solid var(--stroke);
+}
+.summaryDialog > .row h2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 70%;
+}
+.nextTask,
+.welcomeClock {
+  padding: 16px;
+  border-radius: 13px;
+  background: var(--elevated);
+  margin: 18px 0;
+}
+.contactSummary {
+  border-bottom: 1px solid var(--stroke);
+  padding-bottom: 17px;
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+.leadTimeline article {
+  position: relative;
+  padding: 0 0 22px 20px;
+  border-left: 1px solid var(--stroke);
+  margin-left: 6px;
+  overflow-wrap: anywhere;
+}
+.leadTimeline {
+  margin-top: 16px;
+}
+.leadTimeline article:before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: -5px;
+  width: 9px;
+  height: 9px;
+  background: var(--a);
+  border-radius: 50%;
+}
+.leadTimeline article > small {
+  display: block;
+  margin-bottom: 4px;
+}
+.leadTimeline p {
+  margin: 3px 0;
+}
+.work .wideCalendar .slot {
+  height: 66px;
+}
+.work .wideCalendar .hours small {
+  height: 132px;
+  font-size: 13px;
+}
+.work .wideCalendar .calHead {
+  font-size: 15px;
+  height: 54px;
+}
+.work .wideCalendar .evBody {
+  font-size: 14px;
+  line-height: 1.22;
+  padding: 4px 7px;
+}
+.work .wideCalendar .evBody b {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  word-break: break-word;
+}
+.work .wideCalendar .brief .evBody b {
+  -webkit-line-clamp: 1;
+}
+.work .wideCalendar .evBody small {
+  font-size: 13px;
+  line-height: 1.25;
+  margin-top: 2px;
+}
+.work .wideCalendar .event .primary {
+  font-size: 13px;
+  padding: 5px 8px;
+}
+.work .wideCalendar .event {
+  background: color-mix(in srgb, var(--tone) 23%, var(--solid));
+  color: var(--ink);
+}
+.work .wideCalendar .event.block {
+  background: repeating-linear-gradient(
+    135deg,
+    #323949 0 6px,
+    #2a3241 6px 12px
+  );
+}
+.welcomeClock {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.welcomeClock > svg {
+  color: var(--a);
+}
+.shiftCard .grow {
+  min-width: 220px;
+}
+.clockValues {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
+  gap: 10px;
+  margin: 18px 0;
+}
+.clockValues > div {
+  border-radius: 15px;
+  padding: 15px;
+  background: var(--elevated);
+}
+.clockValues b {
+  display: block;
+  font-weight: 490;
+  font-size: clamp(22px, 2.1vw, 34px);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.clockValues > div:first-child {
+  background: #1d382e;
+}
+.clockValues > div:first-child b,
+.live,
+.textLink {
+  color: var(--success);
+}
+.stateDot {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.stateDot:before {
+  display: inline-block;
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.work button.textLink {
+  margin-top: 10px;
+  color: var(--a);
+}
+#dailyRoster td:last-child button {
+  margin: 2px;
+}
+#dailyRoster .muted {
+  margin-top: 14px;
+}
+.syncIssue[hidden] {
+  display: none;
+}
+@media (min-width: 1001px) {
+  .work .topbar .mobile {
+    display: none;
+  }
+}
+@media (max-width: 1250px) {
+  .work .periodSummary button > span,
+  .work .tools button.find span,
+  .work .tools .find kbd,
+  .work .crumb {
+    display: none;
+  }
+  .work .heroPanels {
+    grid-template-columns: minmax(0, 1.65fr) minmax(302px, 1fr);
+  }
+  .work .heroControls {
+    justify-content: flex-start;
+    margin-left: 0;
+  }
+  .work .mixLabels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .work .heroTitle .intro {
+    flex-basis: 100%;
+  }
+  .work .heroTitle {
+    gap: 12px;
+  }
+  .work .tools.push {
+    margin-left: 0;
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .work .topbar .tools .find {
+    margin-right: auto;
+  }
+}
+@media (max-height: 820px) {
+  .sidePanel .pills .tab {
+    padding: 7px 12px;
+  }
+  .sidePanel .pills > small {
+    padding-top: 12px;
+  }
+}
+@media (max-width: 1000px) {
+  body.work .appShell {
+    display: block;
+  }
+  .sidePanel {
+    display: none;
+  }
+  .work .topbar .mobile {
+    display: block;
+  }
+  .workArea .topbar .tools {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+    margin-left: auto;
+  }
+  .workArea header.topbar {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+}
+@media (max-width: 850px) {
+  .work .heroPanels {
+    display: flex;
+    flex-direction: column;
+  }
+  .work .booked .plot {
+    min-height: 225px;
+  }
+  .priorityList,
+  .recentGrid {
+    grid-template-columns: 1fr;
+  }
+  .work .tools .reviewButton,
+  .work .tools .myClock {
+    display: none;
+  }
+  #dailyRoster .staffTable td:first-child {
+    padding-right: 103px;
+  }
+  #dailyRoster .staffTable td:last-child {
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+  }
+  .work .staffTable td:first-child {
+    min-height: 64px;
+  }
+  .work .topbar .tools .find {
+    margin-right: 0;
+  }
+  .work .heroControls {
+    width: 100%;
+  }
+}
+@media (max-width: 595px) {
+  .workArea {
+    padding: 0 12px;
+  }
+  .workArea .tools {
+    gap: 5px;
+  }
+  .workArea .tools button:not(.profileButton, .icon) {
+    font-size: 13px;
+    padding: 6px 9px;
+    min-height: 33px;
+  }
+  .workArea header.topbar {
+    min-height: 55px;
+  }
+  .workArea #content {
+    margin-top: 15px;
+  }
+  .work .heroTitle h1,
+  .work .pageTitle h1 {
+    font-size: 28px;
+  }
+  .work .mixLabels button {
+    font-size: 12px;
+  }
+  .work .periodSummary {
+    padding: 12px;
+  }
+  .work .periodSummary button.plain {
+    padding-left: 0;
+  }
+  .work .periodSummary small {
+    font-size: 12px;
+  }
+  .work .priorities .row {
+    gap: 6px;
+  }
+  .work .priorities .row small {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .work .heroPanels .mixLabels {
+    grid-template-columns: 1fr 1fr;
+  }
+  .work .leadActions {
+    gap: 5px;
+    top: 58px;
+  }
+  .work .leadActions button:not(.plain) {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .work .leadActions button svg {
+    display: none;
+  }
+  .work .heroTitle .intro,
+  .work .pageTitle > div {
+    min-width: 0;
+  }
+  .work .topbar .tools .find span {
+    display: none;
+  }
+}
+@media print {
+  .sidePanel,
+  .workArea header.topbar,
+  .work .reviewButton {
+    display: none !important;
+  }
+  body.work .appShell {
+    display: block;
+  }
+}
+
+/* Post-call entry */
+dialog.quickCall {
+  width: min(575px, 95vw);
+  padding-bottom: 0;
+}
+.quickCall > .row h2 {
+  min-width: 0;
+  font-size: 20px;
+  flex: 1;
+}
+.callMeta {
+  padding: 12px 0 15px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--stroke);
+}
+.callMeta summary,
+.moreCall summary {
+  cursor: pointer;
+  font-weight: 450;
+  font-size: 14px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.callMeta summary span {
+  float: right;
+  font-size: 13px;
+  color: var(--a);
+}
+.quickCall h3 {
+  font-size: 16px;
+  margin: 0 0 10px;
+}
+.outcomeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 7px;
+}
+.work .quickCall .outcomeGrid button {
+  height: 47px;
+  line-height: 1.2;
+  gap: 6px;
+  font-size: 14px;
+  background: #2d2d32;
+  font-weight: 500;
+  padding: 6px 8px;
+  border-radius: 12px;
+  border-color: #414148;
+}
+.outcomeGrid svg {
+  flex-shrink: 0;
+  color: var(--tone);
+}
+.work .quickCall .outcomeGrid button:hover,
+.work .quickCall .outcomeGrid button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--tone) 17%, #222226);
+  color: var(--tone);
+  border-color: var(--tone);
+}
+.quickCall .callSelectors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.quickCall select {
+  max-width: 100%;
+}
+.quickCall #callbackFields > input {
+  width: 100%;
+  margin-top: 8px;
+}
+.work .quickCall #callbackFields button {
+  font-size: 13px;
+  padding: 6px 10px;
+}
+.quickCall #callbackFields > .row:first-child {
+  font-size: 14px;
+}
+.quickCall #reminderHint {
+  color: var(--a);
+}
+.moreCall {
+  margin-top: 12px;
+}
+.moreCall summary {
+  color: var(--a);
+}
+.quickCall #callSummary {
+  margin: 14px 0 0;
+  padding: 10px 0 6px;
+}
+.quickCall #editor > br,
+.quickCall #err:empty {
+  display: none;
+}
+@media (max-width: 850px) {
+  .workArea .topbar .tools .reviewButton,
+  .workArea .topbar .tools .myClock {
+    display: inline-flex;
+  }
+  .workArea .topbar .tools .find {
+    margin-right: auto;
+  }
+  .clockValues > div:last-child:nth-child(3) {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 675px) {
+  .workArea .topbar .tools .reviewButton,
+  .workArea .topbar .tools .myClock {
+    display: none;
+  }
+  .workArea .mobileContext {
+    display: flex;
+    justify-content: space-between;
+    gap: 7px;
+    margin-top: 10px;
+  }
+  .workArea .mobileContext button {
+    padding: 6px 10px;
+    min-width: 0;
+    font-size: 13px;
+  }
+  .work .quickCall .outcomeGrid button {
+    font-size: 13px;
+  }
+  .quickCall .callSelectors {
+    gap: 6px;
+  }
+}
+@media (min-width: 676px) {
+  .workArea .mobileContext {
+    display: none;
+  }
+}
+@media (max-width: 495px) {
+  .outcomeGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .work .quickCall .outcomeGrid button {
+    height: 40px;
+  }
+  .work .quickCall #callbackFields button {
+    padding: 6px 7px;
+  }
+  .callMeta summary span {
+    float: none;
+    display: block;
+    margin-top: 3px;
+  }
+  .work .quickCall select {
+    font-size: 13px;
+    padding: 6px;
+  }
+  .quickCall #callbackFields .row {
+    gap: 4px;
+  }
+}
+
+.quickCall .postCallFooter {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 14px;
+  align-items: center;
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background: var(--solid);
+  border-top: 1px solid var(--stroke);
+  padding: 13px 0 16px;
+  margin-top: 13px;
+}
+.quickCall .postCallFooter #callSummary {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.quickCall .postCallFooter .primary {
+  padding: 12px 22px;
+  border-radius: 13px;
+  align-self: center;
+  grid-row: 1;
+  grid-column: 2;
+}
+.quickCall .postCallFooter #err {
+  grid-column: 1/-1;
+}
+.quickCall {
+  scroll-padding-block-end: 105px;
+}
+.quickCall #editor > .line {
+  margin-top: 0;
+}
+@media (max-width: 550px) {
+  .quickCall .postCallFooter {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 8px 0 10px;
+  }
+  .quickCall .postCallFooter .primary {
+    grid-area: auto;
+    width: 100%;
+    padding: 10px 14px;
+  }
+  .quickCall .postCallFooter #callSummary,
+  .quickCall #callSummary small {
+    font-size: 12px;
+  }
+  .quickCall .postCallFooter #callSummary .row {
+    gap: 4px;
+  }
+  .quickCall .postCallFooter #callSummary small {
+    margin-top: 2px;
+  }
+  .quickCall {
+    scroll-padding-block-end: 145px;
+  }
+}
 </style></head>
 <body><div id="root"></div><dialog id="modal"></dialog><div id="toast" role="status"></div>
-<script>const glyphs={"activity": "<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>", "arrow-down": "<path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/>", "arrow-left": "<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>", "arrow-right": "<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>", "arrow-up": "<path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/>", "arrow-up-right": "<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>", "badge": "<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76\"/>", "bell": "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>", "book-open": "<path d=\"M12 5v16\"/><path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\"/>", "box": "<path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/><path d=\"m3.3 7 8.7 5 8.7-5\"/><path d=\"M12 22V12\"/>", "building": "<path d=\"M12 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M12 6h.01\"/><path d=\"M16 10h.01\"/><path d=\"M16 14h.01\"/><path d=\"M16 6h.01\"/><path d=\"M8 10h.01\"/><path d=\"M8 14h.01\"/><path d=\"M8 6h.01\"/><path d=\"M9 22v-3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3\"/><rect x=\"4\" y=\"2\" width=\"16\" height=\"20\" rx=\"2\"/>", "calendar-check": "<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"m9 15 2 2 4-4\"/>", "calendar-clock": "<path d=\"M16 2v3\"/><path d=\"M17 15.5v1.7l1 .625\"/><path d=\"M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935\"/><path d=\"M3 9h9.873\"/><path d=\"M8 2v3\"/><circle cx=\"17\" cy=\"17\" r=\"5\"/>", "calendar-days": "<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M8 13h.01\"/><path d=\"M12 13h.01\"/><path d=\"M16 13h.01\"/><path d=\"M8 17h.01\"/><path d=\"M12 17h.01\"/><path d=\"M16 17h.01\"/>", "calendar-plus": "<path d=\"M16 18h6\"/><path d=\"M16 2v3\"/><path d=\"M19 15v6\"/><path d=\"M21 11.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3\"/><path d=\"M3 9h18\"/><path d=\"M8 2v3\"/>", "calendar-range": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v3\"/><path d=\"M3 9h18\"/><path d=\"M8 2v3\"/><path d=\"M17 13h-6\"/><path d=\"M13 17H7\"/><path d=\"M7 13h.01\"/><path d=\"M17 17h.01\"/>", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>", "chart-no-axes-combined": "<path d=\"M12 16v5\"/><path d=\"M16 14.639V21\"/><path d=\"M20 10.656V21\"/><path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\"/><path d=\"M4 18.463V21\"/><path d=\"M8 14.656V21\"/>", "chart-pie": "<path d=\"M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z\"/><path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "chevron-down": "<path d=\"m6 9 6 6 6-6\"/>", "chevron-left": "<path d=\"m15 18-6-6 6-6\"/>", "chevron-right": "<path d=\"m9 18 6-6-6-6\"/>", "chevrons-up-down": "<path d=\"m7 15 5 5 5-5\"/><path d=\"m7 9 5-5 5 5\"/>", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16 9-5.5 5.5L8 12\"/>", "circle-dot": "<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>", "clock-3": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>", "coffee": "<path d=\"M10 2v2\"/><path d=\"M14 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/><path d=\"M6 2v2\"/>", "columns-3": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/><path d=\"M15 3v18\"/>", "contact": "<path d=\"M16 2v2\"/><path d=\"M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2\"/><path d=\"M8 2v2\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/>", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>", "download": "<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>", "file-pen-line": "<path d=\"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z\"/><path d=\"M14.487 7.858A1 1 0 0 1 14 7V2\"/><path d=\"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516\"/><path d=\"M8 18h1\"/>", "file-text": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>", "flag": "<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>", "ghost": "<path d=\"M15 10v1\"/><path d=\"M7.528 20.472a1.6 1.6 0 0 1 2.277 0l1.057 1.056a1.6 1.6 0 0 0 2.276 0l1.057-1.056a1.6 1.6 0 0 1 2.277 0l1.114 1.114a1.4 1.4 0 0 0 2.414-1V10a8 8 0 0 0-16 0v10.586a1.4 1.4 0 0 0 2.414 1z\"/><path d=\"M9 10v1\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>", "layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>", "layout-dashboard": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>", "link": "<path d=\"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13\"/><path d=\"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11\"/><path d=\"m9 15 6-6\"/>", "list-checks": "<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>", "list-filter": "<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>", "lock": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>", "log-out": "<path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>", "menu": "<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>", "monitor-up": "<path d=\"m9 10 3-3 3 3\"/><path d=\"M12 13V7\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><path d=\"M12 17v4\"/><path d=\"M8 21h8\"/>", "mouse": "<rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"7\"/><path d=\"M12 6v4\"/>", "notebook-pen": "<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>", "panels-top-left": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M9 21V9\"/>", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>", "person": "<path d=\"M12 8v6\"/><path d=\"m15 21-.578-1.734A26.6 26.6 0 0 0 12 14a26.6 26.6 0 0 0-2.422 5.266L9 21\"/><path d=\"M7 13s2.415-5 5-5 5 5 5 5\"/><circle cx=\"12\" cy=\"4\" r=\"1\" fill=\"currentColor\"/>", "phone": "<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\"/>", "phone-call": "<path d=\"M13 2a9 9 0 0 1 9 9\"/><path d=\"M13 6a5 5 0 0 1 5 5\"/><path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\"/>", "plus": "<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>", "presentation": "<path d=\"M2 3h20\"/><path d=\"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3\"/><path d=\"m7 21 5-5 5 5\"/>", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>", "scroll": "<path d=\"M19 17V5a2 2 0 0 0-2-2H4\"/><path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\"/>", "search": "<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>", "section": "<path d=\"M16 5a4 3 0 0 0-8 0c0 4 8 3 8 7a4 3 0 0 1-8 0\"/><path d=\"M8 19a4 3 0 0 0 8 0c0-4-8-3-8-7a4 3 0 0 1 8 0\"/>", "settings": "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "settings-2": "<path d=\"M14 17H5\"/><path d=\"M19 7h-9\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/>", "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>", "sliders-horizontal": "<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>", "table": "<path d=\"M12 3v18\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M3 15h18\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>", "timeline": "<path d=\"M4 12h.01\"/><path d=\"M4 16h.01\"/><path d=\"M4 20h.01\"/><path d=\"M4 4h.01\"/><path d=\"M4 8h.01\"/><path d=\"M9.414 13.414a2 2 0 0 0 1.414.586H19a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-8.172a2 2 0 0 0-1.414.586L8 12z\"/><path d=\"M9.414 21.414a2 2 0 0 0 1.414.586H19a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-8.172a2 2 0 0 0-1.414.586L8 20z\"/><path d=\"M9.414 5.414A2 2 0 0 0 10.828 6H19a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1h-8.172a2 2 0 0 0-1.414.586L8 4z\"/>", "trending-down": "<path d=\"M16 17h6v-6\"/><path d=\"m22 17-8.5-8.5-5 5L2 7\"/>", "trending-up": "<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>", "trophy": "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\"/><path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\"/><path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\"/><path d=\"M4 22h16\"/><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/><path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\"/>", "type": "<path d=\"M12 4v16\"/><path d=\"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2\"/><path d=\"M9 20h6\"/>", "user-round": "<circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/>", "user-round-check": "<path d=\"M2 21a8 8 0 0 1 13.292-6\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"m16 19 2 2 4-4\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>", "users-round": "<path d=\"M18 21a8 8 0 0 0-16 0\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\"/>", "video": "<path d=\"m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5\"/><rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"/>", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>", "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>"}
+<script>const glyphs={"activity": "<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>", "arrow-down": "<path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/>", "arrow-left": "<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>", "arrow-right": "<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>", "arrow-up": "<path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/>", "arrow-up-right": "<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>", "badge": "<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76\"/>", "bell": "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>", "book-open": "<path d=\"M12 5v16\"/><path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\"/>", "box": "<path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/><path d=\"m3.3 7 8.7 5 8.7-5\"/><path d=\"M12 22V12\"/>", "building": "<path d=\"M12 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M12 6h.01\"/><path d=\"M16 10h.01\"/><path d=\"M16 14h.01\"/><path d=\"M16 6h.01\"/><path d=\"M8 10h.01\"/><path d=\"M8 14h.01\"/><path d=\"M8 6h.01\"/><path d=\"M9 22v-3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3\"/><rect x=\"4\" y=\"2\" width=\"16\" height=\"20\" rx=\"2\"/>", "calendar-check": "<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"m9 15 2 2 4-4\"/>", "calendar-clock": "<path d=\"M16 2v3\"/><path d=\"M17 15.5v1.7l1 .625\"/><path d=\"M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935\"/><path d=\"M3 9h9.873\"/><path d=\"M8 2v3\"/><circle cx=\"17\" cy=\"17\" r=\"5\"/>", "calendar-days": "<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M8 13h.01\"/><path d=\"M12 13h.01\"/><path d=\"M16 13h.01\"/><path d=\"M8 17h.01\"/><path d=\"M12 17h.01\"/><path d=\"M16 17h.01\"/>", "calendar-plus": "<path d=\"M16 18h6\"/><path d=\"M16 2v3\"/><path d=\"M19 15v6\"/><path d=\"M21 11.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3\"/><path d=\"M3 9h18\"/><path d=\"M8 2v3\"/>", "calendar-range": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v3\"/><path d=\"M3 9h18\"/><path d=\"M8 2v3\"/><path d=\"M17 13h-6\"/><path d=\"M13 17H7\"/><path d=\"M7 13h.01\"/><path d=\"M17 17h.01\"/>", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>", "chart-no-axes-combined": "<path d=\"M12 16v5\"/><path d=\"M16 14.639V21\"/><path d=\"M20 10.656V21\"/><path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\"/><path d=\"M4 18.463V21\"/><path d=\"M8 14.656V21\"/>", "chart-pie": "<path d=\"M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z\"/><path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "chevron-down": "<path d=\"m6 9 6 6 6-6\"/>", "chevron-left": "<path d=\"m15 18-6-6 6-6\"/>", "chevron-right": "<path d=\"m9 18 6-6-6-6\"/>", "chevrons-up-down": "<path d=\"m7 15 5 5 5-5\"/><path d=\"m7 9 5-5 5 5\"/>", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16 9-5.5 5.5L8 12\"/>", "circle-dot": "<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>", "clock-3": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>", "coffee": "<path d=\"M10 2v2\"/><path d=\"M14 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/><path d=\"M6 2v2\"/>", "columns-3": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/><path d=\"M15 3v18\"/>", "contact": "<path d=\"M16 2v2\"/><path d=\"M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2\"/><path d=\"M8 2v2\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/>", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>", "download": "<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>", "file-pen-line": "<path d=\"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z\"/><path d=\"M14.487 7.858A1 1 0 0 1 14 7V2\"/><path d=\"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516\"/><path d=\"M8 18h1\"/>", "file-text": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>", "flag": "<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>", "focus": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/>", "ghost": "<path d=\"M15 10v1\"/><path d=\"M7.528 20.472a1.6 1.6 0 0 1 2.277 0l1.057 1.056a1.6 1.6 0 0 0 2.276 0l1.057-1.056a1.6 1.6 0 0 1 2.277 0l1.114 1.114a1.4 1.4 0 0 0 2.414-1V10a8 8 0 0 0-16 0v10.586a1.4 1.4 0 0 0 2.414 1z\"/><path d=\"M9 10v1\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>", "layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>", "layout-dashboard": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>", "link": "<path d=\"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13\"/><path d=\"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11\"/><path d=\"m9 15 6-6\"/>", "list-checks": "<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>", "list-filter": "<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>", "lock": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>", "log-out": "<path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>", "menu": "<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>", "monitor-up": "<path d=\"m9 10 3-3 3 3\"/><path d=\"M12 13V7\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><path d=\"M12 17v4\"/><path d=\"M8 21h8\"/>", "mouse": "<rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"7\"/><path d=\"M12 6v4\"/>", "notebook-pen": "<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>", "panels-top-left": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M9 21V9\"/>", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>", "person": "<path d=\"M12 8v6\"/><path d=\"m15 21-.578-1.734A26.6 26.6 0 0 0 12 14a26.6 26.6 0 0 0-2.422 5.266L9 21\"/><path d=\"M7 13s2.415-5 5-5 5 5 5 5\"/><circle cx=\"12\" cy=\"4\" r=\"1\" fill=\"currentColor\"/>", "phone": "<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\"/>", "phone-call": "<path d=\"M13 2a9 9 0 0 1 9 9\"/><path d=\"M13 6a5 5 0 0 1 5 5\"/><path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\"/>", "plus": "<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>", "presentation": "<path d=\"M2 3h20\"/><path d=\"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3\"/><path d=\"m7 21 5-5 5 5\"/>", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>", "scroll": "<path d=\"M19 17V5a2 2 0 0 0-2-2H4\"/><path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\"/>", "search": "<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>", "section": "<path d=\"M16 5a4 3 0 0 0-8 0c0 4 8 3 8 7a4 3 0 0 1-8 0\"/><path d=\"M8 19a4 3 0 0 0 8 0c0-4-8-3-8-7a4 3 0 0 1 8 0\"/>", "settings": "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "settings-2": "<path d=\"M14 17H5\"/><path d=\"M19 7h-9\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/>", "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>", "sliders-horizontal": "<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>", "table": "<path d=\"M12 3v18\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M3 15h18\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>", "timeline": "<path d=\"M4 12h.01\"/><path d=\"M4 16h.01\"/><path d=\"M4 20h.01\"/><path d=\"M4 4h.01\"/><path d=\"M4 8h.01\"/><path d=\"M9.414 13.414a2 2 0 0 0 1.414.586H19a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-8.172a2 2 0 0 0-1.414.586L8 12z\"/><path d=\"M9.414 21.414a2 2 0 0 0 1.414.586H19a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-8.172a2 2 0 0 0-1.414.586L8 20z\"/><path d=\"M9.414 5.414A2 2 0 0 0 10.828 6H19a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1h-8.172a2 2 0 0 0-1.414.586L8 4z\"/>", "trending-down": "<path d=\"M16 17h6v-6\"/><path d=\"m22 17-8.5-8.5-5 5L2 7\"/>", "trending-up": "<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>", "trophy": "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\"/><path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\"/><path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\"/><path d=\"M4 22h16\"/><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/><path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\"/>", "type": "<path d=\"M12 4v16\"/><path d=\"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2\"/><path d=\"M9 20h6\"/>", "user-round": "<circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/>", "user-round-check": "<path d=\"M2 21a8 8 0 0 1 13.292-6\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"m16 19 2 2 4-4\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>", "users-round": "<path d=\"M18 21a8 8 0 0 0-16 0\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\"/>", "video": "<path d=\"m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5\"/><rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"/>", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>", "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>"}
 const $ = (id) => document.getElementById(id),
   esc = (x) =>
     String(x ?? '')
@@ -4646,7 +5616,8 @@ function seed(from = 0, list = [], logs = []) {
     rosterSize: people.length,
   }
 }
-function enter(r, id = 0) {
+function enter(r, id = 0, explicit = false) {
+  stopSession()
   profileId = id
   role = r
   trendRange = 0
@@ -4691,7 +5662,7 @@ function enter(r, id = 0) {
   mode = role ? 'team' : 'week'
   resetFilters()
   if (role === 1) dept = profileId
-  enterAttendance()
+  enterAttendance(explicit)
   if (firstVisit) save()
   navigate(r === 0 ? 4 : 0)
 }
@@ -4703,6 +5674,7 @@ function navigate(i) {
   logPage = 0
   callFilter = 0
   page = i
+  if (i === 8) fetchMonth(key(staffMonth))
   if (page === 5) planFilter = -1
   if (page === 1) boardMode = 0
   segmentFilter = ''
@@ -5055,6 +6027,7 @@ const monthSelector = () =>
   )
 const localRole = () => (role ? roles[role] : people[profileId])
 function login(p = -1) {
+  stopSession()
   h = p
   db = null
   document.body.className = 'access dark'
@@ -5114,6 +6087,7 @@ function draw() {
   if (page === 0) initTrend()
   if (page === 8) labelStaffTables($('content'))
   motionEnd(previous)
+  paintClocks()
 }
 function searchAll() {
   openForm(
@@ -5172,7 +6146,7 @@ function selectProfile() {
         : r === 1
           ? depts[i] + ' · 5 employees'
           : ['Revenue director', 'Head of sales'][i]
-    return `<button type="button" data-role="${r}" data-person="${i}" onclick="enter(${r},${i})"><span class="avatar" style="background:${['#f1d6c4', '#d3e2f4', '#d4e9de', '#f5e6bf', '#e6daf6'][(i + r * 2) % 5]}">${initials(name)}</span><span><strong>${name}</strong><small>${sub}</small></span>${svg('chevron-right', 15)}</button>`
+    return `<button type="button" data-role="${r}" data-person="${i}" onclick="requestEntry(${r},${i})"><span class="avatar" style="background:${['#f1d6c4', '#d3e2f4', '#d4e9de', '#f5e6bf', '#e6daf6'][(i + r * 2) % 5]}">${initials(name)}</span><span><strong>${name}</strong><small>${sub}</small></span>${svg('chevron-right', 15)}</button>`
   }
   const head = (r, label) =>
     `<h2>${svg(['phone-call', 'users', 'chart-no-axes-combined'][r], 18)}${label}<small>${users[r].length}</small></h2>`
@@ -5229,6 +6203,11 @@ function error(t) {
   $('err').scrollIntoView()
 }
 function move(l, s) {
+  if (l.stage !== s)
+    l.changes = [
+      ...(l.changes || []),
+      { time: now(), from: l.stage, to: s, by: profileName() },
+    ]
   if (isWonStage(s)) {
     if (!isWonStage(l.stage) || !l.won) l.won = today()
   } else l.won = ''
@@ -5238,6 +6217,10 @@ function move(l, s) {
   if (l.owner < 0 && role === 0 && (s || l.verified)) l.owner = profileId
 }
 function detail(id, destination) {
+  if (id >= 0 && destination === undefined) return leadSummary(id)
+  return editLead(id, destination)
+}
+function editLead(id, destination) {
   let fresh = id < 0,
     l = fresh
       ? {
@@ -5247,20 +6230,10 @@ function detail(id, destination) {
           partner: 'Direct',
           plan: h ? 0 : 2,
         }
-      : db.list[id],
-    history = fresh
-      ? ''
-      : callPreview(l, true) +
-        (l.legacyPilot
-          ? '<small>Previously recorded as Pilot live. The original booking date is preserved.</small>'
-          : '')
-  let upcoming = events().filter((e) => e.lead === id && !ended(e))
-  if (upcoming.length)
-    history +=
-      '<div class="leadEvents">' + upcoming.map(agendaEntry).join('') + '</div>'
+      : db.list[id]
   openForm(
     fresh ? 'Add ' + (h ? 'lead' : 'college') : l.name,
-    `${fresh ? '<p>New leads start in the shared pool.</p>' : (role === 2 ? '' : logAction(id) + meetLink(id)) + history}${field('name', h ? 'Company' : 'College / University', l.name, 'text', 'required pattern=".*\\S.*"')}<div class="grid">${
+    `${fresh ? '<p>New leads start in the shared pool.</p>' : btn('View summary', 'detail(' + id + ')', 'ghost')}${field('name', h ? 'Company' : 'College / University', l.name, 'text', 'required pattern=".*\\S.*"')}<div class="grid">${
       field('area', h ? 'Segment' : 'City / district', l.area) +
       field('extra', h ? 'Website' : 'State', l.extra) +
       field('info', h ? 'Technology stack' : 'Tier / affiliation', l.info) +
@@ -5698,7 +6671,7 @@ function todayPage() {
       )
     : ''
   return (
-    heading(name, 'Daily call queue', scope() + checkShortcut()) +
+    heading(name, 'Daily call queue', scope() + logButton()) +
     kpis(
       metric(
         'Daily call target',
@@ -6000,7 +6973,10 @@ function logRows(c) {
             x.stage != null ? badge(+x.stage) : '—',
             esc(x.next || '') +
               (x.due ? '<small>' + niceDate(x.due) + '</small>' : ''),
-            btn('History', 'thread(' + x.id + ')'),
+            btn('History', 'thread(' + x.id + ')') +
+              (role !== 2 && inScope(db.list[x.id].owner)
+                ? btn('Log call', 'callForm(' + x.id + ')')
+                : ''),
           ),
         )
         .join(''),
@@ -6202,7 +7178,7 @@ function calendar() {
   let top = Math.min(8, ...ev.map((e) => Math.floor(minutes(e.start) / 60))),
     bottom = Math.max(19, ...ev.map((e) => Math.ceil(minutes(e.end) / 60)))
   let slots = (bottom - top) * 2,
-    cal = `<div id="timeline" data-top="${top}"><div class="timeGrid" style="grid-template-columns:60px repeat(${cols.length},minmax(105px,1fr))"><div class="calHead muted">${svg('clock-3', 15)}</div>
+    cal = `<div id="timeline" data-top="${top}"><div class="timeGrid" style="grid-template-columns:74px repeat(${cols.length},minmax(155px,1fr))"><div class="calHead muted">${svg('clock-3', 15)}</div>
  ${cols.map((c) => `<button class="calHead ${!isTeam && c.date === viewDay ? 'selected' : ''}" onclick="${isTeam ? 'who=' + c.rep + ";mode='week';draw()" : "goDay('" + c.date + "')"}">${isTeam ? avatar(c.rep) : dayOf(c.date, { weekday: 'short' }) + ' <b>' + Number(c.date.slice(-2)) + '</b>'}</button>`).join('')}
  <div class="hours">${seq(bottom - top, (i) => '<small>' + clock(hhmm((top + i) * 60)).replace(':00', '') + '</small>')}</div>
  ${cols
@@ -6218,10 +7194,10 @@ function calendar() {
    .filter((e) => e.date === c.date && e.rep === c.rep)
    .map((e) => {
      let duration = minutes(e.end) - minutes(e.start)
-     return `<div class="event ${e.type === 2 ? 'block' : ''}" style="--tone:${eventColor[e.type]};top:${(minutes(e.start) - top * 60) * 1.4}px;height:${duration * 1.4 - 2}px"><button class="evBody" title="${esc(e.title)} · ${dateLine(e)}" onclick="eventInfo(${e.id})"><b>${esc(e.title)}</b>${duration >= 30 ? '<small>' + e.start + ' – ' + e.end + '</small>' : ''}</button>${duration >= 50 && e.type !== 2 && !ended(e) ? join(e) : ''}</div>`
+     return `<div class="event ${duration < 30 ? 'brief' : ''} ${e.type === 2 ? 'block' : ''}" style="--tone:${eventColor[e.type]};top:${(minutes(e.start) - top * 60) * 2.2}px;height:${duration * 2.2 - 2}px"><button class="evBody" title="${esc(e.title)} · ${dateLine(e)}" onclick="eventInfo(${e.id})"><b>${esc(e.title)}</b>${duration >= 30 ? '<small>' + e.start + ' – ' + e.end + '</small>' : ''}</button>${duration >= 45 && e.type !== 2 && !ended(e) ? join(e) : ''}</div>`
    })
    .join('')}
- ${c.date === today() && minutes(now().slice(11)) >= top * 60 && minutes(now().slice(11)) < bottom * 60 ? '<div class="nowLine" style="top:' + (minutes(now().slice(11)) - top * 60) * 1.4 + 'px"></div>' : ''}</div>`,
+ ${c.date === today() && minutes(now().slice(11)) >= top * 60 && minutes(now().slice(11)) < bottom * 60 ? '<div class="nowLine" style="top:' + (minutes(now().slice(11)) - top * 60) * 2.2 + 'px"></div>' : ''}</div>`,
    )
    .join('')}</div></div>`
   return (
@@ -6244,7 +7220,7 @@ function focusCalendar() {
   timeline.scrollTop = Math.max(
     0,
     ((first ? minutes(first.start) : 540) - +timeline.dataset.top * 60 - 95) *
-      1.4,
+      2.2,
   )
   const head = timeline.querySelector('.selected')
   if (head)
@@ -7005,11 +7981,11 @@ function dashboard() {
         ? `${met} of ${reps.length} employees reached today's call target. ${ls.filter(late).length} callbacks are overdue.`
         : `${calls.length} of ${target()} calls logged today. ${ls.filter(late).length} overdue callbacks and ${ls.filter(dueNow).length} due by tonight.`
   const selectedCalls = rangeCalls()
-  const top = `<div class="heroTitle"><div class="intro"><div class="row introLine"><div class="datePill"><i></i>${dayOf(today(), { weekday: 'long', month: 'long', day: 'numeric' })} · ${roles[role]}</div>${presenceSummary()}</div>
+  const top = `<div class="heroTitle"><div class="intro"><div class="row introLine"><div class="datePill"><i></i>${dayOf(today(), { weekday: 'long', month: 'long', day: 'numeric' })} · ${roles[role]}</div>${role === 2 ? presenceSummary() : ''}</div>
  <h1>Good ${greeting}, ${profileName().split(' ')[0]}</h1><p>${overall}</p></div>
  <div class="heroControls">${scope()}${rangeSelect()}${action('sliders-horizontal', filterText, 'chooseFilters()')}${logButton()}</div></div>
  ${activeFilters.length ? `<div class="row filters"><b>${esc(activeFilters.join(' · '))}</b>${linkTo('Clear filters', 'resetFilters();draw()')}${region || channel ? '<small>Location and partner filters include related calls.</small>' : ''}</div>` : ''}
- ${periodSummary(selectedCalls)}<div class="heroPanels">${bookedChart()}${monthPace(wins, goal)}${nextAgenda()}</div>`
+ ${role === 2 ? '' : dayPriorities(ls)}${periodSummary(selectedCalls)}<div class="heroPanels">${bookedChart()}${monthPace(wins, goal)}${role === 2 ? executiveBrief(ls) : nextAgenda()}</div>`
   const changeText =
     (change === 0
       ? 'No change'
@@ -7073,15 +8049,20 @@ function dashboard() {
     `<div class="row sectionTitle"><h2>Live pipeline</h2><small>Current stages and callbacks</small></div>` +
     liveMetrics(ls) +
     `<div class="grid">${byStage(ls)}${byPlan(ls)}</div><div class="grid">${byArea(ls.filter(active))}${panel('Pipeline health', health(ls), '<small>Current leads</small>')}</div>`
+  if (role === 2)
+    return (
+      top +
+      `<div class="detailStack">
+  <details><summary>Monthly results by employee and department · ${mon(month)}</summary>${report}</details>
+  <details><summary>Pipeline breakdown and callbacks</summary>${liveSection + urgent(ls)}</details>
+  <details><summary>Recent calls and employee activity</summary>${recentPanel(selectedCalls)}</details></div>`
+    )
   return (
     top +
     recentPanel(selectedCalls) +
-    (role === 2
-      ? report + liveSection + urgent(ls)
-      : (role ? dailyRows(dayCalls(), ls) : '') +
-        urgent(ls) +
-        liveSection +
-        report)
+    (role ? dailyRows(dayCalls(), ls) : '') +
+    liveSection +
+    report
   )
 }
 function monthlyActivity() {
@@ -7189,27 +8170,7 @@ const initials = (name) =>
     .map((w) => w[0] || '')
     .join('')
     .toUpperCase()
-function renderFrame() {
-  const overdue = visible().filter(dueNow).length
-  const main = [0, 1, 5, 4, 2, 3, 8]
-  const extra = [...(role ? [9] : []), 6, 7, 10, 11]
-  const activeExtra = extra.includes(page)
-  const label = (i) => pages[i]
-  const navItem = (i) =>
-    `<button class="tab ${i === page ? 'active' : ''}" ${i === page ? 'aria-current="page"' : ''} aria-label="${label(i)}" title="${pages[i]}" onclick="navigate(${i})">${label(i)}</button>`
-  const dropdown = (ids, cl) =>
-    `<div class="popover ${cl}" hidden>${ids.map((i) => action(symbols[i], label(i), 'navigate(' + i + ')', page === i ? 'current' : '')).join('')}</div>`
-  return `<div class="main"><header class="topbar">
-  <div class="mobile menuBox">${icon('menu', 'Open navigation', "toggleMenu('mobileMenu',this)")}${dropdown([...main, ...extra], 'mobileMenu')}</div>
-  <button class="identity" title="Change workspace" onclick="login()"><span class="brandMark">${mark()}</span><span>${brand}<small>${product} · ${roles[role]}</small></span></button>
-  <nav class="pills" aria-label="Main"><i class="slider"></i>${main.map(navItem).join('')}<div class="menuBox"><button class="tab ${activeExtra ? 'active' : ''}" aria-expanded="false" onclick="toggleMenu('moreMenu',this)">${activeExtra ? label(page) : 'More'} ${svg('chevron-down', 12)}</button>${dropdown(extra, 'moreMenu')}</div></nav>
-  <div class="tools"><button class="find" aria-label="Search pages and leads" onclick="searchAll()">${svg('search', 16)}<span>Search</span><kbd>⌘K</kbd></button>
-  ${role === 2 ? action('printer', '<span>Print</span>', 'window.print()', 'primary printBtn') : `<button class="primary newBtn" aria-label="Add ${h ? 'Lead' : 'College'}" title="Add ${h ? 'lead' : 'college'}" onclick="detail(-1)">${svg('plus', 16)}<span>New</span></button>`}
-  <button class="icon notify" title="Notifications" aria-label="Notifications" onclick="notifications()">${svg('bell', 17)}${overdue ? '<b>' + overdue + '</b>' : ''}</button>
-  <button class="profileButton" title="${profileName()} · Switch profile" aria-label="Workspace and profile" onclick="profileMenu()">${initials(profileName())}<i></i></button></div>
-  </header>
-  <main id="content" data-page="${page}"></main><footer>${titleProduct()} · Demo workspace · Fictional data · ${linkTo('Switch profile', 'login(h)')}</footer></div>`
-}
+const renderFrame = () => workspaceShell()
 function closeMenus() {
   for (const menu of document.querySelectorAll('.popover:not([hidden])')) {
     menu.hidden = true
@@ -7248,25 +8209,20 @@ function positionSlider(from) {
   if (!el || !bar.offsetWidth) return
   const rect = bar.getBoundingClientRect(),
     dest = el.getBoundingClientRect()
-  pill.style.left = dest.left - rect.left - bar.clientLeft + 'px'
-  pill.style.width = dest.width + 'px'
-  if (!from?.width || reduced() || Math.abs(dest.left - from.left) < 1) return
-  const forward = dest.left > from.left
-  const start = Math.min(dest.left, from.left),
-    end = Math.max(dest.right, from.right)
-  // Stretch the leading edge, then bring the tail back to the active tab.
-  const frames = [from, { left: start, right: end }, dest].map(
-    ({ left, right }, i) => ({
-      left: left - rect.left - bar.clientLeft + 'px',
-      width: right - left + 'px',
+  const target = dest.top - rect.top - bar.clientTop
+  pill.style.top = target + 'px'
+  pill.style.height = dest.height + 'px'
+  if (!from?.height || reduced() || Math.abs(dest.top - from.top) < 1) return
+  const start = Math.min(dest.top, from.top),
+    end = Math.max(dest.bottom, from.bottom)
+  const frames = [from, { top: start, bottom: end }, dest].map(
+    ({ top, bottom }, i) => ({
+      top: top - rect.top - bar.clientTop + 'px',
+      height: bottom - top + 'px',
       offset: [0, 0.39, 1][i],
-      easing:
-        i === 0 ? 'cubic-bezier(.2,.6,.3,1)' : 'cubic-bezier(.52,0,.18,1)',
+      easing: 'cubic-bezier(.18,.78,.24,1)',
     }),
   )
-  frames[1][forward ? 'left' : 'width'] = forward
-    ? start - rect.left - bar.clientLeft + 1 + 'px'
-    : end - start - 1 + 'px'
   pill.animate(frames, { duration: 535 })
 }
 function animateValue(el) {
@@ -7442,15 +8398,7 @@ function pipeline() {
     heading(
       'Pipeline',
       open.length + ' active leads · ' + short(sum(open)) + ' open value',
-      scope() +
-        (role === 2
-          ? action(
-              'plus',
-              h ? 'Add lead' : 'Add college',
-              'detail(-1)',
-              'primary',
-            )
-          : ''),
+      scope() + action('book-open', 'How values work', 'explainPipeline()'),
     ) +
     `<div class="row leadTools">${segment(['Board', 'All deals', 'Won & lost'], boardMode, (i) => 'boardMode=' + i + ';draw()')}${values('All sources', ['Open pool', 'Assigned'], subset, 'subset=this.value;board()')}${geography()}${searchField('board()')}</div><div id="steps"></div><div id="board" class="board"></div>`
   )
@@ -7485,7 +8433,7 @@ function board(limit = 18) {
          l,
          n,
        ) => `<div class="card" data-n="${n}" draggable="true" ondragstart="event.dataTransfer.setData('text/aivi','${l.id}')">
- <div class="row"><button class="plain grow" onclick="detail(${l.id})"><small>${esc(l.area) || 'New lead'} · ${planLabels()[l.plan]}</small><b>${esc(l.name)}</b></button>${icon('pencil', 'View details', 'detail(' + l.id + ')')}</div>
+ <div class="row"><button class="plain grow" onclick="detail(${l.id})"><small>${esc(l.area) || 'New lead'} · ${planLabels()[l.plan]}</small><b>${esc(l.name)}</b></button>${icon('pencil', 'Edit details', 'editLead(' + l.id + ')')}</div>
  <div class="row dealValue">${money(plans[l.plan])}<label class="stagePick">Move ${svg('chevron-down', 12)}${stageMenu('Move stage', l.stage, 'let n=+this.value;this.value=' + i + ';detail(' + l.id + ',n)')}</label></div>
  ${callPreview(l)}
  <div class="row ownerLine"><span class="avatar" title="${repName(l.owner)}">${l.owner < 0 ? '—' : initials(people[l.owner])}</span><small class="${late(l) ? 'danger' : ''}">${l.due ? niceDate(l.due) : l.won ? 'Won ' + niceDate(l.won) : repName(l.owner)}</small><div class="push">${role === 2 ? '' : icon('phone', 'Log call', 'callForm(' + l.id + ')') + icon('calendar-plus', 'Schedule', 'eventForm(0,-1,' + l.id + ')')}</div></div>
@@ -7775,23 +8723,41 @@ function pickCall() {
   input.oninput()
   input.focus()
 }
+function quickOutcome(value) {
+  const f = $('editor').elements
+  f.out.value = value
+  f.out.onchange()
+}
 function callForm(id) {
   const l = db.list[id],
     last = lastCalls.get(id)
   if (role === 2 || !visible().includes(l)) return thread(id)
+  const buttons = [
+    [7, 'Call back', 'phone-call', '#ffba82'],
+    [4, h ? 'Walkthrough booked' : 'Demo booked', 'calendar-check', '#84dfbf'],
+    [2, h ? 'Scan complete' : 'Pitch given', 'check', '#a8c6ff'],
+    [0, 'No answer', 'phone', '#d3c9ed'],
+    [1, 'Busy', 'clock', '#f1d586'],
+    [5, 'Not interested', 'x', '#ff9f98'],
+  ]
+  const future = l.due && l.due > now() ? l.due : ''
+  const details = `<details class="callMeta" ${l.verified ? '' : 'open'}><summary>${esc(l.contact) || 'Add contact'} · ${esc(displayPhone(l)) || 'No phone'} <span>Contact & time</span></summary>
+  <div class="grid">${field('person', h ? 'Spoken with' : 'TPO or contact', l.contact, 'text', 'maxlength="120"')}${field('time', 'Call happened at', now(), 'datetime-local', 'required max="' + now() + '"')}</div>
+  ${l.verified ? '' : field('phone', 'Contact phone', l.phone, 'tel') + '<label class="row"><input type="checkbox" name="verify">I verified this contact and phone number</label>'}
+  ${last ? '<div class="lastNote"><small>Last call · ' + niceDate(last.time) + '</small>' + esc(noteText(last)) + '</div>' : ''}</details>`
   openForm(
     'Log call · ' + l.name,
-    `<div class="row line">${badge(l.stage)} ${esc(l.title)} · ${esc(displayPhone(l)) || 'No number'} ${btn('Edit contact', 'detail(' + id + ')', 'push')}</div>
- ${last ? '<div class="lastNote"><small>Last call · ' + niceDate(last.time) + '</small>' + esc(noteText(last)) + '</div>' : ''}
- ${role && l.owner < 0 ? pick('owner', 'Assign employee', people, -1, 'Choose employee') : ''}
- <div class="grid">${field('person', h ? 'Spoken with' : 'TPO or contact', l.contact, 'text', 'maxlength="120"')}${field('time', 'Call happened at', now(), 'datetime-local', 'required max="' + now() + '"')}
- ${pick('out', 'Outcome', outcomes(), -1, 'Choose outcome')}
- <label>Stage after call${stageMenu('stage', l.stage)}</label></div>
- ${l.verified ? '' : field('phone', 'Contact phone', l.phone, 'tel') + '<label class="row"><input type="checkbox" name="verify">I verified this contact and phone number</label>'}
- <label>Discussion<textarea name="note" maxlength="2000" rows="3" placeholder="What did they say? What did you agree on?"></textarea></label>
- ${field('next', 'Next step', '', 'text', 'maxlength="240" placeholder="e.g. Share pricing by Friday"')}
- <div id="callbackFields">${field('due', 'Next callback', l.due, 'datetime-local')}<div class="row">${[1, 24, 72].map((n, i) => btn(['In 1 hour', 'Tomorrow', 'In 3 days'][i], 'setReminder(' + n + ')')).join('')}${btn('Clear', 'setReminder(0)')}</div></div>
- <div id="callSummary" class="line" aria-live="polite"></div>`,
+    `${details}
+   ${role && l.owner < 0 ? pick('owner', 'Assign employee', people, -1, 'Choose employee') : ''}
+   <h3>How did the call go?</h3>
+   <div class="outcomeGrid">${buttons.map(([code, title, glyph, tone]) => `<button type="button" style="--tone:${tone}" data-outcome="${code}" aria-pressed="false" onclick="quickOutcome(${code})">${svg(glyph, 16)}${title}</button>`).join('')}</div>
+   <div class="grid callSelectors">${pick('out', 'Call result', outcomes(), -1, 'All outcomes')}<label>Stage after call${stageMenu('stage', l.stage)}</label></div>
+   <label>Discussion <textarea name="note" maxlength="2000" rows="2" placeholder="What did they say? (optional)"></textarea></label>
+   <div id="callbackFields"><div class="row"><strong>Next callback</strong><small id="reminderHint" class="push"></small></div>
+   <div class="row snoozeOptions">${[1, 24, 72].map((n, i) => btn(['In 1 hour', 'Tomorrow', 'In 3 days'][i], 'setReminder(' + n + ')')).join('')}${btn('Clear', 'setReminder(0)')}</div>
+   <input aria-label="Next callback" name="due" type="datetime-local" value="${esc(future)}"></div>
+   <details class="moreCall"><summary>Add next step</summary>${field('next', 'Next step', '', 'text', 'maxlength="240" placeholder="e.g. Share pricing by Friday"')}</details>
+   <div id="callSummary" class="line" aria-live="polite"></div>`,
     (d) => {
       const out = +d.out,
         s = +d.stage
@@ -7799,6 +8765,7 @@ function callForm(id) {
       const owner = +(d.owner ?? (l.owner < 0 ? profileId : l.owner))
       if (owner < 0) return error('Choose an employee to receive this lead.')
       const verify = !!d.verify
+      if (!l.verified) $('editor').querySelector('.callMeta').open = true
       if (
         verify &&
         (!d.person.trim() || d.phone.replace(/\D/g, '').length < 10)
@@ -7824,6 +8791,14 @@ function callForm(id) {
         d.due !== l.due
       )
         return error('Set the callback after the call took place.')
+      if (
+        !backdated &&
+        s !== l.stage &&
+        isWonStage(l.stage) &&
+        !isWonStage(s) &&
+        !confirm('Reopen this booked deal? It will leave booked revenue.')
+      )
+        return
       if (!backdated) {
         if (verify)
           Object.assign(l, {
@@ -7858,7 +8833,28 @@ function callForm(id) {
     'Save call',
   )
   const f = $('editor').elements
+  $('modal').classList.add('quickCall')
+  const summary = $('callSummary'),
+    footer = document.createElement('div')
+  footer.className = 'postCallFooter'
+  summary.before(footer)
+  footer.append(
+    summary,
+    $('err'),
+    $('editor').querySelector(':scope > button.primary'),
+  )
+  let manual = false
+  f.due.oninput = () => {
+    manual = true
+  }
   f.out.onchange = () => {
+    const result = +f.out.value
+    if (!manual) {
+      const n = { 0: 1, 1: 1, 7: 24 }[result]
+      f.due.value = future || (n ? day(new Date(Date.now() + n * 3600000)) : '')
+    }
+    for (const el of $('editor').querySelectorAll('[data-outcome]'))
+      el.setAttribute('aria-pressed', String(+el.dataset.outcome === result))
     let stage =
       [
         l.stage,
@@ -7889,6 +8885,15 @@ function callForm(id) {
   function summarize() {
     const s = +f.stage.value,
       older = last && last.time > f.time.value
+    $('reminderHint').textContent = manual
+      ? ''
+      : future
+        ? 'Existing reminder'
+        : f.due.value
+          ? 'Suggested time'
+          : l.due
+            ? 'Previous reminder due'
+            : ''
     $('callbackFields').hidden = older || !isOpenStage(s)
     $('callSummary').innerHTML =
       `<div class="row">${outcomes()[+f.out.value] || 'Current stage'} ${svg('arrow-right', 14)} ${badge(s)}</div><small>${older ? 'Earlier call · this entry will only update call history.' : !isOpenStage(s) ? 'The callback reminder will be cleared.' : f.due.value ? 'Callback · ' + niceDate(f.due.value) : 'No callback scheduled'}</small>`
@@ -7900,7 +8905,7 @@ function setReminder(n) {
   $('editor').elements.due.value = n
     ? day(new Date(Date.now() + n * 3600000))
     : ''
-  $('editor').oninput()
+  $('editor').elements.due.dispatchEvent(new Event('input', { bubbles: true }))
 }
 let callRows = []
 function callSearch(c) {
@@ -7929,6 +8934,97 @@ function refreshLogs() {
   )
 }
 
+// One event stream per staff member per workday. The HTTP adapter supplies its own clock.
+// Milliseconds are kept until display to avoid rounding every pulse to a minute.
+const activityClock = (() => {
+  const timeout = 25000,
+    idle = 300000,
+    review = 1800000
+  function record(shifts, event, ts) {
+    const { type, tab } = event
+    let s = shifts.at(-1)
+    if (type === 'in') {
+      if (!s || s.out)
+        shifts.push({ start: ts, seen: ts, mode: 'away', spans: [] })
+      return
+    }
+    if (!s || s.out || ts < s.seen) return
+    if (type === 'note') {
+      s.note = event.note.trim().slice(0, 240)
+      return
+    }
+    // A background tab cannot stop or extend another tab's active interval.
+    if ((type === 'idle' || type === 'away') && s.tab !== tab) return
+    if (s.mode === 'active' && ts - s.seen <= timeout) {
+      const span = s.spans.at(-1)
+      if (span?.[1] === s.seen) span[1] = ts
+      else if (ts > s.seen) s.spans.push([s.seen, ts])
+    }
+    s.seen = ts
+    s.mode = type
+    s.tab = tab
+    if (type === 'out') s.out = ts
+  }
+  function totals(shifts, ts, current = true) {
+    let active = 0,
+      elapsed = 0,
+      longest = 0,
+      gaps = []
+    const last = shifts.at(-1)
+    const live =
+      last &&
+      !last.out &&
+      current &&
+      last.mode === 'active' &&
+      ts - last.seen <= timeout
+    function gap(a, b) {
+      if (b <= a) return
+      gaps.push([a, b])
+      longest = Math.max(longest, b - a)
+    }
+    for (const s of shifts) {
+      const end = Math.max(s.start, s.out ?? (current ? ts : s.seen))
+      elapsed += end - s.start
+      let cursor = s.start
+      for (const [from, to] of s.spans) {
+        gap(cursor, from)
+        active += to - from
+        cursor = to
+      }
+      if (s === last && live) {
+        gap(cursor, s.seen)
+        active += Math.max(0, end - s.seen)
+      } else gap(cursor, end)
+    }
+    const missing = last && !last.out && !current
+    const state = !last
+      ? 'No tracking'
+      : last.out
+        ? 'Checked out'
+        : missing
+          ? 'No check-out'
+          : live
+            ? 'In CRM'
+            : last.mode === 'idle'
+              ? 'Idle'
+              : 'Away'
+    return {
+      active,
+      elapsed,
+      away: Math.max(0, elapsed - active),
+      longest,
+      gaps,
+      state,
+      live,
+      missing,
+      flag: missing || longest >= review,
+    }
+  }
+  return { record, totals, timeout, idle, review }
+})()
+if (typeof module !== 'undefined' && module.exports)
+  module.exports = activityClock
+
 // Attendance belongs to the workspace, independent of sales filters.
 // Employee keys 0–9 and lead keys 10–11 are stable across profile changes.
 let ledger,
@@ -7950,6 +9046,7 @@ const teamReps = (i) =>
 const ledgerKey = () => 'revenueStaffV1-' + h
 const workday = (date) => ![0, 6].includes(new Date(date + 'T12:00').getDay())
 function readLedger() {
+  if (transport) return ledgerCache[h] || null
   try {
     return JSON.parse(localStorage.getItem(ledgerKey()))
   } catch {
@@ -7958,6 +9055,7 @@ function readLedger() {
 }
 function saveLedger() {
   ledgerCache[h] = ledger
+  if (transport) return true
   try {
     localStorage.setItem(ledgerKey(), JSON.stringify(ledger))
     return true
@@ -7967,7 +9065,8 @@ function saveLedger() {
   }
 }
 const ledgerCache = {}
-function enterAttendance() {
+function enterAttendance(explicit = false) {
+  if (transport) delete ledgerCache[h]
   staffDepartment = -1
   staffMonth = 0
   staffDate = today()
@@ -7989,43 +9088,16 @@ function enterAttendance() {
     }
     ledger.migrated = true
   }
-  if (role !== 2) {
-    const id = staffKey(),
-      row = (ledger.days[today()] ??= {})
-    if (!row[id]?.start && row[id]?.status !== 'Checked out' && !row[id]?.by) {
-      row[id] = {
-        start: now().slice(11),
-        status: 'Present',
-        note: 'Automatic check-in',
-      }
-      toast('Checked in · ' + profileName() + ' · ' + clock(row[id].start))
-    }
-  }
   saveLedger()
+  openSession(explicit)
 }
 function checkOut() {
-  if (role === 2) return
-  const date = today(),
-    id = staffKey()
-  ledger = readLedger() || ledger
-  const row = (ledger.days[date] ??= {})
-  if (row[id]?.end) return toast('Already checked out today.')
-  if (!row[id]?.start && row[id]?.by)
-    return toast('Ask your manager to correct today’s attendance.')
-  if (!row[id]?.start)
-    row[id] = {
-      start: now().slice(11),
-      status: 'Present',
-      note: 'Manual check-in',
-    }
-  else row[id].end = now().slice(11)
-  saveLedger()
-  draw()
+  clockAction()
 }
 function staffRecord(i, date) {
   const saved = ledger.days[date]?.[i]
   if (saved) return saved
-  if (date >= ledger.start || !workday(date))
+  if (transport || date >= ledger.start || !workday(date))
     return { status: workday(date) ? 'Not checked in' : 'Day off' }
   const n = +date.slice(-2) + i * 11 + Number(date.slice(5, 7))
   if (n % 29 === 0) return { status: 'Leave', sample: true }
@@ -8043,7 +9115,14 @@ function attendanceBadge(r) {
   return `<span class="badge" style="--tone:${text === 'Absent' ? '#ffa38a' : text === 'Late' ? '#f5bd65' : attended(r) ? '#7edaae' : '#c7c1b7'}"><i></i>${text}</span>`
 }
 const staffHours = (r) =>
-  r.start && r.end ? Math.max(0, minutes(r.end) - minutes(r.start)) : 0
+  r.sessions?.length && !r.by
+    ? Math.floor(
+        r.sessions.reduce((n, s) => n + (s.out ? s.out - s.start : 0), 0) /
+          60000,
+      )
+    : r.start && r.end
+      ? Math.max(0, minutes(r.end) - minutes(r.start))
+      : 0
 const durationText = (n) => Math.floor(n / 60) + 'h ' + (n % 60) + 'm'
 function staffDates(m) {
   const first = key(m) + '-01',
@@ -8054,7 +9133,8 @@ function staffDates(m) {
 }
 function staffStats(i, m, ls = monthWins(m, db.list)) {
   const ids = teamReps(i)
-  const rows = staffDates(m).map((d) => staffRecord(i, d))
+  const dates = staffDates(m),
+    rows = dates.map((d) => staffRecord(i, d))
   const pay = ledger.pay[key(m)]?.[i] || {}
   const base =
     pay.base ??
@@ -8066,6 +9146,7 @@ function staffStats(i, m, ls = monthWins(m, db.list)) {
     present: rows.filter(attended).length,
     leave: rows.filter((r) => r.status === 'Leave').length,
     absent: rows.filter((r) => r.status === 'Absent').length,
+    activeMs: rows.reduce((a, r, k) => a + clockResult(r, dates[k]).active, 0),
     hours: rows.reduce((a, r) => a + staffHours(r), 0),
     v: sum(ls.filter((l) => ids.includes(l.owner))),
     goal: goalPerRep() * ids.length,
@@ -8090,6 +9171,12 @@ function staffHistory(i) {
         r.start ? clock(r.start) : '—',
         r.end ? clock(r.end) : '—',
         r.end ? durationText(staffHours(r)) : '—',
+        r.sessions?.length
+          ? btn(
+              timerText(clockResult(r, d).active),
+              'viewDayReport(' + i + ",'" + d + "')",
+            )
+          : '—',
         r.sample ? 'Sample' : esc(r.note) || '—',
         mayCorrect(i) ? btn('Edit', 'correctTime(' + i + ",'" + d + "')") : '',
       )
@@ -8097,13 +9184,14 @@ function staffHistory(i) {
     .join('')
   openForm(
     staffNames()[i] + ' · ' + mon(staffMonth),
-    table('Day|Status|In|Out|Hours|Note|', rows),
+    table('Day|Status|In|Out|Hours|In CRM|Note|', rows),
   )
   $('modal').classList.add('wideModal')
   labelStaffTables($('modal'))
 }
 const mayCorrect = (i) =>
-  role === 2 || (role === 1 && !isManager(i) && teamOf(i) === profileId)
+  !transport &&
+  (role === 2 || (role === 1 && !isManager(i) && teamOf(i) === profileId))
 function correctTime(i, date) {
   if (!mayCorrect(i)) return
   const r = staffRecord(i, date),
@@ -8136,7 +9224,12 @@ function correctTime(i, date) {
           return error('Choose a time that has already passed.')
       } else d.start = d.end = ''
       ledger = readLedger() || ledger
-      ;(ledger.days[date] ??= {})[i] = { ...d, status, by: profileName() }
+      ;(ledger.days[date] ??= {})[i] = {
+        ...d,
+        status,
+        by: profileName(),
+        sessions: r.sessions,
+      }
       saveLedger()
       $('modal').close()
       draw()
@@ -8151,7 +9244,7 @@ function payslip(i) {
   openForm(
     'Draft payslip',
     `<div class="slipHead"><p>${product} · ${mon(staffMonth)} · Sample data</p><h2>${n}</h2>${staffTitle(i)} · ${depts[staffTeam(i)]}</div>
- <div class="line">${s.present} days attended · ${s.leave} leave · ${s.absent} absent · ${durationText(s.hours)} logged</div>
+ <div class="line">${s.present} days attended · ${s.leave} leave · ${s.absent} absent · ${durationText(s.hours)} shift time · ${timerText(s.activeMs)} in CRM</div>
  <div class="line">${isManager(i) ? 'Team' : 'Individual'} revenue · ${money(s.v)} of ${money(s.goal)} (${pct(s.v, s.goal)})${meter(s.v, s.goal)}</div>
  ${field('base', 'Monthly salary (₹)', s.base, 'number', 'min="0" max="99999999" required')}
  <div class="grid">${field('bonus', 'Incentive (₹)', s.bonus, 'number', 'min="0" max="99999999" required') + field('deduction', 'Deductions (₹)', s.deduction, 'number', 'min="0" max="99999999" required')}</div>
@@ -8204,15 +9297,7 @@ function printSlip(i) {
 }
 function attendance() {
   ledger = readLedger() || ledger
-  const ids = staffNames()
-    .map((n, i) => i)
-    .filter((i) =>
-      role === 2
-        ? staffDepartment < 0 || staffTeam(i) === staffDepartment
-        : role === 1
-          ? staffTeam(i) === profileId
-          : i === staffKey(),
-    )
+  const ids = staffScope()
   const payroll = role === 2 && attendanceTab === 1
   const chosen = ids.filter((i) => staffFilter === -1 || i === staffFilter)
   const filters = role
@@ -8222,7 +9307,7 @@ function attendance() {
     'Attendance month',
     Array.from({ length: 12 }, (_, i) => mon(i)),
     staffMonth,
-    'staffMonth=+this.value;staffDate=staffMonth?shift(key(staffMonth-1)+"-01",-1):today();draw()'.replaceAll(
+    'staffMonth=+this.value;staffDate=staffMonth?shift(key(staffMonth-1)+"-01",-1):today();fetchMonth(key(staffMonth));draw()'.replaceAll(
       '"',
       "'",
     ),
@@ -8254,10 +9339,7 @@ function attendance() {
       attendanceTab,
       (i) => 'attendanceTab=' + i + ';draw()',
     )
-  else {
-    const mine = staffRecord(staffKey(), today())
-    header += `<section class="box row checkStrip"><div class="marker">${svg('clock')}</div><div class="grow"><h3>${profileName()} · Today</h3><p>${mine.start ? 'Checked in at ' + clock(mine.start) : 'No check-in recorded'}${mine.end ? ' · Checked out at ' + clock(mine.end) : ''} · ${zone()}</p></div>${mine.end || (!mine.start && mine.by) ? attendanceBadge(mine) : action('clock', mine.start ? 'Check out' : 'Check in', 'checkOut()', 'primary')}</section>`
-  }
+  else header += shiftCard()
   const won = monthWins(staffMonth, db.list)
   const stats = chosen.map((i) => staffStats(i, staffMonth, won))
   const tally = (k) => stats.reduce((a, s) => a + s[k], 0)
@@ -8305,65 +9387,22 @@ function attendance() {
       )
     )
   }
-  const rows = chosen.map((i) => staffRecord(i, staffDate))
-  const dateControl = `<input aria-label="Attendance date" type="date" value="${staffDate}" min="${key(11)}-01" max="${today()}" onchange="if(this.value&&this.checkValidity()){staffDate=this.value;staffMonth=Array.from({length:12},(_,i)=>key(i)).indexOf(staffDate.slice(0,7));draw()}">`
-  const present = rows.filter(attended).length
   return (
     header +
-    (role
-      ? kpis(
-          metric('Attended', present, 'Of ' + rows.length + ' people'),
-          metric(
-            staffDate === today() ? 'Still working' : 'Missing check-out',
-            rows.filter((r) => r.start && !r.end).length,
-            'Checked in without check-out',
-          ),
-          metric(
-            'On leave',
-            rows.filter((r) => r.status === 'Leave').length,
-            'Approved leave',
-          ),
-          metric(
-            'Absent',
-            rows.filter((r) => r.status === 'Absent').length,
-            'Recorded absences',
-          ),
-        )
-      : '') +
-    panel(
-      'Daily register · ' + dayOf(staffDate),
-      table(
-        'Staff member|Status|Check-in|Check-out|Hours|',
-        rows
-          .map((r, n) =>
-            tr(
-              staffLabel(chosen[n]),
-              attendanceBadge(r),
-              r.start ? clock(r.start) : '—',
-              r.end ? clock(r.end) : '—',
-              r.end ? durationText(staffHours(r)) : '—',
-              mayCorrect(chosen[n])
-                ? btn(
-                    'Edit',
-                    'correctTime(' + chosen[n] + ",'" + staffDate + "')",
-                  )
-                : btn('History', 'staffHistory(' + chosen[n] + ')'),
-            ),
-          )
-          .join(''),
-      ),
-      dateControl,
-    ) +
+    '<div id="dailyRoster">' +
+    dailyRegister() +
+    '</div>' +
     panel(
       'Monthly attendance · ' + mon(staffMonth),
       table(
-        'Staff member|Days attended|Hours logged|Leave|Absent|Revenue target reached|',
+        'Staff member|Days attended|Shift hours|In CRM|Leave|Absent|Revenue target reached|',
         stats
           .map((s) =>
             tr(
               staffLabel(s.i),
               s.present,
               durationText(s.hours),
+              timerText(s.activeMs),
               s.leave,
               s.absent,
               pct(s.v, s.goal) + meter(s.v, s.goal),
@@ -8373,7 +9412,7 @@ function attendance() {
           .join(''),
       ),
     ) +
-    '<p>Check-in is automatic on first entry each day. Check out here when finished. Hours include completed shifts only. Earlier sample weekdays are for practice.</p>'
+    '<p>Shift hours use completed check-ins and check-outs. CRM time measures foreground activity only. Earlier sample shifts have no tracking data.</p>'
   )
 }
 
@@ -8394,24 +9433,19 @@ function presenceSummary() {
   ).length
   return action(
     'calendar-check',
-    present + ' of 12 checked in today',
+    '<span id="attendanceCount">' + present + ' of 12 checked in today</span>',
     'attendanceTab=0;staffMonth=0;staffDate=today();staffDepartment=staffFilter=-1;navigate(8)',
   )
 }
 function checkShortcut() {
   if (role === 2) return ''
-  const r = staffRecord(staffKey(), today())
   return action(
-    'calendar-check',
-    r.end
-      ? 'Checked out · ' + clock(r.end)
-      : r.start
-        ? 'Checked in · ' + clock(r.start)
-        : 'Attendance',
+    'clock',
+    '<span data-clock="chip">Attendance</span>',
     'navigate(8)',
+    'myClock',
   )
 }
-
 // The same register reads as labelled cards on a phone and a comparison table on desktop.
 function labelStaffTables(root) {
   for (const t of root.querySelectorAll('table')) {
@@ -8423,6 +9457,582 @@ function labelStaffTables(root) {
       )
     }
   }
+}
+
+// No telemetry is sent in the public prototype. A trusted host can provide a
+// same-origin, session-authenticated transport. See server/README.md.
+const transport = window.revenueAttendance
+const clockTab = crypto.randomUUID?.() || Math.random().toString(36).slice(2)
+let sessionDay = '',
+  lastInput = 0,
+  lastPulse = 0,
+  lastMode = '',
+  syncError = false,
+  clockConnection = 0
+const localHour = (stamp) => day(new Date(stamp)).slice(11)
+const timerText = (ms) => {
+  const s = Math.floor(Math.max(0, ms) / 1000)
+  return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60]
+    .map(pad)
+    .join(':')
+}
+function clockResult(r, date = today()) {
+  return activityClock.totals(r?.sessions || [], Date.now(), date === today())
+}
+function personalClock() {
+  return clockResult(ledger.days[today()]?.[staffKey()])
+}
+function requestEntry(r, i) {
+  if (r === 2) return enter(r, i)
+  const record = readLedger()?.days[today()]?.[r ? 10 + i : i]
+  const resume = record?.start && !record.end
+  openForm(
+    resume ? 'Resume your shift' : 'Check in for today',
+    `<div class="welcomeClock">${svg('clock', 24)}<div><h3>${roster()[r][i]}</h3><p>${product} · ${roles[r]} · ${dayOf(today())}</p></div><b class="push">${clock(now().slice(11))}</b></div>
+  <p>Your CRM timer runs while this tab is visible and focused. It pauses when you switch tabs, close the site or go five minutes without interacting.</p>
+  <p>${r ? 'Executives' : 'Your lead and executives'} can see CRM time and gaps of 30 minutes or more. Add context for calls, research or breaks in Attendance. No other sites or typed content are recorded.</p>
+  <small>${transport ? 'Attendance sync is enabled.' : 'Demo · Stored only in this browser.'} Check out in Attendance when you finish.</small>`,
+    () => {
+      $('modal').close()
+      enter(r, i, true)
+    },
+    resume ? 'Resume shift' : 'Check in',
+  )
+}
+function stopSession() {
+  if (db && sessionDay && role !== 2) pulse('away')
+  sessionDay = ''
+  clockConnection++
+}
+function openSession(explicit) {
+  clockConnection++
+  syncError = false
+  if (transport?.bindDemo) transport.bindDemo(h, role, profileId)
+  sessionDay = role === 2 ? '' : today()
+  lastInput = Date.now()
+  lastMode = ''
+  if (role !== 2) {
+    const old = ledger.days[today()]?.[staffKey()]
+    if ((!old?.by || old.start) && (!old?.end || explicit)) {
+      pulse('in')
+      pulse()
+      toast(
+        'Checked in · ' +
+          profileName() +
+          ' · ' +
+          clock(ledger.days[today()][staffKey()].start),
+      )
+    }
+  }
+  if (transport) fetchMonth(key(0))
+}
+function updateRemote(data, epoch) {
+  if (epoch !== clockConnection || !db) return
+  if (
+    data.workspace !== h ||
+    data.role !== role ||
+    data.profileId !== profileId
+  )
+    throw new Error('Attendance session mismatch')
+  for (const [date, peopleRows] of Object.entries(data.days)) {
+    const row = (ledger.days[date] ??= {})
+    for (const [i, sessions] of Object.entries(peopleRows)) {
+      const first = sessions[0],
+        last = sessions.at(-1)
+      if (!first) continue
+      row[i] = {
+        ...row[i],
+        status: 'Present',
+        start: localHour(first.start),
+        end: last.out ? localHour(last.out) : '',
+        sessions,
+      }
+    }
+  }
+  syncError = false
+  if (
+    page === 8 &&
+    !$('modal').open &&
+    data.month === key(staffMonth) &&
+    !$('content').contains(document.activeElement)
+  )
+    draw()
+  refreshFlags()
+}
+function fetchMonth(monthKey) {
+  if (!transport || !db) return
+  const epoch = clockConnection
+  transport
+    .read(monthKey)
+    .then((data) => updateRemote(data, epoch))
+    .catch(() => {
+      if (epoch === clockConnection) syncError = true
+    })
+}
+function sendClock(event) {
+  if (!transport) return
+  const epoch = clockConnection
+  transport
+    .send(event)
+    .then((data) => updateRemote(data, epoch))
+    .catch(() => {
+      if (epoch === clockConnection) syncError = true
+    })
+}
+function pulse(force, note) {
+  if (!db || role === 2 || !sessionDay) return
+  const ts = Date.now()
+  if (sessionDay !== today()) {
+    lastMode = ''
+    sessionDay = ''
+    staffDate = today()
+    staffMonth = 0
+    toast('A new day has started. Check in again from Attendance.')
+    if (page === 8 && !$('modal').open) draw()
+    return
+  }
+  const mine = staffKey(),
+    visible = !document.hidden && document.hasFocus()
+  const inactive = ts - lastInput >= activityClock.idle
+  const type = force || (!visible ? 'away' : inactive ? 'idle' : 'active')
+  if (
+    !force &&
+    type === lastMode &&
+    (type !== 'active' || ts - lastPulse < 10000)
+  )
+    return
+  ledger = readLedger() || ledger
+  const row = (ledger.days[sessionDay] ??= {})
+  let r = row[mine]
+  if (type === 'in') {
+    if (!r || !r.start)
+      r = row[mine] = { status: 'Present', start: localHour(ts) }
+    r.sessions ??= []
+    r.end = ''
+  }
+  if (!r?.sessions || (r.end && type !== 'in')) return
+  const evt = { type, tab: clockTab, ...(type === 'note' ? { note } : {}) }
+  const cutoff =
+    type === 'idle' ? Math.min(ts, lastInput + activityClock.idle) : ts
+  activityClock.record(r.sessions, evt, cutoff)
+  if (type === 'out') r.end = localHour(ts)
+  if (type !== 'note') {
+    lastMode = type
+    lastPulse = ts
+  }
+  saveLedger()
+  sendClock(evt)
+}
+function onInput() {
+  if (!db || role === 2 || document.hidden || !document.hasFocus()) return
+  const nowMs = Date.now()
+  if (nowMs - lastInput < 500 && lastMode === 'active') return
+  if (nowMs - lastInput >= activityClock.idle && lastMode === 'active')
+    pulse('idle')
+  lastInput = nowMs
+  pulse()
+}
+for (const event of [
+  'pointerdown',
+  'pointermove',
+  'keydown',
+  'wheel',
+  'touchstart',
+  'scroll',
+])
+  document.addEventListener(event, onInput, { passive: true, capture: true })
+for (const event of ['blur', 'pagehide'])
+  window.addEventListener(event, () => pulse('away'))
+for (const event of ['focus', 'pageshow'])
+  window.addEventListener(event, () => {
+    pulse()
+    paintClocks()
+  })
+document.addEventListener('visibilitychange', () => {
+  pulse(document.hidden ? 'away' : undefined)
+  paintClocks()
+})
+document.addEventListener('freeze', () => pulse('away'))
+window.addEventListener('storage', (e) => {
+  if (!db || e.key !== ledgerKey() || !e.newValue) return
+  ledger = readLedger() || ledger
+  paintClocks()
+  if (page === 8 && !$('modal').open) refreshRegister()
+})
+function clockAction() {
+  const r = ledger.days[today()]?.[staffKey()]
+  if (r?.by && !r.start)
+    return toast('Ask your manager to correct today’s attendance.')
+  if (r?.start && !r.end) {
+    pulse('out')
+    if (!r.sessions) {
+      r.end = now().slice(11)
+      saveLedger()
+    }
+    sessionDay = ''
+    toast('Checked out · ' + timerText(personalClock().active) + ' in CRM')
+  } else {
+    sessionDay = today()
+    lastInput = Date.now()
+    pulse('in')
+    pulse()
+  }
+  staffDate = today()
+  staffMonth = 0
+  draw()
+}
+function contextNote() {
+  const shifts = ledger.days[today()]?.[staffKey()]?.sessions
+  if (!shifts?.length) return
+  openForm(
+    'Add context for today',
+    `<p>Tell your manager about work outside the CRM, such as a phone call, meeting or research. This note does not change your timer.</p><label>Shift note<textarea rows="4" maxlength="240" name="note">${esc(shifts.at(-1).note)}</textarea></label>`,
+    (d) => {
+      pulse('note', d.note)
+      $('modal').close()
+      draw()
+    },
+    'Save note',
+  )
+}
+function refreshRegister() {
+  const region = $('dailyRoster')
+  if (region && !$('modal').open && !region.contains(document.activeElement)) {
+    const left = region.querySelector('.scroll')?.scrollLeft || 0
+    region.innerHTML = dailyRegister()
+    if (region.querySelector('.scroll'))
+      region.querySelector('.scroll').scrollLeft = left
+    labelStaffTables(region)
+  }
+}
+function paintClocks() {
+  if (!db || document.hidden) return
+  if (role !== 2) {
+    const c = personalClock()
+    for (const el of document.querySelectorAll('[data-clock]')) {
+      const name = el.dataset.clock
+      const text =
+        name === 'state'
+          ? c.state
+          : name === 'chip'
+            ? c.state === 'No tracking'
+              ? 'Check in'
+              : c.state === 'Checked out'
+                ? 'Checked out'
+                : c.state + ' · ' + timerText(c.active)
+            : timerText(c[name])
+      if (el.textContent !== text) el.textContent = text
+    }
+  }
+  if (role && $('attendanceCount'))
+    $('attendanceCount').textContent =
+      staffNames().filter((_, i) => attended(staffRecord(i, today()))).length +
+      ' of 12 checked in today'
+  for (const el of document.querySelectorAll('.syncIssue'))
+    el.hidden = !syncError
+}
+let timerStep = 0
+setInterval(() => {
+  if (!db) return
+  if (role !== 2) pulse()
+  if (document.hidden) return
+  paintClocks()
+  if (++timerStep % 15 === 0) {
+    if (role && transport) fetchMonth(page === 8 ? key(staffMonth) : key(0))
+    if (page === 8 && staffDate === today()) refreshRegister()
+    refreshFlags()
+  }
+}, 1000)
+
+function shiftCard() {
+  const r = staffRecord(staffKey(), today()),
+    c = clockResult(r)
+  const running = r.start && !r.end
+  return `<section class="box shiftCard"><div class="row">
+ <div class="grow"><div class="row"><h2>My shift</h2><span class="stateDot" data-clock="state">${c.state}</span></div><p>${r.start ? 'Started ' + clock(r.start) : 'Start your shift to track CRM time'}${r.end ? ' · Finished ' + clock(r.end) : ''} · ${zone()}</p></div>
+ ${running ? btn('Add context', 'contextNote()') : ''}${action('clock', running ? 'Check out' : 'Check in', 'clockAction()', 'primary')}</div>
+ <div class="clockValues">${[
+   ['active', 'Time in CRM'],
+   ['away', 'Time away'],
+   ['elapsed', 'Shift duration'],
+ ]
+   .map(
+     ([k, text]) =>
+       `<div><small>${text}</small><b data-clock="${k}">${timerText(c[k])}</b></div>`,
+   )
+   .join('')}</div>
+ <p>Switching tabs or leaving the window pauses CRM time. It also pauses after 5 idle minutes. Time away can include calls, meetings and research.</p>
+ ${r.sessions?.length ? btn('View my day', 'viewDayReport(' + staffKey() + ",'" + today() + "')", 'plain textLink') : ''}</section>`
+}
+function staffScope() {
+  return staffNames()
+    .map((_, i) => i)
+    .filter((i) =>
+      role === 2
+        ? staffDepartment < 0 || staffTeam(i) === staffDepartment
+        : role === 1
+          ? staffTeam(i) === profileId
+          : i === staffKey(),
+    )
+}
+function dayRow(i, d) {
+  const r = staffRecord(i, d)
+  const calc = clockResult(r, d)
+  const tracked = r.sessions?.length
+  const status = tracked
+    ? `<span class="stateDot ${calc.live ? 'live' : ''}">${calc.state}</span>`
+    : attendanceBadge(r)
+  return tr(
+    staffLabel(i),
+    status,
+    r.start ? clock(r.start) + (r.end ? ' – ' + clock(r.end) : '') : '—',
+    tracked ? timerText(calc.active) : '—',
+    tracked ? timerText(calc.away) : '—',
+    calc.flag
+      ? `<span class="attention">${calc.missing ? 'Missing check-out' : timerText(calc.longest) + ' gap'}</span>`
+      : '—',
+    btn('Day details', 'viewDayReport(' + i + ",'" + d + "')") +
+      (mayCorrect(i) ? btn('Edit', 'correctTime(' + i + ",'" + d + "')") : ''),
+  )
+}
+function dailyRegister() {
+  const ids = staffScope().filter((i) => staffFilter < 0 || staffFilter === i)
+  const rows = ids.map((i) => staffRecord(i, staffDate)),
+    stats = rows.map((r) => clockResult(r, staffDate))
+  const dateControl = `<input aria-label="Attendance date" type="date" value="${staffDate}" min="${key(11)}-01" max="${today()}" onchange="if(this.value&&this.checkValidity()){staffDate=this.value;staffMonth=Array.from({length:12},(_,i)=>key(i)).indexOf(staffDate.slice(0,7));fetchMonth(key(staffMonth));draw()}">`
+  return (
+    (role
+      ? kpis(
+          metric(
+            'Checked in',
+            rows.filter(attended).length,
+            'Of ' + ids.length + ' people',
+          ),
+          staffDate === today()
+            ? metric(
+                'In CRM now',
+                stats.filter((x) => x.live).length,
+                'Focused, recently active',
+              )
+            : metric(
+                'On leave',
+                rows.filter((r) => r.status === 'Leave').length,
+                'Recorded leave',
+              ),
+          metric(
+            'Time in CRM',
+            timerText(stats.reduce((a, x) => a + x.active, 0)),
+            'Tracked shifts only',
+          ),
+          metric(
+            'Needs review',
+            stats.filter((x) => x.flag).length,
+            '30+ min gap or missed check-out',
+          ),
+        )
+      : '') +
+    panel(
+      'Daily register · ' + dayOf(staffDate),
+      table(
+        'Staff member|Status|In – out|In CRM|Away|Review|',
+        ids.map((i) => dayRow(i, staffDate)).join(''),
+      ) +
+        '<p class="muted">Select Day details for calls, meetings and time away. A gap is a reason to ask for context. It does not establish that work stopped.</p>',
+      dateControl,
+    )
+  )
+}
+function viewDayReport(i, d) {
+  if (
+    (role === 0 && i !== staffKey()) ||
+    (role === 1 && staffTeam(i) !== profileId)
+  )
+    return
+  const r = staffRecord(i, d),
+    result = clockResult(r, d)
+  const ids = teamReps(i),
+    rows = db.logs.filter((c) => ids.includes(c.rep) && c.time.startsWith(d))
+  const leads = db.list.filter((l) => ids.includes(l.owner))
+  const bookedDeals = leads.filter((l) => isWonStage(l.stage) && l.won === d)
+  const meetings = db.events.filter(
+    (e) => e.date === d && ids.includes(e.rep) && e.type !== 2,
+  )
+  const note = r.sessions
+    ?.filter((s) => s.note)
+    .map((s) => '<p>' + esc(s.note) + '</p>')
+    .join('')
+  const gaps = result.gaps.filter(([a, b]) => b - a >= 1000).reverse()
+  const stamp = (t) => new Date(t).toLocaleTimeString('en-GB')
+  openForm(
+    staffNames()[i] + ' · ' + dayOf(d),
+    `<p>${staffTitle(i)} · ${result.state}</p>
+ <div class="clockValues"><div><small>In CRM</small><b>${timerText(result.active)}</b></div><div><small>Away</small><b>${timerText(result.away)}</b></div></div>
+ <h3>${isManager(i) ? 'Team outcomes' : 'Sales activity'}</h3>
+ <p>${rows.length} calls · ${connected(rows)} connected · ${booked(rows)} demos booked · ${meetings.length} scheduled meetings</p>
+ <p>${bookedDeals.length} deals won · ${money(sum(bookedDeals))} booked ${d === today() ? ' · ' + leads.filter(late).length + ' callbacks overdue' : ''}</p>
+ <h3>Shift notes</h3>${note || '<p>No context added.</p>'}
+ <h3>Time away from CRM</h3>
+ <p>Includes time in other apps and inactivity. Gaps of at least 30 minutes are highlighted for review.</p>
+ ${gaps.length ? table('From|To|Duration', gaps.map(([a, b]) => tr(stamp(a), stamp(b), `<span class="${b - a >= activityClock.review ? 'attention' : ''}">${timerText(b - a)}</span>`)).join('')) : empty(r.sessions?.length ? 'No gaps recorded' : 'No tracked shift for this day')}
+ ${btn('Monthly history', 'staffHistory(' + i + ')')}`,
+  )
+}
+function reviewIds() {
+  if (!role) return []
+  return staffNames()
+    .map((_, i) => i)
+    .filter(
+      (i) =>
+        (role === 2 || staffTeam(i) === profileId) &&
+        i !== staffKey() &&
+        (dept < 0 || staffTeam(i) === dept) &&
+        (who < 0 || who === i),
+    )
+}
+function reviewFlags() {
+  const ids = reviewIds()
+  return ids.filter((i) => clockResult(staffRecord(i, today())).flag)
+}
+function flagsButton() {
+  if (!role) return ''
+  const count = reviewFlags().length
+  return `<button class="reviewButton ${count ? 'attention' : ''}" onclick="reviewPanel()">${svg('flag', 15)}<span class="reviewCount">${count} to review</span></button>`
+}
+function refreshFlags() {
+  if (!role) return
+  const n = reviewFlags().length
+  if ($('briefFlags')) $('briefFlags').textContent = n
+  for (const el of document.querySelectorAll('.reviewCount')) {
+    el.textContent = n + ' to review'
+    el.parentElement.classList.toggle('attention', n > 0)
+  }
+}
+function reviewPanel() {
+  const ids = reviewFlags()
+  openForm(
+    'Attendance review · Today',
+    `<p>Check long gaps against sales activity and notes. A call, demo or research can take someone outside the CRM.</p>${
+      ids
+        .map((i) => {
+          const c = clockResult(staffRecord(i, today()))
+          return `<div class="line row"><b>${staffNames()[i]}</b><span class="attention">${timerText(c.longest)} away</span>${btn('Day details', 'viewDayReport(' + i + ",'" + today() + "')", 'push')}</div>`
+        })
+        .join('') || empty('No gaps of 30 minutes or more')
+    }${btn('Open attendance', 'modal.close();staffDepartment=dept;staffFilter=who;attendanceTab=staffMonth=0;staffDate=today();navigate(8)')}`,
+  )
+}
+
+function workspaceShell() {
+  const overdue = visible().filter(dueNow).length
+  const groups = [
+    ['Workspace', [0, 1, 4, 5, 2, 3]],
+    ['Sales', [6, 7, 10]],
+    ['People & tools', [8, ...(role ? [9] : []), 11]],
+  ]
+  const navItem = (i) =>
+    `<button class="tab ${i === page ? 'active' : ''}" ${i === page ? 'aria-current="page"' : ''} aria-label="${pages[i]}" onclick="navigate(${i})">${svg(symbols[i], 18)}${pages[i]}${i === 4 && overdue ? '<span class="push navBadge">' + overdue + '</span>' : ''}</button>`
+  const brandIcon = `<button class="identity" title="Choose workspace" onclick="login()"><span class="brandMark">${mark()}</span><span>${brand}<small>${product}</small></span>${svg('chevrons-up-down', 15)}</button>`
+  const menu = `<div class="mobile menuBox">${icon('menu', 'Open navigation', "toggleMenu('mobileMenu',this)")}<div class="mobileMenu popover" hidden>${groups
+    .flatMap((x) => x[1])
+    .map((i) =>
+      action(
+        symbols[i],
+        pages[i],
+        'navigate(' + i + ')',
+        i === page ? 'current' : '',
+      ),
+    )
+    .join('')}${action('arrow-left', 'Workspace', 'login()')}</div></div>`
+  const btnNew = `<button class="primary newBtn" aria-label="Add ${h ? 'Lead' : 'College'}" onclick="detail(-1)">${svg('plus', 17)}Add ${h ? 'lead' : 'college'}</button>`
+  return `<div class="main appShell">
+ <aside class="sidePanel">${brandIcon}
+ <nav class="pills" aria-label="Main"><i class="slider"></i>${groups.map(([name, items]) => '<small>' + name + '</small>' + items.map(navItem).join('')).join('')}</nav>
+ <button class="sideProfile" onclick="profileMenu()"><span class="avatar">${initials(profileName())}</span><span>${profileName()}<small>${roles[role]}</small></span>${svg('chevron-right', 15)}</button>
+ </aside>
+ <div class="workArea"><header class="topbar">${menu}
+ <span class="crumb">${product} ${svg('chevron-right', 15)} <b>${pages[page]}</b></span>
+ <div class="tools push"><button class="find" aria-label="Search pages and leads" onclick="searchAll()">${svg('search', 17)}<span>Search</span><kbd>⌘K</kbd></button>
+ ${role ? flagsButton() : ''}${role === 2 ? icon('printer', 'Print', 'window.print()') : checkShortcut()}${btnNew}
+ <button class="icon notify" title="Notifications" aria-label="Notifications" onclick="notifications()">${svg('bell', 18)}${overdue ? '<b>' + overdue + '</b>' : ''}</button>
+ <button class="profileButton" title="${profileName()} · Switch profile" aria-label="Workspace and profile" onclick="profileMenu()">${initials(profileName())}<i></i></button>
+ </div></header><div class="mobileContext">${flagsButton() + checkShortcut()}</div><p class="syncIssue danger" hidden>Attendance sync unavailable. Times may be incomplete.</p>
+ <main id="content" data-page="${page}"></main><footer>${titleProduct()} · Demo workspace · Fictional data · ${linkTo('Switch profile', 'login(h)')}</footer></div></div>`
+}
+function dayPriorities(ls) {
+  const due = ls.filter(dueNow).sort((a, b) => a.due.localeCompare(b.due))
+  return `<section class="box priorities"><div class="row"><h2>Callbacks</h2><small>${due.filter(late).length} overdue · ${due.filter((x) => !late(x)).length} later today</small>${action('arrow-right', 'Open Today', 'navigate(4)', 'push')}</div><div class="priorityList">${
+    due
+      .slice(0, 3)
+      .map(
+        (l) =>
+          `<div class="priorityItem"><button class="plain grow" onclick="detail(${l.id})"><small class="${late(l) ? 'danger' : 'good'}">${late(l) ? 'Overdue · ' : ''}${niceDate(l.due)}</small><b>${esc(l.name)}</b><small>${esc(l.contact) || 'No contact'}${role ? ' · ' + repName(l.owner) : ''}</small></button>${icon('phone-call', 'Log call with ' + esc(l.name), 'callForm(' + l.id + ')')}</div>`,
+      )
+      .join('') || '<p>All caught up. Open Today to plan the next calls.</p>'
+  }</div></section>`
+}
+function executiveBrief(ls) {
+  const open = ls.filter(active),
+    lateCalls = ls.filter(late)
+  return `<section class="box attentionBox"><div class="row"><h2>Needs attention</h2><small class="push">Right now</small></div>
+ <button onclick="navigate(4)"><span>Overdue follow-ups</span><b>${lateCalls.length}</b>${svg('chevron-right')}</button>
+ <button onclick="reviewPanel()"><span>Staff with long CRM gaps</span><b id="briefFlags">${reviewFlags().length}</b>${svg('chevron-right')}</button>
+ <button onclick="showList('Open pipeline')"><span>Open pipeline · ${open.length} leads</span><b>${short(sum(open))}</b>${svg('chevron-right')}</button>
+ <button onclick="openPayroll()"><span>Payroll & targets · ${mon(month)}</span>${svg('chevron-right')}</button></section>`
+}
+function leadSummary(id) {
+  const l = db.list[id],
+    latest = lastCalls.get(id)
+  const nextEvents = events().filter((e) => e.lead === id && !ended(e))
+  const updates = db.logs
+    .filter((c) => c.id === id)
+    .reverse()
+    .sort((a, b) => b.time.localeCompare(a.time))
+    .slice(0, 6)
+    .map((c) => ({
+      time: c.time,
+      html: `<b>${outcomes()[c.out]}</b> · ${esc(c.by || repName(c.rep))}<p>${esc(noteText(c))}</p>${c.next ? '<small>Next · ' + esc(c.next) + '</small>' : ''}`,
+    }))
+  const meetings = events()
+    .filter((e) => e.lead === id && ended(e))
+    .map((e) => ({
+      time: e.date + 'T' + e.start,
+      html:
+        linkTo(esc(e.title), 'eventInfo(' + e.id + ')') +
+        '<p>' +
+        esc(e.notes) +
+        '</p>',
+    }))
+  const entries = [
+    ...updates,
+    ...meetings,
+    ...(l.changes || []).map((e) => ({
+      time: e.time,
+      html: `${esc(e.by)} moved the lead from ${badge(e.from)} to ${badge(e.to)}`,
+    })),
+  ]
+  if (l.added) entries.push({ time: l.added, html: 'Lead added' })
+  const list = entries.sort((a, b) => b.time.localeCompare(a.time)).slice(0, 10)
+  openForm(
+    l.name,
+    `<div class="leadActions row">${role === 2 ? '' : logAction(id) + meetLink(id)}${action('pencil', 'Edit details', 'editLead(' + id + ')', role === 2 ? 'primary' : '')}</div>
+ <div class="row">${badge(l.stage)} <span>${repName(l.owner)}</span> <strong class="push">${money(plans[l.plan])} · ${planLabels()[l.plan]}</strong></div>
+ <div class="nextTask"><h3>Next step</h3><p>${!active(l) ? stages[l.stage] + (l.won ? ' · Booked ' + niceDate(l.won) : '') : esc(latest?.next) || (!l.verified ? 'Verify the decision maker' : l.due ? 'Call ' + esc(l.contact) : nextEvents.length ? 'Prepare for your meeting' : 'Set a follow-up or log your next call')}</p>
+ ${l.due ? '<b class="' + (late(l) ? 'danger' : 'good') + '">Callback · ' + niceDate(l.due) + '</b>' : ''}${nextEvents.map(agendaEntry).join('')}</div>
+ <div class="contactSummary"><h3>${esc(l.contact) || 'No contact yet'} ${l.verified ? '<small class="good">Verified</small>' : ''}</h3><p>${[l.title, displayPhone(l), l.email].filter(Boolean).map(esc).join(' · ')}</p>
+ <small>${[l.area, l.extra, l.info, l.partner].filter(Boolean).map(esc).join(' · ')}</small>
+ ${l.legacyPilot ? '<p>Previously Pilot live. The original booking is preserved.</p>' : ''}</div>
+ <div class="row"><h3>Recent activity</h3>${btn('Call history', 'thread(' + id + ')', 'push')}</div>
+ <div class="leadTimeline">${list.map((e) => `<article><small>${niceDate(e.time)}</small><div>${e.html}</div></article>`).join('') || empty('No updates yet')}</div>`,
+  )
+  $('modal').classList.add('summaryDialog')
+}
+function explainPipeline() {
+  openForm(
+    'How to read the pipeline',
+    `<h3>Open value</h3><p>The total plan value of leads still in progress. These are potential sales. Not interested and won leads are excluded.</p>
+ ${h ? '' : '<h3>Pilot</h3><p>The college is trying the product. Its plan value stays open until Paid or Closed. Earlier records marked Pilot live were already booked in the old CRM and appear under Closed.</p>'}
+ <h3>Won revenue</h3><p>${h ? 'Closed won marks a booking.' : 'Paid or Closed records a booking. Moving from Paid to Closed keeps the first booking date and counts the value once.'} Booked revenue uses plan prices. It is separate from cash received.</p>`,
+  )
 }
 
 boot(true)

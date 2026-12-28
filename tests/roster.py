@@ -17,6 +17,7 @@ with sync_playwright() as runner:
                 if not role and not person and not product:
                     page.screenshot(path='profiles-preview.png')
                 page.locator(f'[data-role="{role}"][data-person="{person}"]').evaluate('el=>el.click()')
+                if role!=2: page.locator('#editor > .primary').click()
                 result=page.evaluate('''()=>({
                      owner:profileId,role,product:h,name:profileName(), reps:names(),
                      valid:db.list.every(l=>!l.name.includes('undefined')&&l.area&&l.id===db.list[l.id].id),

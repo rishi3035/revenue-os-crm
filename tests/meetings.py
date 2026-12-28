@@ -12,7 +12,7 @@ with sync_playwright() as p:
  def check(s):assert t.evaluate(s),s
  def select(n,x):t.select_option('#editor [name='+n+']',x)
  try:
-  t.locator('.choice').first.click();t.locator('.roles button').first.click()
+  t.locator('.choice').first.click();t.locator('.roles button').first.click();hit('Check in')
   hit('Meetings');hit('Block time')
   shot('block')
   val('date','2027-02-23');val('start','09:10');val('end','10:10')
@@ -43,12 +43,12 @@ with sync_playwright() as p:
   t.evaluate('login(0);enter(0)')
   hit('Join demo');val('notes','Follow up tomorrow');hit('Save notes & leave')
   check("db.events.some(e=>e.notes==='Follow up tomorrow')")
-  hit('Log call');select('out','4');hit('Save call');hit('Choose a time');hit('Save booking')
+  t.locator('.queueRow .primary').first.click();select('out','4');hit('Save call');hit('Choose a time');hit('Save booking')
   check('!modal.open && page===3 && db.events.at(-1).type===1')
   hit('Add College');val('name','Sample Campus');hit('Add to open pool')
   check("!modal.open && db.list.at(-1).name==='Sample Campus'")
   t.locator('.card',has_text='Sample Campus').get_by_role('button').first.click()
-  select('stage','1');hit('Save changes');check("modal.open && document.getElementById('err').innerText.includes('Verify')")
+  t.locator('#editor .leadActions button').last.click();select('stage','1');hit('Save changes');check("modal.open && document.getElementById('err').innerText.includes('Verify')")
   val('contact','Avery');val('phone','1112223333');t.check('[name=verified]');hit('Save changes')
   check("!modal.open && db.list.at(-1).stage===1 && db.list.at(-1).owner===0")
   hit("Meetings")

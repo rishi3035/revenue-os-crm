@@ -372,7 +372,7 @@ function todayPage() {
       )
     : ''
   return (
-    heading(name, 'Daily call queue', scope() + checkShortcut()) +
+    heading(name, 'Daily call queue', scope() + logButton()) +
     kpis(
       metric(
         'Daily call target',
@@ -674,7 +674,10 @@ function logRows(c) {
             x.stage != null ? badge(+x.stage) : '—',
             esc(x.next || '') +
               (x.due ? '<small>' + niceDate(x.due) + '</small>' : ''),
-            btn('History', 'thread(' + x.id + ')'),
+            btn('History', 'thread(' + x.id + ')') +
+              (role !== 2 && inScope(db.list[x.id].owner)
+                ? btn('Log call', 'callForm(' + x.id + ')')
+                : ''),
           ),
         )
         .join(''),

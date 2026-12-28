@@ -121,23 +121,41 @@ function pickCall() {
   input.oninput()
   input.focus()
 }
+function quickOutcome(value) {
+  const f = $('editor').elements
+  f.out.value = value
+  f.out.onchange()
+}
 function callForm(id) {
   const l = db.list[id],
     last = lastCalls.get(id)
   if (role === 2 || !visible().includes(l)) return thread(id)
+  const buttons = [
+    [7, 'Call back', 'phone-call', '#ffba82'],
+    [4, h ? 'Walkthrough booked' : 'Demo booked', 'calendar-check', '#84dfbf'],
+    [2, h ? 'Scan complete' : 'Pitch given', 'check', '#a8c6ff'],
+    [0, 'No answer', 'phone', '#d3c9ed'],
+    [1, 'Busy', 'clock', '#f1d586'],
+    [5, 'Not interested', 'x', '#ff9f98'],
+  ]
+  const future = l.due && l.due > now() ? l.due : ''
+  const details = `<details class="callMeta" ${l.verified ? '' : 'open'}><summary>${esc(l.contact) || 'Add contact'} · ${esc(displayPhone(l)) || 'No phone'} <span>Contact & time</span></summary>
+  <div class="grid">${field('person', h ? 'Spoken with' : 'TPO or contact', l.contact, 'text', 'maxlength="120"')}${field('time', 'Call happened at', now(), 'datetime-local', 'required max="' + now() + '"')}</div>
+  ${l.verified ? '' : field('phone', 'Contact phone', l.phone, 'tel') + '<label class="row"><input type="checkbox" name="verify">I verified this contact and phone number</label>'}
+  ${last ? '<div class="lastNote"><small>Last call · ' + niceDate(last.time) + '</small>' + esc(noteText(last)) + '</div>' : ''}</details>`
   openForm(
     'Log call · ' + l.name,
-    `<div class="row line">${badge(l.stage)} ${esc(l.title)} · ${esc(displayPhone(l)) || 'No number'} ${btn('Edit contact', 'detail(' + id + ')', 'push')}</div>
- ${last ? '<div class="lastNote"><small>Last call · ' + niceDate(last.time) + '</small>' + esc(noteText(last)) + '</div>' : ''}
- ${role && l.owner < 0 ? pick('owner', 'Assign employee', people, -1, 'Choose employee') : ''}
- <div class="grid">${field('person', h ? 'Spoken with' : 'TPO or contact', l.contact, 'text', 'maxlength="120"')}${field('time', 'Call happened at', now(), 'datetime-local', 'required max="' + now() + '"')}
- ${pick('out', 'Outcome', outcomes(), -1, 'Choose outcome')}
- <label>Stage after call${stageMenu('stage', l.stage)}</label></div>
- ${l.verified ? '' : field('phone', 'Contact phone', l.phone, 'tel') + '<label class="row"><input type="checkbox" name="verify">I verified this contact and phone number</label>'}
- <label>Discussion<textarea name="note" maxlength="2000" rows="3" placeholder="What did they say? What did you agree on?"></textarea></label>
- ${field('next', 'Next step', '', 'text', 'maxlength="240" placeholder="e.g. Share pricing by Friday"')}
- <div id="callbackFields">${field('due', 'Next callback', l.due, 'datetime-local')}<div class="row">${[1, 24, 72].map((n, i) => btn(['In 1 hour', 'Tomorrow', 'In 3 days'][i], 'setReminder(' + n + ')')).join('')}${btn('Clear', 'setReminder(0)')}</div></div>
- <div id="callSummary" class="line" aria-live="polite"></div>`,
+    `${details}
+   ${role && l.owner < 0 ? pick('owner', 'Assign employee', people, -1, 'Choose employee') : ''}
+   <h3>How did the call go?</h3>
+   <div class="outcomeGrid">${buttons.map(([code, title, glyph, tone]) => `<button type="button" style="--tone:${tone}" data-outcome="${code}" aria-pressed="false" onclick="quickOutcome(${code})">${svg(glyph, 16)}${title}</button>`).join('')}</div>
+   <div class="grid callSelectors">${pick('out', 'Call result', outcomes(), -1, 'All outcomes')}<label>Stage after call${stageMenu('stage', l.stage)}</label></div>
+   <label>Discussion <textarea name="note" maxlength="2000" rows="2" placeholder="What did they say? (optional)"></textarea></label>
+   <div id="callbackFields"><div class="row"><strong>Next callback</strong><small id="reminderHint" class="push"></small></div>
+   <div class="row snoozeOptions">${[1, 24, 72].map((n, i) => btn(['In 1 hour', 'Tomorrow', 'In 3 days'][i], 'setReminder(' + n + ')')).join('')}${btn('Clear', 'setReminder(0)')}</div>
+   <input aria-label="Next callback" name="due" type="datetime-local" value="${esc(future)}"></div>
+   <details class="moreCall"><summary>Add next step</summary>${field('next', 'Next step', '', 'text', 'maxlength="240" placeholder="e.g. Share pricing by Friday"')}</details>
+   <div id="callSummary" class="line" aria-live="polite"></div>`,
     (d) => {
       const out = +d.out,
         s = +d.stage
@@ -145,6 +163,7 @@ function callForm(id) {
       const owner = +(d.owner ?? (l.owner < 0 ? profileId : l.owner))
       if (owner < 0) return error('Choose an employee to receive this lead.')
       const verify = !!d.verify
+      if (!l.verified) $('editor').querySelector('.callMeta').open = true
       if (
         verify &&
         (!d.person.trim() || d.phone.replace(/\D/g, '').length < 10)
@@ -170,6 +189,14 @@ function callForm(id) {
         d.due !== l.due
       )
         return error('Set the callback after the call took place.')
+      if (
+        !backdated &&
+        s !== l.stage &&
+        isWonStage(l.stage) &&
+        !isWonStage(s) &&
+        !confirm('Reopen this booked deal? It will leave booked revenue.')
+      )
+        return
       if (!backdated) {
         if (verify)
           Object.assign(l, {
@@ -204,7 +231,28 @@ function callForm(id) {
     'Save call',
   )
   const f = $('editor').elements
+  $('modal').classList.add('quickCall')
+  const summary = $('callSummary'),
+    footer = document.createElement('div')
+  footer.className = 'postCallFooter'
+  summary.before(footer)
+  footer.append(
+    summary,
+    $('err'),
+    $('editor').querySelector(':scope > button.primary'),
+  )
+  let manual = false
+  f.due.oninput = () => {
+    manual = true
+  }
   f.out.onchange = () => {
+    const result = +f.out.value
+    if (!manual) {
+      const n = { 0: 1, 1: 1, 7: 24 }[result]
+      f.due.value = future || (n ? day(new Date(Date.now() + n * 3600000)) : '')
+    }
+    for (const el of $('editor').querySelectorAll('[data-outcome]'))
+      el.setAttribute('aria-pressed', String(+el.dataset.outcome === result))
     let stage =
       [
         l.stage,
@@ -235,6 +283,15 @@ function callForm(id) {
   function summarize() {
     const s = +f.stage.value,
       older = last && last.time > f.time.value
+    $('reminderHint').textContent = manual
+      ? ''
+      : future
+        ? 'Existing reminder'
+        : f.due.value
+          ? 'Suggested time'
+          : l.due
+            ? 'Previous reminder due'
+            : ''
     $('callbackFields').hidden = older || !isOpenStage(s)
     $('callSummary').innerHTML =
       `<div class="row">${outcomes()[+f.out.value] || 'Current stage'} ${svg('arrow-right', 14)} ${badge(s)}</div><small>${older ? 'Earlier call · this entry will only update call history.' : !isOpenStage(s) ? 'The callback reminder will be cleared.' : f.due.value ? 'Callback · ' + niceDate(f.due.value) : 'No callback scheduled'}</small>`
@@ -246,7 +303,7 @@ function setReminder(n) {
   $('editor').elements.due.value = n
     ? day(new Date(Date.now() + n * 3600000))
     : ''
-  $('editor').oninput()
+  $('editor').elements.due.dispatchEvent(new Event('input', { bubbles: true }))
 }
 let callRows = []
 function callSearch(c) {

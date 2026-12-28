@@ -14,27 +14,7 @@ const initials = (name) =>
     .map((w) => w[0] || '')
     .join('')
     .toUpperCase()
-function renderFrame() {
-  const overdue = visible().filter(dueNow).length
-  const main = [0, 1, 5, 4, 2, 3, 8]
-  const extra = [...(role ? [9] : []), 6, 7, 10, 11]
-  const activeExtra = extra.includes(page)
-  const label = (i) => pages[i]
-  const navItem = (i) =>
-    `<button class="tab ${i === page ? 'active' : ''}" ${i === page ? 'aria-current="page"' : ''} aria-label="${label(i)}" title="${pages[i]}" onclick="navigate(${i})">${label(i)}</button>`
-  const dropdown = (ids, cl) =>
-    `<div class="popover ${cl}" hidden>${ids.map((i) => action(symbols[i], label(i), 'navigate(' + i + ')', page === i ? 'current' : '')).join('')}</div>`
-  return `<div class="main"><header class="topbar">
-  <div class="mobile menuBox">${icon('menu', 'Open navigation', "toggleMenu('mobileMenu',this)")}${dropdown([...main, ...extra], 'mobileMenu')}</div>
-  <button class="identity" title="Change workspace" onclick="login()"><span class="brandMark">${mark()}</span><span>${brand}<small>${product} · ${roles[role]}</small></span></button>
-  <nav class="pills" aria-label="Main"><i class="slider"></i>${main.map(navItem).join('')}<div class="menuBox"><button class="tab ${activeExtra ? 'active' : ''}" aria-expanded="false" onclick="toggleMenu('moreMenu',this)">${activeExtra ? label(page) : 'More'} ${svg('chevron-down', 12)}</button>${dropdown(extra, 'moreMenu')}</div></nav>
-  <div class="tools"><button class="find" aria-label="Search pages and leads" onclick="searchAll()">${svg('search', 16)}<span>Search</span><kbd>⌘K</kbd></button>
-  ${role === 2 ? action('printer', '<span>Print</span>', 'window.print()', 'primary printBtn') : `<button class="primary newBtn" aria-label="Add ${h ? 'Lead' : 'College'}" title="Add ${h ? 'lead' : 'college'}" onclick="detail(-1)">${svg('plus', 16)}<span>New</span></button>`}
-  <button class="icon notify" title="Notifications" aria-label="Notifications" onclick="notifications()">${svg('bell', 17)}${overdue ? '<b>' + overdue + '</b>' : ''}</button>
-  <button class="profileButton" title="${profileName()} · Switch profile" aria-label="Workspace and profile" onclick="profileMenu()">${initials(profileName())}<i></i></button></div>
-  </header>
-  <main id="content" data-page="${page}"></main><footer>${titleProduct()} · Demo workspace · Fictional data · ${linkTo('Switch profile', 'login(h)')}</footer></div>`
-}
+const renderFrame = () => workspaceShell()
 function closeMenus() {
   for (const menu of document.querySelectorAll('.popover:not([hidden])')) {
     menu.hidden = true
@@ -73,25 +53,20 @@ function positionSlider(from) {
   if (!el || !bar.offsetWidth) return
   const rect = bar.getBoundingClientRect(),
     dest = el.getBoundingClientRect()
-  pill.style.left = dest.left - rect.left - bar.clientLeft + 'px'
-  pill.style.width = dest.width + 'px'
-  if (!from?.width || reduced() || Math.abs(dest.left - from.left) < 1) return
-  const forward = dest.left > from.left
-  const start = Math.min(dest.left, from.left),
-    end = Math.max(dest.right, from.right)
-  // Stretch the leading edge, then bring the tail back to the active tab.
-  const frames = [from, { left: start, right: end }, dest].map(
-    ({ left, right }, i) => ({
-      left: left - rect.left - bar.clientLeft + 'px',
-      width: right - left + 'px',
+  const target = dest.top - rect.top - bar.clientTop
+  pill.style.top = target + 'px'
+  pill.style.height = dest.height + 'px'
+  if (!from?.height || reduced() || Math.abs(dest.top - from.top) < 1) return
+  const start = Math.min(dest.top, from.top),
+    end = Math.max(dest.bottom, from.bottom)
+  const frames = [from, { top: start, bottom: end }, dest].map(
+    ({ top, bottom }, i) => ({
+      top: top - rect.top - bar.clientTop + 'px',
+      height: bottom - top + 'px',
       offset: [0, 0.39, 1][i],
-      easing:
-        i === 0 ? 'cubic-bezier(.2,.6,.3,1)' : 'cubic-bezier(.52,0,.18,1)',
+      easing: 'cubic-bezier(.18,.78,.24,1)',
     }),
   )
-  frames[1][forward ? 'left' : 'width'] = forward
-    ? start - rect.left - bar.clientLeft + 1 + 'px'
-    : end - start - 1 + 'px'
   pill.animate(frames, { duration: 535 })
 }
 function animateValue(el) {
@@ -267,15 +242,7 @@ function pipeline() {
     heading(
       'Pipeline',
       open.length + ' active leads · ' + short(sum(open)) + ' open value',
-      scope() +
-        (role === 2
-          ? action(
-              'plus',
-              h ? 'Add lead' : 'Add college',
-              'detail(-1)',
-              'primary',
-            )
-          : ''),
+      scope() + action('book-open', 'How values work', 'explainPipeline()'),
     ) +
     `<div class="row leadTools">${segment(['Board', 'All deals', 'Won & lost'], boardMode, (i) => 'boardMode=' + i + ';draw()')}${values('All sources', ['Open pool', 'Assigned'], subset, 'subset=this.value;board()')}${geography()}${searchField('board()')}</div><div id="steps"></div><div id="board" class="board"></div>`
   )
@@ -310,7 +277,7 @@ function board(limit = 18) {
          l,
          n,
        ) => `<div class="card" data-n="${n}" draggable="true" ondragstart="event.dataTransfer.setData('text/aivi','${l.id}')">
- <div class="row"><button class="plain grow" onclick="detail(${l.id})"><small>${esc(l.area) || 'New lead'} · ${planLabels()[l.plan]}</small><b>${esc(l.name)}</b></button>${icon('pencil', 'View details', 'detail(' + l.id + ')')}</div>
+ <div class="row"><button class="plain grow" onclick="detail(${l.id})"><small>${esc(l.area) || 'New lead'} · ${planLabels()[l.plan]}</small><b>${esc(l.name)}</b></button>${icon('pencil', 'Edit details', 'editLead(' + l.id + ')')}</div>
  <div class="row dealValue">${money(plans[l.plan])}<label class="stagePick">Move ${svg('chevron-down', 12)}${stageMenu('Move stage', l.stage, 'let n=+this.value;this.value=' + i + ';detail(' + l.id + ',n)')}</label></div>
  ${callPreview(l)}
  <div class="row ownerLine"><span class="avatar" title="${repName(l.owner)}">${l.owner < 0 ? '—' : initials(people[l.owner])}</span><small class="${late(l) ? 'danger' : ''}">${l.due ? niceDate(l.due) : l.won ? 'Won ' + niceDate(l.won) : repName(l.owner)}</small><div class="push">${role === 2 ? '' : icon('phone', 'Log call', 'callForm(' + l.id + ')') + icon('calendar-plus', 'Schedule', 'eventForm(0,-1,' + l.id + ')')}</div></div>

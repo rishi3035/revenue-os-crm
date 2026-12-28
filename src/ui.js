@@ -142,6 +142,7 @@ const monthSelector = () =>
   )
 const localRole = () => (role ? roles[role] : people[profileId])
 function login(p = -1) {
+  stopSession()
   h = p
   db = null
   document.body.className = 'access dark'
@@ -201,6 +202,7 @@ function draw() {
   if (page === 0) initTrend()
   if (page === 8) labelStaffTables($('content'))
   motionEnd(previous)
+  paintClocks()
 }
 function searchAll() {
   openForm(
@@ -259,7 +261,7 @@ function selectProfile() {
         : r === 1
           ? depts[i] + ' · 5 employees'
           : ['Revenue director', 'Head of sales'][i]
-    return `<button type="button" data-role="${r}" data-person="${i}" onclick="enter(${r},${i})"><span class="avatar" style="background:${['#f1d6c4', '#d3e2f4', '#d4e9de', '#f5e6bf', '#e6daf6'][(i + r * 2) % 5]}">${initials(name)}</span><span><strong>${name}</strong><small>${sub}</small></span>${svg('chevron-right', 15)}</button>`
+    return `<button type="button" data-role="${r}" data-person="${i}" onclick="requestEntry(${r},${i})"><span class="avatar" style="background:${['#f1d6c4', '#d3e2f4', '#d4e9de', '#f5e6bf', '#e6daf6'][(i + r * 2) % 5]}">${initials(name)}</span><span><strong>${name}</strong><small>${sub}</small></span>${svg('chevron-right', 15)}</button>`
   }
   const head = (r, label) =>
     `<h2>${svg(['phone-call', 'users', 'chart-no-axes-combined'][r], 18)}${label}<small>${users[r].length}</small></h2>`

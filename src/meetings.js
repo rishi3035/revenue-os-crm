@@ -191,7 +191,7 @@ function calendar() {
   let top = Math.min(8, ...ev.map((e) => Math.floor(minutes(e.start) / 60))),
     bottom = Math.max(19, ...ev.map((e) => Math.ceil(minutes(e.end) / 60)))
   let slots = (bottom - top) * 2,
-    cal = `<div id="timeline" data-top="${top}"><div class="timeGrid" style="grid-template-columns:60px repeat(${cols.length},minmax(105px,1fr))"><div class="calHead muted">${svg('clock-3', 15)}</div>
+    cal = `<div id="timeline" data-top="${top}"><div class="timeGrid" style="grid-template-columns:74px repeat(${cols.length},minmax(155px,1fr))"><div class="calHead muted">${svg('clock-3', 15)}</div>
  ${cols.map((c) => `<button class="calHead ${!isTeam && c.date === viewDay ? 'selected' : ''}" onclick="${isTeam ? 'who=' + c.rep + ";mode='week';draw()" : "goDay('" + c.date + "')"}">${isTeam ? avatar(c.rep) : dayOf(c.date, { weekday: 'short' }) + ' <b>' + Number(c.date.slice(-2)) + '</b>'}</button>`).join('')}
  <div class="hours">${seq(bottom - top, (i) => '<small>' + clock(hhmm((top + i) * 60)).replace(':00', '') + '</small>')}</div>
  ${cols
@@ -207,10 +207,10 @@ function calendar() {
    .filter((e) => e.date === c.date && e.rep === c.rep)
    .map((e) => {
      let duration = minutes(e.end) - minutes(e.start)
-     return `<div class="event ${e.type === 2 ? 'block' : ''}" style="--tone:${eventColor[e.type]};top:${(minutes(e.start) - top * 60) * 1.4}px;height:${duration * 1.4 - 2}px"><button class="evBody" title="${esc(e.title)} · ${dateLine(e)}" onclick="eventInfo(${e.id})"><b>${esc(e.title)}</b>${duration >= 30 ? '<small>' + e.start + ' – ' + e.end + '</small>' : ''}</button>${duration >= 50 && e.type !== 2 && !ended(e) ? join(e) : ''}</div>`
+     return `<div class="event ${duration < 30 ? 'brief' : ''} ${e.type === 2 ? 'block' : ''}" style="--tone:${eventColor[e.type]};top:${(minutes(e.start) - top * 60) * 2.2}px;height:${duration * 2.2 - 2}px"><button class="evBody" title="${esc(e.title)} · ${dateLine(e)}" onclick="eventInfo(${e.id})"><b>${esc(e.title)}</b>${duration >= 30 ? '<small>' + e.start + ' – ' + e.end + '</small>' : ''}</button>${duration >= 45 && e.type !== 2 && !ended(e) ? join(e) : ''}</div>`
    })
    .join('')}
- ${c.date === today() && minutes(now().slice(11)) >= top * 60 && minutes(now().slice(11)) < bottom * 60 ? '<div class="nowLine" style="top:' + (minutes(now().slice(11)) - top * 60) * 1.4 + 'px"></div>' : ''}</div>`,
+ ${c.date === today() && minutes(now().slice(11)) >= top * 60 && minutes(now().slice(11)) < bottom * 60 ? '<div class="nowLine" style="top:' + (minutes(now().slice(11)) - top * 60) * 2.2 + 'px"></div>' : ''}</div>`,
    )
    .join('')}</div></div>`
   return (
@@ -233,7 +233,7 @@ function focusCalendar() {
   timeline.scrollTop = Math.max(
     0,
     ((first ? minutes(first.start) : 540) - +timeline.dataset.top * 60 - 95) *
-      1.4,
+      2.2,
   )
   const head = timeline.querySelector('.selected')
   if (head)

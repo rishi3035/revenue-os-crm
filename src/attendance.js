@@ -19,6 +19,7 @@ const teamReps = (i) =>
 const ledgerKey = () => 'revenueStaffV1-' + h
 const workday = (date) => ![0, 6].includes(new Date(date + 'T12:00').getDay())
 function readLedger() {
+  if (transport) return ledgerCache[h] || null
   try {
     return JSON.parse(localStorage.getItem(ledgerKey()))
   } catch {
@@ -27,6 +28,7 @@ function readLedger() {
 }
 function saveLedger() {
   ledgerCache[h] = ledger
+  if (transport) return true
   try {
     localStorage.setItem(ledgerKey(), JSON.stringify(ledger))
     return true
@@ -36,7 +38,8 @@ function saveLedger() {
   }
 }
 const ledgerCache = {}
-function enterAttendance() {
+function enterAttendance(explicit = false) {
+  if (transport) delete ledgerCache[h]
   staffDepartment = -1
   staffMonth = 0
   staffDate = today()
@@ -58,43 +61,16 @@ function enterAttendance() {
     }
     ledger.migrated = true
   }
-  if (role !== 2) {
-    const id = staffKey(),
-      row = (ledger.days[today()] ??= {})
-    if (!row[id]?.start && row[id]?.status !== 'Checked out' && !row[id]?.by) {
-      row[id] = {
-        start: now().slice(11),
-        status: 'Present',
-        note: 'Automatic check-in',
-      }
-      toast('Checked in · ' + profileName() + ' · ' + clock(row[id].start))
-    }
-  }
   saveLedger()
+  openSession(explicit)
 }
 function checkOut() {
-  if (role === 2) return
-  const date = today(),
-    id = staffKey()
-  ledger = readLedger() || ledger
-  const row = (ledger.days[date] ??= {})
-  if (row[id]?.end) return toast('Already checked out today.')
-  if (!row[id]?.start && row[id]?.by)
-    return toast('Ask your manager to correct today’s attendance.')
-  if (!row[id]?.start)
-    row[id] = {
-      start: now().slice(11),
-      status: 'Present',
-      note: 'Manual check-in',
-    }
-  else row[id].end = now().slice(11)
-  saveLedger()
-  draw()
+  clockAction()
 }
 function staffRecord(i, date) {
   const saved = ledger.days[date]?.[i]
   if (saved) return saved
-  if (date >= ledger.start || !workday(date))
+  if (transport || date >= ledger.start || !workday(date))
     return { status: workday(date) ? 'Not checked in' : 'Day off' }
   const n = +date.slice(-2) + i * 11 + Number(date.slice(5, 7))
   if (n % 29 === 0) return { status: 'Leave', sample: true }
@@ -112,7 +88,14 @@ function attendanceBadge(r) {
   return `<span class="badge" style="--tone:${text === 'Absent' ? '#ffa38a' : text === 'Late' ? '#f5bd65' : attended(r) ? '#7edaae' : '#c7c1b7'}"><i></i>${text}</span>`
 }
 const staffHours = (r) =>
-  r.start && r.end ? Math.max(0, minutes(r.end) - minutes(r.start)) : 0
+  r.sessions?.length && !r.by
+    ? Math.floor(
+        r.sessions.reduce((n, s) => n + (s.out ? s.out - s.start : 0), 0) /
+          60000,
+      )
+    : r.start && r.end
+      ? Math.max(0, minutes(r.end) - minutes(r.start))
+      : 0
 const durationText = (n) => Math.floor(n / 60) + 'h ' + (n % 60) + 'm'
 function staffDates(m) {
   const first = key(m) + '-01',
@@ -123,7 +106,8 @@ function staffDates(m) {
 }
 function staffStats(i, m, ls = monthWins(m, db.list)) {
   const ids = teamReps(i)
-  const rows = staffDates(m).map((d) => staffRecord(i, d))
+  const dates = staffDates(m),
+    rows = dates.map((d) => staffRecord(i, d))
   const pay = ledger.pay[key(m)]?.[i] || {}
   const base =
     pay.base ??
@@ -135,6 +119,7 @@ function staffStats(i, m, ls = monthWins(m, db.list)) {
     present: rows.filter(attended).length,
     leave: rows.filter((r) => r.status === 'Leave').length,
     absent: rows.filter((r) => r.status === 'Absent').length,
+    activeMs: rows.reduce((a, r, k) => a + clockResult(r, dates[k]).active, 0),
     hours: rows.reduce((a, r) => a + staffHours(r), 0),
     v: sum(ls.filter((l) => ids.includes(l.owner))),
     goal: goalPerRep() * ids.length,
@@ -159,6 +144,12 @@ function staffHistory(i) {
         r.start ? clock(r.start) : '—',
         r.end ? clock(r.end) : '—',
         r.end ? durationText(staffHours(r)) : '—',
+        r.sessions?.length
+          ? btn(
+              timerText(clockResult(r, d).active),
+              'viewDayReport(' + i + ",'" + d + "')",
+            )
+          : '—',
         r.sample ? 'Sample' : esc(r.note) || '—',
         mayCorrect(i) ? btn('Edit', 'correctTime(' + i + ",'" + d + "')") : '',
       )
@@ -166,13 +157,14 @@ function staffHistory(i) {
     .join('')
   openForm(
     staffNames()[i] + ' · ' + mon(staffMonth),
-    table('Day|Status|In|Out|Hours|Note|', rows),
+    table('Day|Status|In|Out|Hours|In CRM|Note|', rows),
   )
   $('modal').classList.add('wideModal')
   labelStaffTables($('modal'))
 }
 const mayCorrect = (i) =>
-  role === 2 || (role === 1 && !isManager(i) && teamOf(i) === profileId)
+  !transport &&
+  (role === 2 || (role === 1 && !isManager(i) && teamOf(i) === profileId))
 function correctTime(i, date) {
   if (!mayCorrect(i)) return
   const r = staffRecord(i, date),
@@ -205,7 +197,12 @@ function correctTime(i, date) {
           return error('Choose a time that has already passed.')
       } else d.start = d.end = ''
       ledger = readLedger() || ledger
-      ;(ledger.days[date] ??= {})[i] = { ...d, status, by: profileName() }
+      ;(ledger.days[date] ??= {})[i] = {
+        ...d,
+        status,
+        by: profileName(),
+        sessions: r.sessions,
+      }
       saveLedger()
       $('modal').close()
       draw()
@@ -220,7 +217,7 @@ function payslip(i) {
   openForm(
     'Draft payslip',
     `<div class="slipHead"><p>${product} · ${mon(staffMonth)} · Sample data</p><h2>${n}</h2>${staffTitle(i)} · ${depts[staffTeam(i)]}</div>
- <div class="line">${s.present} days attended · ${s.leave} leave · ${s.absent} absent · ${durationText(s.hours)} logged</div>
+ <div class="line">${s.present} days attended · ${s.leave} leave · ${s.absent} absent · ${durationText(s.hours)} shift time · ${timerText(s.activeMs)} in CRM</div>
  <div class="line">${isManager(i) ? 'Team' : 'Individual'} revenue · ${money(s.v)} of ${money(s.goal)} (${pct(s.v, s.goal)})${meter(s.v, s.goal)}</div>
  ${field('base', 'Monthly salary (₹)', s.base, 'number', 'min="0" max="99999999" required')}
  <div class="grid">${field('bonus', 'Incentive (₹)', s.bonus, 'number', 'min="0" max="99999999" required') + field('deduction', 'Deductions (₹)', s.deduction, 'number', 'min="0" max="99999999" required')}</div>
@@ -273,15 +270,7 @@ function printSlip(i) {
 }
 function attendance() {
   ledger = readLedger() || ledger
-  const ids = staffNames()
-    .map((n, i) => i)
-    .filter((i) =>
-      role === 2
-        ? staffDepartment < 0 || staffTeam(i) === staffDepartment
-        : role === 1
-          ? staffTeam(i) === profileId
-          : i === staffKey(),
-    )
+  const ids = staffScope()
   const payroll = role === 2 && attendanceTab === 1
   const chosen = ids.filter((i) => staffFilter === -1 || i === staffFilter)
   const filters = role
@@ -291,7 +280,7 @@ function attendance() {
     'Attendance month',
     Array.from({ length: 12 }, (_, i) => mon(i)),
     staffMonth,
-    'staffMonth=+this.value;staffDate=staffMonth?shift(key(staffMonth-1)+"-01",-1):today();draw()'.replaceAll(
+    'staffMonth=+this.value;staffDate=staffMonth?shift(key(staffMonth-1)+"-01",-1):today();fetchMonth(key(staffMonth));draw()'.replaceAll(
       '"',
       "'",
     ),
@@ -323,10 +312,7 @@ function attendance() {
       attendanceTab,
       (i) => 'attendanceTab=' + i + ';draw()',
     )
-  else {
-    const mine = staffRecord(staffKey(), today())
-    header += `<section class="box row checkStrip"><div class="marker">${svg('clock')}</div><div class="grow"><h3>${profileName()} · Today</h3><p>${mine.start ? 'Checked in at ' + clock(mine.start) : 'No check-in recorded'}${mine.end ? ' · Checked out at ' + clock(mine.end) : ''} · ${zone()}</p></div>${mine.end || (!mine.start && mine.by) ? attendanceBadge(mine) : action('clock', mine.start ? 'Check out' : 'Check in', 'checkOut()', 'primary')}</section>`
-  }
+  else header += shiftCard()
   const won = monthWins(staffMonth, db.list)
   const stats = chosen.map((i) => staffStats(i, staffMonth, won))
   const tally = (k) => stats.reduce((a, s) => a + s[k], 0)
@@ -374,65 +360,22 @@ function attendance() {
       )
     )
   }
-  const rows = chosen.map((i) => staffRecord(i, staffDate))
-  const dateControl = `<input aria-label="Attendance date" type="date" value="${staffDate}" min="${key(11)}-01" max="${today()}" onchange="if(this.value&&this.checkValidity()){staffDate=this.value;staffMonth=Array.from({length:12},(_,i)=>key(i)).indexOf(staffDate.slice(0,7));draw()}">`
-  const present = rows.filter(attended).length
   return (
     header +
-    (role
-      ? kpis(
-          metric('Attended', present, 'Of ' + rows.length + ' people'),
-          metric(
-            staffDate === today() ? 'Still working' : 'Missing check-out',
-            rows.filter((r) => r.start && !r.end).length,
-            'Checked in without check-out',
-          ),
-          metric(
-            'On leave',
-            rows.filter((r) => r.status === 'Leave').length,
-            'Approved leave',
-          ),
-          metric(
-            'Absent',
-            rows.filter((r) => r.status === 'Absent').length,
-            'Recorded absences',
-          ),
-        )
-      : '') +
-    panel(
-      'Daily register · ' + dayOf(staffDate),
-      table(
-        'Staff member|Status|Check-in|Check-out|Hours|',
-        rows
-          .map((r, n) =>
-            tr(
-              staffLabel(chosen[n]),
-              attendanceBadge(r),
-              r.start ? clock(r.start) : '—',
-              r.end ? clock(r.end) : '—',
-              r.end ? durationText(staffHours(r)) : '—',
-              mayCorrect(chosen[n])
-                ? btn(
-                    'Edit',
-                    'correctTime(' + chosen[n] + ",'" + staffDate + "')",
-                  )
-                : btn('History', 'staffHistory(' + chosen[n] + ')'),
-            ),
-          )
-          .join(''),
-      ),
-      dateControl,
-    ) +
+    '<div id="dailyRoster">' +
+    dailyRegister() +
+    '</div>' +
     panel(
       'Monthly attendance · ' + mon(staffMonth),
       table(
-        'Staff member|Days attended|Hours logged|Leave|Absent|Revenue target reached|',
+        'Staff member|Days attended|Shift hours|In CRM|Leave|Absent|Revenue target reached|',
         stats
           .map((s) =>
             tr(
               staffLabel(s.i),
               s.present,
               durationText(s.hours),
+              timerText(s.activeMs),
               s.leave,
               s.absent,
               pct(s.v, s.goal) + meter(s.v, s.goal),
@@ -442,7 +385,7 @@ function attendance() {
           .join(''),
       ),
     ) +
-    '<p>Check-in is automatic on first entry each day. Check out here when finished. Hours include completed shifts only. Earlier sample weekdays are for practice.</p>'
+    '<p>Shift hours use completed check-ins and check-outs. CRM time measures foreground activity only. Earlier sample shifts have no tracking data.</p>'
   )
 }
 
@@ -463,24 +406,19 @@ function presenceSummary() {
   ).length
   return action(
     'calendar-check',
-    present + ' of 12 checked in today',
+    '<span id="attendanceCount">' + present + ' of 12 checked in today</span>',
     'attendanceTab=0;staffMonth=0;staffDate=today();staffDepartment=staffFilter=-1;navigate(8)',
   )
 }
 function checkShortcut() {
   if (role === 2) return ''
-  const r = staffRecord(staffKey(), today())
   return action(
-    'calendar-check',
-    r.end
-      ? 'Checked out · ' + clock(r.end)
-      : r.start
-        ? 'Checked in · ' + clock(r.start)
-        : 'Attendance',
+    'clock',
+    '<span data-clock="chip">Attendance</span>',
     'navigate(8)',
+    'myClock',
   )
 }
-
 // The same register reads as labelled cards on a phone and a comparison table on desktop.
 function labelStaffTables(root) {
   for (const t of root.querySelectorAll('table')) {

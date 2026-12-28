@@ -13,6 +13,7 @@ with sync_playwright() as p:
    for month in range(5):
     v=t.evaluate('''([d,i,m])=>{
      dept=d;who=i;month=m;draw()
+     document.querySelector('.detailStack details').open=true
      const number=n=>Number(n.innerText.replace(/[^0-9]/g,''))
      const sections=[...document.querySelectorAll('.box')],panel=title=>sections.find(el=>el.querySelector('h2')?.textContent.startsWith(title))
      const totals=(title,index)=>Array.from(panel(title).querySelectorAll('tbody tr')).filter(tr=>tr.cells.length>1).reduce((a,tr)=>a+number(tr.cells[index]),0)
