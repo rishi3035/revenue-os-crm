@@ -662,7 +662,6 @@ footer {
   border-radius: inherit;
   background: var(--a);
   transform-origin: left;
-  animation: extend 0.58s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 .insight {
   padding: 12px 15px;
@@ -759,8 +758,6 @@ footer {
   background: linear-gradient(var(--a), #da7850);
   border-radius: 10px 10px 0 0;
   transform-origin: bottom;
-  animation: rise 0.6s calc(var(--index) * 55ms) cubic-bezier(0.2, 0.8, 0.2, 1)
-    both;
 }
 .trend .col:not(:last-child) i {
   background: #b99bfa;
@@ -785,7 +782,6 @@ footer {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  animation: pop 0.55s ease-out;
 }
 .ring div {
   width: 76%;
@@ -954,10 +950,9 @@ dialog {
 }
 dialog::backdrop {
   background: #18152f55;
-  backdrop-filter: blur(4px);
 }
 dialog[open] {
-  animation: pop 0.25s cubic-bezier(0.18, 0.8, 0.27, 1);
+  animation: pop 0.16s cubic-bezier(0.18, 0.8, 0.27, 1);
 }
 dialog h2 {
   font-size: 20px;
@@ -1100,7 +1095,6 @@ dialog h2 {
   background: color-mix(in srgb, var(--tone) 13%, var(--solid));
   color: color-mix(in srgb, var(--tone) 78%, var(--ink));
   transition: 0.2s;
-  animation: pop 0.32s ease-out;
 }
 .dark .event {
   color: var(--ink);
@@ -1289,16 +1283,6 @@ dialog h2 {
   font-size: 12px;
   margin: 8px 0;
 }
-@keyframes extend {
-  from {
-    transform: scaleX(0);
-  }
-}
-@keyframes rise {
-  from {
-    transform: scaleY(0);
-  }
-}
 @keyframes pop {
   from {
     transform: translateY(5px) scale(0.975);
@@ -1311,29 +1295,8 @@ dialog h2 {
     opacity: 0;
   }
 }
-.entry,
-.choice,
-.roles button {
-  animation: in 0.32s cubic-bezier(0.2, 0.7, 0.1, 1) both;
-}
-.choice:last-child,
-.roles button:nth-child(2) {
-  animation-delay: 55ms;
-}
-.roles button:nth-child(3) {
-  animation-delay: 100ms;
-}
-.metrics > .box {
-  animation: in 0.3s ease backwards;
-}
-.metrics > .box:nth-child(2) {
-  animation-delay: 0.04s;
-}
-.metrics > .box:nth-child(3) {
-  animation-delay: 0.08s;
-}
-.metrics > .box:nth-child(4) {
-  animation-delay: 0.12s;
+.entry {
+  animation: in 0.18s ease-out both;
 }
 @media (max-width: 1190px) {
   :root {
@@ -2360,7 +2323,6 @@ kbd {
   height: 100%;
   width: 100%;
   overflow: visible;
-  animation: drawLine 1.05s cubic-bezier(0.18, 0.58, 0.18, 1) both;
 }
 .priorLine,
 .salesLine {
@@ -2470,7 +2432,6 @@ kbd {
 .strip {
   display: flex;
   gap: 3px;
-  animation: extend 0.75s 0.2s ease both;
   transform-origin: left;
 }
 .strip i {
@@ -2558,8 +2519,6 @@ kbd {
   opacity: 0.6;
   border-radius: inherit;
   transform-origin: bottom;
-  animation: rise 0.6s calc(0.025s * var(--i)) cubic-bezier(0.16, 0.69, 0.19, 1)
-    both;
 }
 .paceGraph button.latest span,
 .paceGraph button:hover span {
@@ -2634,15 +2593,6 @@ kbd {
   color: var(--a);
   background: none;
 }
-@keyframes drawLine {
-  from {
-    clip-path: inset(-10px 100% -10px -10px);
-  }
-  to {
-    clip-path: inset(-10px -10px -10px -10px);
-  }
-}
-
 .sectionTitle {
   margin: 23px 0 14px;
   gap: 12px;
@@ -3038,18 +2988,6 @@ tr:nth-child(3n) .avatar,
 .spark {
   width: 39%;
   min-width: 0;
-}
-.trace {
-  stroke-dasharray: 1;
-  animation: trace 0.95s 0.1s ease-in-out both;
-}
-@keyframes trace {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
 }
 .leaderRow {
   display: grid;
@@ -5384,13 +5322,31 @@ dialog.quickCall {
         var(--bg) 610px
       );
   }
-  .sidePanel {
-    backdrop-filter: blur(22px);
-  }
+  /* Use the tinted surfaces without blurring the page again for each card. */
   .work .box,
   .work .upnext,
   .work .calendar {
-    backdrop-filter: blur(14px);
+    backdrop-filter: none;
+  }
+  .navBadge:empty,
+  .notify b:empty {
+    display: none;
+  }
+  .mobileMenu {
+    max-height: min(80vh, calc(100dvh - 80px));
+    overscroll-behavior: contain;
+  }
+  dialog[open] {
+    overscroll-behavior: contain;
+  }
+  .work
+    :is(.card, .accountCard, .leadSummary, dialog)
+    :is(h2, h3, b, .plain, p, small) {
+    overflow-wrap: anywhere;
+  }
+  .board .card {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 187px;
   }
   .work .topbar .icon,
   .work .topbar .find {
@@ -5683,6 +5639,11 @@ let h = 0,
   product,
   query = '',
   filter = -1
+const monthFormat = new Intl.DateTimeFormat('en-IN', {
+  month: 'short',
+  year: 'numeric',
+})
+const currencyFormat = new Intl.NumberFormat('en-IN')
 const roles = ['Employee', 'Team lead', 'Executive'],
   depts = ['North sales', 'South sales'],
   day = (d) =>
@@ -5694,9 +5655,8 @@ const roles = ['Employee', 'Team lead', 'Executive'],
     return new Date(d.getFullYear(), d.getMonth() - m, 1)
   },
   key = (m) => day(period(m)).slice(0, 7),
-  mon = (m) =>
-    period(m).toLocaleString('en-IN', { month: 'short', year: 'numeric' }),
-  money = (n) => '₹' + n.toLocaleString('en-IN'),
+  mon = (m) => monthFormat.format(period(m)),
+  money = (n) => '₹' + currencyFormat.format(n),
   short = (n) =>
     n >= 10000000
       ? '₹' + +(n / 10000000).toFixed(2) + 'Cr'
@@ -6027,6 +5987,7 @@ function navigate(i) {
   }
   logPage = 0
   callFilter = 0
+  callQuery = ''
   page = i
   if (i === 8) fetchMonth(key(staffMonth))
   if (page === 5) planFilter = -1
@@ -6174,12 +6135,12 @@ const memory = {}
 function save() {
   memory[h] = db
   try {
-    const compact = { ...db, logs: [], samples: {}, compact: false }
-    for (const c of db.logs) {
-      if (c.note === 'Sample outreach' && !('person' in c)) {
-        const rows = (compact.samples[c.time.slice(0, 10)] ??= [])
-        rows.push(c.id, c.rep, minutes(c.time.slice(11)), c.out)
-      } else compact.logs.push(c)
+    indexCalls()
+    const compact = {
+      ...db,
+      logs: callIndex.entries,
+      samples: callIndex.samples,
+      compact: false,
     }
     localStorage.setItem(dataKey(), JSON.stringify(compact))
     return true
@@ -6318,12 +6279,21 @@ const snapshot = () =>
       (!region || region === area(l)) && (!channel || channel === l.partner),
   )
 const area = (l) => (h ? l.area : l.extra || l.area)
-const dayOf = (date, o = { day: 'numeric', month: 'short' }) =>
-  new Date(date.slice(0, 10) + 'T12:00').toLocaleDateString('en-GB', o)
+const dateFormats = new Map()
+function dayOf(date, options = { day: 'numeric', month: 'short' }) {
+  const key = JSON.stringify(options)
+  if (!dateFormats.has(key))
+    dateFormats.set(key, new Intl.DateTimeFormat('en-GB', options))
+  const value = new Date(date.slice(0, 10) + 'T12:00')
+  return Number.isNaN(value.getTime())
+    ? '—'
+    : dateFormats.get(key).format(value)
+}
 const niceDate = (s) =>
   s ? dayOf(s) + (s.length > 10 ? ' · ' + clock(s.slice(11)) : '') : '—'
 const active = (l) => isOpenStage(l.stage)
-const dueNow = (l) => active(l) && l.due && l.due.slice(0, 10) <= today()
+const dueBy = (l, date) => active(l) && l.due && l.due.slice(0, 10) <= date
+const dueNow = (l) => dueBy(l, today())
 const stale = (l) =>
   active(l) &&
   (l.lastTouch || lastCalls.get(l.id)?.time || l.added || today()).slice(
@@ -6407,6 +6377,10 @@ function switchTheme() {
 }
 function login(p = -1) {
   stopSession()
+  pendingRows = null
+  callRows = []
+  sampleSearch.clear()
+  window.scrollTo(0, 0)
   h = p
   db = null
   document.body.className = 'access ' + theme
@@ -6444,13 +6418,11 @@ const profileMenu = () =>
   )
 let lastCalls = new Map()
 function draw() {
-  const previous = motionStart()
-  document.body.className = 'work ' + theme
-  document.body.dataset.terrain = ['employee', 'lead', 'executive'][role]
+  pendingRows = null
   pages[5] = directoryName()
   indexCalls()
   pages[7] = h ? 'Deals & proposals' : 'Deals & MOU'
-  $('root').innerHTML = renderFrame()
+  const changed = prepareWorkspace()
   const renderers = [
     dashboard,
     pipeline,
@@ -6472,7 +6444,7 @@ function draw() {
   if (page === 3) focusCalendar()
   if (page === 0) initTrend()
   if (page === 8) labelStaffTables($('content'))
-  motionEnd(previous)
+  revealPage($('content'), changed)
   paintClocks()
 }
 function searchAll() {
@@ -6515,7 +6487,6 @@ function notifications() {
 }
 document.addEventListener('keydown', (e) => {
   if (!db || $('modal').open) return
-  if (e.key === 'Escape') document.body.classList.remove('menu')
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault()
     searchAll()
@@ -6678,6 +6649,10 @@ function editLead(id, destination) {
         filter = -1
       }
       commit(fresh ? 'Added to the open pool' : 'Lead updated')
+      if (fresh) {
+        $('board').scrollLeft = 0
+        window.scrollTo(0, 0)
+      }
     },
     fresh ? 'Add to open pool' : 'Save changes',
   )
@@ -6693,19 +6668,11 @@ const monthWins = (m, ls = snapshot()) =>
 const dayCalls = (d = activeDay) => {
   const start = shift(today(), d === 2 ? -6 : -d),
     end = d === 2 ? today() : start
-  return db.logs.filter(
-    (c) =>
-      inScope(c.rep) &&
-      matchesLocation(c) &&
-      c.time.slice(0, 10) >= start &&
-      c.time.slice(0, 10) <= end,
-  )
+  return callsBetween(start, end)
 }
 const monthCalls = () => {
   const m = key(month)
-  return db.logs.filter(
-    (c) => inScope(c.rep) && c.time.startsWith(m) && matchesLocation(c),
-  )
+  return callsBetween(m + '-01', m + '-31')
 }
 const connected = (c) => c.filter((x) => connectedOut(x.out)).length
 const booked = (c) => c.filter((x) => x.out === 4).length
@@ -7097,39 +7064,76 @@ function dropCard(e, i) {
   )
     detail(+id, i)
 }
+// Large account tables render in batches. Append in place so checked
+// leads and horizontal scroll are preserved. Print always includes every row.
+let pendingRows
+const batchSize = 40
+function batchedTable(heads, items, row) {
+  const first = items.slice(0, batchSize).map(row).join('')
+  const left = items.length - batchSize
+  pendingRows = left > 0 ? { items, row, offset: batchSize } : null
+  return (
+    table(heads, first) +
+    (left > 0
+      ? btn(
+          'Show more · ' + left + ' left',
+          'appendRows()',
+          'moreRows tableMore',
+        )
+      : '')
+  )
+}
+function appendRows(count = batchSize) {
+  const button = document.querySelector('#content .tableMore')
+  if (!pendingRows || !button) return
+  const { items, row, offset } = pendingRows
+  const next = Math.min(items.length, offset + count)
+  const body = button.previousElementSibling.querySelector('tbody')
+  body.insertAdjacentHTML(
+    'beforeend',
+    items.slice(offset, next).map(row).join(''),
+  )
+  if (next === items.length) {
+    button.remove()
+    pendingRows = null
+  } else {
+    pendingRows.offset = next
+    button.textContent = 'Show more · ' + (items.length - next) + ' left'
+  }
+}
+window.addEventListener('beforeprint', () => appendRows(Infinity))
+
 function directoryTable() {
   let ls = sortAccounts()
   return panel(
     ls.length + ' leads',
-    table(
+    batchedTable(
       (role ? 'Select|' : '') +
         (h ? 'Company' : 'College') +
         '|Contact|Stage|Plan|Employee|Callback|Action',
-      ls
-        .map((l) =>
-          tr(
-            ...(role
-              ? [
-                  '<input type="checkbox" aria-label="Select ' +
-                    esc(l.name) +
-                    '" value="' +
-                    l.id +
-                    '">',
-                ]
-              : []),
-            linkTo(esc(l.name), 'detail(' + l.id + ')') +
-              '<small>' +
-              esc(l.area) +
-              '</small>',
-            esc(l.contact) || '—',
-            badge(l.stage),
-            money(plans[l.plan]),
-            repName(l.owner),
-            niceDate(l.due),
-            logAction(l.id),
-          ),
-        )
-        .join(''),
+      ls,
+      (l) =>
+        tr(
+          ...(role
+            ? [
+                '<input type="checkbox" aria-label="Select ' +
+                  esc(l.name) +
+                  '" value="' +
+                  l.id +
+                  '">',
+              ]
+            : []),
+          linkTo(esc(l.name), 'detail(' + l.id + ')') +
+            '<small>' +
+            esc(l.area) +
+            '</small>',
+          esc(l.contact) || '—',
+          badge(l.stage),
+          money(plans[l.plan]),
+          repName(l.owner),
+          niceDate(l.due),
+          logAction(l.id),
+        ),
     ),
     role ? action('users', 'Assign selected', 'assignSelected()') : '',
   )
@@ -7181,24 +7185,20 @@ function deals() {
     ) +
     panel(
       'Agreements',
-      table(
+      batchedTable(
         (h ? 'Company' : 'College') + '|Stage|Plan|Employee|Close date|Value',
-        ls
-          .filter(
-            (l) =>
-              !dealTab || (dealTab === 1 ? active(l) : isWonStage(l.stage)),
-          )
-          .map((l) =>
-            tr(
-              linkTo(esc(l.name), 'detail(' + l.id + ')'),
-              badge(l.stage),
-              planNames()[l.plan],
-              repName(l.owner),
-              niceDate(l.won),
-              money(plans[l.plan]),
-            ),
-          )
-          .join(''),
+        ls.filter(
+          (l) => !dealTab || (dealTab === 1 ? active(l) : isWonStage(l.stage)),
+        ),
+        (l) =>
+          tr(
+            linkTo(esc(l.name), 'detail(' + l.id + ')'),
+            badge(l.stage),
+            planNames()[l.plan],
+            repName(l.owner),
+            niceDate(l.won),
+            money(plans[l.plan]),
+          ),
       ),
     )
   )
@@ -7221,7 +7221,8 @@ function teamDirectory() {
   )
 }
 function playbook() {
-  if (!h) return heading('Playbook', 'Daily practice') + '<div id="campusBook"></div>'
+  if (!h)
+    return heading('Playbook', 'Daily practice') + '<div id="campusBook"></div>'
   return heading('Playbook', 'Plans & scripts') + planScripts()
 }
 function planScripts() {
@@ -8840,6 +8841,7 @@ function dashboard() {
   )
 }
 function monthlyActivity() {
+  const calls = monthCalls()
   logPage = 0
   openForm(
     'Monthly calls · ' + mon(month),
@@ -8847,7 +8849,7 @@ function monthlyActivity() {
       'Employee|Calls|Connected|Demos',
       names()
         .map((i) => {
-          const c = monthCalls().filter((l) => l.rep === i)
+          const c = calls.filter((l) => l.rep === i)
           return tr(people[i], c.length, connected(c), booked(c))
         })
         .join(''),
@@ -8944,7 +8946,6 @@ const initials = (name) =>
     .map((w) => w[0] || '')
     .join('')
     .toUpperCase()
-const renderFrame = () => workspaceShell()
 function closeMenus() {
   for (const menu of document.querySelectorAll('.popover:not([hidden])')) {
     menu.hidden = true
@@ -8962,110 +8963,54 @@ document.addEventListener('click', (e) => {
   if (!e.target.closest('.menuBox')) closeMenus()
 })
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeMenus()
+  if (e.key === 'Escape') {
+    const opener = document.querySelector(
+      '.popover:not([hidden])',
+    )?.previousElementSibling
+    closeMenus()
+    opener?.focus({ preventScroll: true })
+  }
 })
 const reduced = () => matchMedia('(prefers-reduced-motion:reduce)').matches
-function motionStart() {
-  const bar = document.querySelector('.pills')
-  const current = bar?.querySelector('.slider')
-  const prev = current?.getBoundingClientRect()
-  const active = document.activeElement
-  return {
-    page: $('content')?.dataset.page,
-    prev,
-    focus: active?.classList.contains('tab'),
-  }
-}
-function positionSlider(from) {
+// Only the page surface and the navigation marker move. Retarget the
+// marker from its current position if another click interrupts the slide.
+function positionSlider(slide = false) {
   const bar = document.querySelector('.pills'),
     pill = bar?.querySelector('.slider'),
     el = bar?.querySelector('.active')
   if (!el || !bar.offsetWidth) return
-  const rect = bar.getBoundingClientRect(),
-    dest = el.getBoundingClientRect()
-  const target = dest.top - rect.top - bar.clientTop
-  pill.style.top = target + 'px'
-  pill.style.height = dest.height + 'px'
-  if (!from?.height || reduced() || Math.abs(dest.top - from.top) < 1) return
-  const start = Math.min(dest.top, from.top),
-    end = Math.max(dest.bottom, from.bottom)
-  const frames = [from, { top: start, bottom: end }, dest].map(
-    ({ top, bottom }, i) => ({
-      top: top - rect.top - bar.clientTop + 'px',
-      height: bottom - top + 'px',
-      offset: [0, 0.39, 1][i],
-      easing: 'cubic-bezier(.18,.78,.24,1)',
-    }),
-  )
-  pill.animate(frames, { duration: 535 })
-}
-function animateValue(el) {
-  const full = el.textContent.trim()
-  const match = full.match(/^(₹?)([\d,]+(?:\.\d+)?)(%|L|Cr)?$/)
-  if (!match) return
-  const value = Number(match[2].replaceAll(',', ''))
-  if (!value) return
-  const digits = match[2].split('.')[1]?.length || 0
-  const formatter = new Intl.NumberFormat('en-IN', {
-    maximumFractionDigits: digits,
-    minimumFractionDigits: digits,
-  })
-  let start = performance.now()
-  el.setAttribute('aria-label', full)
-  function tick(t) {
-    if (!el.isConnected) return
-    const progress = Math.max(0, (t - start) / 780)
-    if (progress >= 1) {
-      el.textContent = full
-      return
-    }
-    el.textContent =
-      match[1] +
-      formatter.format(value * (1 - (1 - progress) ** 3)) +
-      (match[3] || '')
-    requestAnimationFrame(tick)
-  }
-  requestAnimationFrame(tick)
-}
-function motionEnd(old) {
-  positionSlider(old.prev)
-  if (old.focus)
-    document.querySelector('.pills .active')?.focus({ preventScroll: true })
-  if (reduced()) return
-  const swap = old.page !== String(page)
-  const reveal = (el, i) =>
-    el.animate(
+  const from = slide
+    ? pill.getBoundingClientRect().top - el.getBoundingClientRect().top
+    : 0
+  const top = el.offsetTop,
+    height = el.offsetHeight
+  for (const animation of pill.getAnimations()) animation.cancel()
+  pill.style.top = top + 'px'
+  pill.style.height = height + 'px'
+  if (!reduced() && Math.abs(from) >= 1)
+    pill.animate(
       [
-        { opacity: 0, transform: 'translateY(14px)' },
-        { opacity: 1, transform: 'translateY(0)' },
+        { transform: 'translateY(' + from + 'px)' },
+        { transform: 'translateY(0)' },
       ],
-      {
-        duration: 490,
-        delay: Math.min(500, 50 * i),
-        easing: 'cubic-bezier(.18,.78,.24,1)',
-        fill: 'backwards',
-      },
+      { duration: 180, easing: 'cubic-bezier(.2,.75,.2,1)' },
     )
-  if (swap) {
-    const scope = document.querySelectorAll(
-      '#content > .box:not(#steps),#content > .pageTitle,.heroTitle,.heroPanels > .box,.lane,.accountCard,.leaderRow',
-    )
-    Array.from(scope).slice(0, 24).forEach(reveal)
-    for (const el of document.querySelectorAll('.pageTitle h1,.heroTitle h1'))
-      el.animate(
-        [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)' }],
-        { duration: 420, easing: 'ease-out' },
-      )
-    for (const el of document.querySelectorAll('.lane .card:nth-child(-n+5)'))
-      reveal(
-        el,
-        4 + Number(el.parentElement.id.slice(5)) + Number(el.dataset.n),
-      )
-    for (const el of document.querySelectorAll('.num,.countUp'))
-      if (el.getBoundingClientRect().top < innerHeight + 120) animateValue(el)
-  }
 }
-window.addEventListener('resize', () => positionSlider())
+function revealPage(content, changed) {
+  for (const animation of content.getAnimations()) animation.cancel()
+  if (!changed || reduced()) return
+  content.animate(
+    [
+      { opacity: 0.76, transform: 'translateY(5px)' },
+      { opacity: 1, transform: 'translateY(0)' },
+    ],
+    { duration: 160, easing: 'ease-out' },
+  )
+}
+window.addEventListener('resize', () => {
+  if (!document.querySelector('.mobile.menuBox')?.offsetWidth) closeMenus()
+  positionSlider()
+})
 document.fonts.ready.then(() => positionSlider())
 // Add earlier demo wins for the twelve-month comparison without modifying saved accounts.
 function extendHistory(list, from = 0, to = people.length) {
@@ -9177,7 +9122,36 @@ function pipeline() {
     `<div class="row leadTools">${segment(['Board', 'All deals', 'Won & lost'], boardMode, (i) => 'boardMode=' + i + ';draw()')}${values('All sources', ['Open pool', 'Assigned'], subset, 'subset=this.value;board()')}${geography()}${searchField('board()')}</div><div id="steps"></div><div id="board" class="board"></div>`
   )
 }
-function board(limit = 18) {
+function pipelineCard(l, i) {
+  return `<div class="card" draggable="true" ondragstart="event.dataTransfer.setData('text/aivi','${l.id}')">
+ <div class="row"><button class="plain grow" onclick="detail(${l.id})"><small>${esc(l.area) || 'New lead'} · ${planLabels()[l.plan]}</small><b>${esc(l.name)}</b></button>${icon('pencil', 'Edit details', 'editLead(' + l.id + ')')}</div>
+ <div class="row dealValue">${money(plans[l.plan])}<label class="stagePick">Move ${svg('chevron-down', 12)}${stageMenu('Move stage', l.stage, 'let n=+this.value;this.value=' + i + ';detail(' + l.id + ',n)')}</label></div>
+ ${callPreview(l)}
+ <div class="row ownerLine"><span class="avatar" title="${repName(l.owner)}">${l.owner < 0 ? '—' : initials(people[l.owner])}</span><small class="${late(l) ? 'danger' : ''}">${l.due ? niceDate(l.due) : l.won ? 'Won ' + niceDate(l.won) : repName(l.owner)}</small><div class="push">${role === 2 ? '' : icon('phone', 'Log call', 'callForm(' + l.id + ')') + icon('calendar-plus', 'Schedule', 'eventForm(0,-1,' + l.id + ')')}</div></div>
+ </div>`
+}
+function moreCards(i, count) {
+  return count > 0
+    ? btn(
+        'Show more · ' + count + ' left',
+        'expandLane(' + i + ',this)',
+        'moreRows',
+      )
+    : ''
+}
+function laneItems(ls, i) {
+  const items = ls.filter((l) => l.stage === i)
+  // A newly added account should be visible immediately in Start.
+  if (i === 0)
+    items.sort(
+      (a, b) =>
+        (b.lastTouch || '').localeCompare(a.lastTouch || '') ||
+        (a.lastTouch ? b.id - a.id : 0),
+    )
+  return items
+}
+function board(limit = 6) {
+  pendingRows = null
   const ls = results()
   if (boardMode) {
     $('steps').innerHTML = ''
@@ -9187,7 +9161,7 @@ function board(limit = 18) {
   const columns = stageOrder().map((i) => ({
     name: stages[i],
     i,
-    items: ls.filter((l) => l.stage === i),
+    items: laneItems(ls, i),
   }))
   $('steps').innerHTML = columns
     .map(
@@ -9202,30 +9176,21 @@ function board(limit = 18) {
  ${
    items
      .slice(0, limit)
-     .map(
-       (
-         l,
-         n,
-       ) => `<div class="card" data-n="${n}" draggable="true" ondragstart="event.dataTransfer.setData('text/aivi','${l.id}')">
- <div class="row"><button class="plain grow" onclick="detail(${l.id})"><small>${esc(l.area) || 'New lead'} · ${planLabels()[l.plan]}</small><b>${esc(l.name)}</b></button>${icon('pencil', 'Edit details', 'editLead(' + l.id + ')')}</div>
- <div class="row dealValue">${money(plans[l.plan])}<label class="stagePick">Move ${svg('chevron-down', 12)}${stageMenu('Move stage', l.stage, 'let n=+this.value;this.value=' + i + ';detail(' + l.id + ',n)')}</label></div>
- ${callPreview(l)}
- <div class="row ownerLine"><span class="avatar" title="${repName(l.owner)}">${l.owner < 0 ? '—' : initials(people[l.owner])}</span><small class="${late(l) ? 'danger' : ''}">${l.due ? niceDate(l.due) : l.won ? 'Won ' + niceDate(l.won) : repName(l.owner)}</small><div class="push">${role === 2 ? '' : icon('phone', 'Log call', 'callForm(' + l.id + ')') + icon('calendar-plus', 'Schedule', 'eventForm(0,-1,' + l.id + ')')}</div></div>
- </div>`,
-     )
+     .map((l) => pipelineCard(l, i))
      .join('') || '<p class="empty">No leads</p>'
- }${items.length > limit ? btn('Show more · ' + (items.length - limit) + ' left', 'expandLanes(' + (limit + 24) + ')', 'moreRows') : ''}</div>`,
+ }${moreCards(i, items.length - limit)}</div>`,
     )
     .join('')
 }
-function expandLanes(limit) {
-  const offset = $('board').scrollLeft
-  const lanes = [...document.querySelectorAll('.lane')].map(
-    (el) => el.scrollTop,
-  )
-  board(limit)
-  $('board').scrollLeft = offset
-  lanes.forEach((top, n) => ($('stage' + stageOrder()[n]).scrollTop = top))
+function expandLane(i, button) {
+  const offset = button.parentElement.querySelectorAll('.card').length
+  const rows = laneItems(results(), i)
+  const next = offset + 24
+  button.outerHTML =
+    rows
+      .slice(offset, next)
+      .map((l) => pipelineCard(l, i))
+      .join('') + moreCards(i, rows.length - next)
 }
 function directory() {
   const ls = snapshot()
@@ -9250,37 +9215,28 @@ function directory() {
   )
 }
 function sortAccounts() {
-  return results().sort(
+  const compare = [
     (a, b) =>
-      [
-        Number(active(b)) - Number(active(a)) ||
-          plans[b.plan] - plans[a.plan] ||
-          Number(!!b.contact) - Number(!!a.contact),
-        plans[b.plan] - plans[a.plan],
-        (b.lastTouch || b.added || '').localeCompare(
-          a.lastTouch || a.added || '',
-        ),
-        a.name.localeCompare(b.name),
-      ][accountSort],
-  )
+      Number(active(b)) - Number(active(a)) ||
+      plans[b.plan] - plans[a.plan] ||
+      Number(!!b.contact) - Number(!!a.contact),
+    (a, b) => plans[b.plan] - plans[a.plan],
+    (a, b) =>
+      (b.lastTouch || b.added || '').localeCompare(
+        a.lastTouch || a.added || '',
+      ),
+    (a, b) => a.name.localeCompare(b.name),
+  ]
+  return results().sort(compare[accountSort])
 }
 function directoryRows(limit = 30) {
+  pendingRows = null
   const ls = sortAccounts()
   if (directoryMode) {
     $('directory').innerHTML = directoryTable()
     return
   }
-  const weeks = new Map(),
-    shiftStart = shift(today(), -83),
-    todayTime = Date.parse(today())
-  for (const log of db.logs) {
-    if (log.time.slice(0, 10) < shiftStart) continue
-    const index =
-      11 -
-      Math.floor((todayTime - Date.parse(log.time.slice(0, 10))) / 604800000)
-    if (!weeks.has(log.id)) weeks.set(log.id, Array(12).fill(0))
-    weeks.get(log.id)[index]++
-  }
+  const weeks = weeklyCalls()
   const cards = ls
     .slice(0, limit)
     .map((l) => {
@@ -9376,12 +9332,38 @@ function expandAccounts(limit) {
 
 // Call reports follow the employee credited at the time of the call.
 // Current ownership controls who can edit the lead.
+// Calls are append-only. Rebuild on workspace replacement and index only
+// the new rows on a normal save, including calls logged for a previous day.
 let callIndex
 function indexCalls() {
-  if (callIndex?.logs === db.logs && callIndex.length === db.logs.length) return
-  callIndex = { logs: db.logs, length: db.logs.length }
-  lastCalls = new Map()
-  for (const c of db.logs) {
+  const logs = db.logs
+  if (callIndex?.logs !== logs || callIndex.length > logs.length) {
+    callIndex = {
+      logs,
+      length: 0,
+      byDay: new Map(),
+      newest: new Map(),
+      byLead: new Map(),
+      samples: {},
+      entries: [],
+    }
+    lastCalls = new Map()
+  }
+  if (callIndex.length === logs.length) return
+  const { byDay, byLead, samples, entries } = callIndex
+  callIndex.weeks = null
+  for (let i = callIndex.length; i < logs.length; i++) {
+    const c = logs[i],
+      date = c.time.slice(0, 10)
+    if (!byDay.has(date)) byDay.set(date, [])
+    if (!byLead.has(c.id)) byLead.set(c.id, [])
+    byDay.get(date).push(c)
+    callIndex.newest.delete(date)
+    byLead.get(c.id).push(c)
+    if (c.note === 'Sample outreach' && !('person' in c)) {
+      const rows = (samples[date] ??= [])
+      rows.push(c.id, c.rep, minutes(c.time.slice(11)), c.out)
+    } else entries.push(c)
     const last = lastCalls.get(c.id)
     if (
       !last ||
@@ -9390,6 +9372,34 @@ function indexCalls() {
     )
       lastCalls.set(c.id, c)
   }
+  callIndex.length = logs.length
+}
+// Apply current role and geography on every read, never cache scoped results.
+function callsBetween(start, end) {
+  const calls = []
+  for (const [date, rows] of callIndex.byDay) {
+    if (date < start || date > end) continue
+    for (const c of rows)
+      if (inScope(c.rep) && matchesLocation(c)) calls.push(c)
+  }
+  return calls
+}
+function weeklyCalls() {
+  const date = today()
+  if (callIndex.weeks && callIndex.weekDate === date) return callIndex.weeks
+  const weeks = new Map(),
+    base = Date.parse(date)
+  for (const [d, rows] of callIndex.byDay) {
+    const index = 11 - Math.floor((base - Date.parse(d)) / 604800000)
+    if (index < 0 || index > 11) continue
+    for (const log of rows) {
+      if (!weeks.has(log.id)) weeks.set(log.id, Array(12).fill(0))
+      weeks.get(log.id)[index]++
+    }
+  }
+  callIndex.weekDate = date
+  callIndex.weeks = weeks
+  return weeks
 }
 let callFilter = 0
 function viewCalls(filter) {
@@ -9412,19 +9422,26 @@ const matchesLocation = (c) => {
     l && (!region || region === area(l)) && (!channel || channel === l.partner)
   )
 }
-const rangeCalls = () => {
+// Only the log and Recent calls require reverse chronological order.
+function rangeCalls() {
   const [start, end] = dateRange()
-  return db.logs
-    .filter((c) => {
-      return (
-        inScope(c.rep) &&
-        c.time >= start &&
-        c.time.slice(0, 10) <= end &&
-        matchesLocation(c)
+  const { byDay, newest } = callIndex
+  const calls = []
+  for (const d of [...byDay.keys()].sort().reverse()) {
+    if (d < start || d > end) continue
+    if (!newest.has(d))
+      newest.set(
+        d,
+        byDay
+          .get(d)
+          .slice()
+          .reverse()
+          .sort((a, b) => b.time.localeCompare(a.time)),
       )
-    })
-    .reverse()
-    .sort((a, b) => b.time.localeCompare(a.time))
+    for (const c of newest.get(d))
+      if (inScope(c.rep) && matchesLocation(c)) calls.push(c)
+  }
+  return calls
 }
 function callPreview(l, full = false) {
   const c = lastCalls.get(l.id)
@@ -9434,8 +9451,8 @@ function callPreview(l, full = false) {
 function thread(id) {
   const l = db.list[id]
   const accessible = visible().includes(l)
-  const calls = db.logs
-    .filter((c) => c.id === id && (accessible || inScope(c.rep)))
+  const calls = (callIndex.byLead.get(id) || [])
+    .filter((c) => accessible || inScope(c.rep))
     .reverse()
     .sort((a, b) => b.time.localeCompare(a.time))
   openForm(
@@ -9681,31 +9698,46 @@ function setReminder(n) {
     : ''
   $('editor').elements.due.dispatchEvent(new Event('input', { bubbles: true }))
 }
-let callRows = []
+let callRows = [],
+  callQuery = ''
+// Search text belongs to the current result set. Sample records with the
+// same lead, rep and outcome share the same text across hundreds of days.
+const sampleSearch = new Map()
+function filterCallRows() {
+  const text = callQuery.trim().toLowerCase()
+  const rows = matchingCalls(callRows)
+  if (!text) return rows
+  const labels = outcomes()
+  return rows.filter((c) => {
+    const sample = c.note === 'Sample outreach' && !c.person && !c.by && !c.next
+    const key = sample && c.id + '/' + c.rep + '/' + c.out
+    let value = sample && sampleSearch.get(key)
+    if (!value) {
+      const lead = db.list[c.id]
+      value = [
+        lead.name,
+        c.person || lead.contact,
+        repName(c.rep),
+        c.by,
+        noteText(c),
+        c.next,
+        labels[c.out],
+      ]
+        .join(' ')
+        .toLowerCase()
+      if (sample) sampleSearch.set(key, value)
+    }
+    return value.includes(text)
+  })
+}
 function callSearch(c) {
+  sampleSearch.clear()
   callRows = c
-  return `<div class="row logSearch"><input id="logQuery" type="search" aria-label="Search calls" placeholder="Find a lead, contact or discussion" oninput="logPage=0;refreshLogs()"><select id="callFilter" aria-label="Call result" onchange="callFilter=+this.value;logPage=0;refreshLogs()">${opts(['All calls', 'Connected', h ? 'Walkthroughs booked' : 'Demos booked', 'No answer or busy'], callFilter)}</select>${region || channel ? btn('Clear location and partner filters', "region=channel='';draw()") : ''}</div><div id="logResults">${logRows(matchingCalls(c))}</div>`
+  return `<div class="row logSearch"><input id="logQuery" value="${esc(callQuery)}" type="search" aria-label="Search calls" placeholder="Find a lead, contact or discussion" oninput="logPage=0;refreshLogs()"><select id="callFilter" aria-label="Call result" onchange="callFilter=+this.value;logPage=0;refreshLogs()">${opts(['All calls', 'Connected', h ? 'Walkthroughs booked' : 'Demos booked', 'No answer or busy'], callFilter)}</select>${region || channel ? btn('Clear location and partner filters', "region=channel='';draw()") : ''}</div><div id="logResults">${logRows(filterCallRows())}</div>`
 }
 function refreshLogs() {
-  const q = $('logQuery').value.trim().toLowerCase()
-  $('logResults').innerHTML = logRows(
-    matchingCalls(callRows).filter(
-      (c) =>
-        !q ||
-        [
-          db.list[c.id].name,
-          c.person || db.list[c.id].contact,
-          repName(c.rep),
-          c.by,
-          noteText(c),
-          c.next,
-          outcomes()[c.out],
-        ]
-          .join(' ')
-          .toLowerCase()
-          .includes(q),
-    ),
-  )
+  callQuery = $('logQuery').value
+  $('logResults').innerHTML = logRows(filterCallRows())
 }
 
 // One event stream per staff member per workday. The HTTP adapter supplies its own clock.
@@ -10625,7 +10657,7 @@ function viewDayReport(i, d) {
   const r = staffRecord(i, d),
     result = clockResult(r, d)
   const ids = teamReps(i),
-    rows = db.logs.filter((c) => ids.includes(c.rep) && c.time.startsWith(d))
+    rows = (callIndex.byDay.get(d) || []).filter((c) => ids.includes(c.rep))
   const leads = db.list.filter((l) => ids.includes(l.owner))
   const bookedDeals = leads.filter((l) => isWonStage(l.stage) && l.won === d)
   const meetings = db.events.filter(
@@ -10696,25 +10728,20 @@ function reviewPanel() {
   )
 }
 
-function workspaceShell() {
-  const overdue = visible().filter(dueNow).length
+function workspaceShell(overdue) {
   const groups = [
     ['Workspace', [0, 1, 4, 5, 2, 3]],
     ['Sales', [6, 7, 10]],
     ['People & tools', [8, ...(role ? [9] : []), 11]],
   ]
   const navItem = (i) =>
-    `<button class="tab ${i === page ? 'active' : ''}" ${i === page ? 'aria-current="page"' : ''} aria-label="${pages[i]}" onclick="navigate(${i})">${svg(symbols[i], 18)}${pages[i]}${i === 4 && overdue ? '<span class="push navBadge">' + overdue + '</span>' : ''}</button>`
+    `<button data-tab="${i}" class="tab ${i === page ? 'active' : ''}" ${i === page ? 'aria-current="page"' : ''} aria-label="${pages[i]}" onclick="navigate(${i})">${svg(symbols[i], 18)}${pages[i]}${i === 4 ? '<span class="push navBadge">' + (overdue || '') + '</span>' : ''}</button>`
   const brandIcon = `<button class="identity" title="Choose workspace" onclick="login()"><span class="brandMark">${mark()}</span><span>${brand}<small>${product}</small></span>${svg('chevrons-up-down', 15)}</button>`
   const menu = `<div class="mobile menuBox">${icon('menu', 'Open navigation', "toggleMenu('mobileMenu',this)")}<div class="mobileMenu popover" hidden>${groups
     .flatMap((x) => x[1])
-    .map((i) =>
-      action(
-        symbols[i],
-        pages[i],
-        'navigate(' + i + ')',
-        i === page ? 'current' : '',
-      ),
+    .map(
+      (i) =>
+        `<button type="button" data-tab="${i}" class="${i === page ? 'current' : ''}" ${i === page ? 'aria-current="page"' : ''} onclick="navigate(${i})">${svg(symbols[i], 16)}${pages[i]}</button>`,
     )
     .join('')}${action('arrow-left', 'Workspace', 'login()')}</div></div>`
   const btnNew = `<button class="primary newBtn" aria-label="Add ${h ? 'Lead' : 'College'}" onclick="detail(-1)">${svg('plus', 17)}Add ${h ? 'lead' : 'college'}</button>`
@@ -10727,10 +10754,52 @@ function workspaceShell() {
  <span class="crumb">${product} ${svg('chevron-right', 15)} <b>${pages[page]}</b></span>
  <div class="tools push"><button class="find" aria-label="Search pages and leads" onclick="searchAll()">${svg('search', 17)}<span>Search</span><kbd>⌘K</kbd></button>
  ${role ? flagsButton() : ''}${role === 2 ? icon('printer', 'Print', 'window.print()') : checkShortcut()}${btnNew}
- ${themeButton()}<button class="icon notify" title="Notifications" aria-label="Notifications" onclick="notifications()">${svg('bell', 18)}${overdue ? '<b>' + overdue + '</b>' : ''}</button>
+ ${themeButton()}<button class="icon notify" title="Notifications" aria-label="Notifications" onclick="notifications()">${svg('bell', 18)}<b>${overdue || ''}</b></button>
  <button class="profileButton" title="${profileName()} · Switch profile" aria-label="Workspace and profile" onclick="profileMenu()">${initials(profileName())}<i></i></button>
  </div></header><div class="mobileContext">${flagsButton() + checkShortcut()}</div><p class="syncIssue danger" hidden>Attendance sync unavailable. Times may be incomplete.</p>
  <main id="content" data-page="${page}"></main><footer>${titleProduct()} · Demo workspace · Fictional data · ${linkTo('Switch profile', 'login(h)')}</footer></div></div>`
+}
+// Keep the shell, keyboard focus and sidebar scroll across page switches.
+// A different profile or workspace must get its own navigation and controls.
+function prepareWorkspace() {
+  const identity = [h, role, profileId].join('/')
+  const cutoff = today()
+  const overdue = visible().filter((l) => dueBy(l, cutoff)).length
+  let content = $('content')
+  if (content?.dataset.identity !== identity) {
+    document.body.className = 'work ' + theme
+    document.body.dataset.terrain = ['employee', 'lead', 'executive'][role]
+    $('root').innerHTML = workspaceShell(overdue)
+    content = $('content')
+    content.dataset.identity = identity
+    positionSlider()
+    return true
+  }
+  const changed = content.dataset.page !== String(page)
+  const mobileNav = document.activeElement?.closest('.mobileMenu')
+  const restoreFocus = document.activeElement?.classList.contains('tab')
+  closeMenus()
+  mobileNav?.previousElementSibling?.focus({ preventScroll: true })
+  for (const el of document.querySelectorAll('.navBadge, .notify b'))
+    el.textContent = overdue || ''
+  refreshFlags()
+  if (changed) {
+    document.querySelector('.crumb b').textContent = pages[page]
+    for (const el of document.querySelectorAll('[data-tab]')) {
+      const current = Number(el.dataset.tab) === page
+      el.classList.toggle(
+        el.classList.contains('tab') ? 'active' : 'current',
+        current,
+      )
+      if (current) el.setAttribute('aria-current', 'page')
+      else el.removeAttribute('aria-current')
+    }
+    content.dataset.page = page
+    if (restoreFocus)
+      document.querySelector('.pills .active')?.focus({ preventScroll: true })
+    positionSlider(true)
+  }
+  return changed
 }
 function dayPriorities(ls) {
   const due = ls.filter(dueNow).sort((a, b) => a.due.localeCompare(b.due))
@@ -10757,8 +10826,8 @@ function leadSummary(id) {
   const l = db.list[id],
     latest = lastCalls.get(id)
   const nextEvents = events().filter((e) => e.lead === id && !ended(e))
-  const updates = db.logs
-    .filter((c) => c.id === id)
+  const updates = (callIndex.byLead.get(id) || [])
+    .slice()
     .reverse()
     .sort((a, b) => b.time.localeCompare(a.time))
     .slice(0, 6)

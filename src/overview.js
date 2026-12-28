@@ -1,22 +1,17 @@
-function workspaceShell() {
-  const overdue = visible().filter(dueNow).length
+function workspaceShell(overdue) {
   const groups = [
     ['Workspace', [0, 1, 4, 5, 2, 3]],
     ['Sales', [6, 7, 10]],
     ['People & tools', [8, ...(role ? [9] : []), 11]],
   ]
   const navItem = (i) =>
-    `<button class="tab ${i === page ? 'active' : ''}" ${i === page ? 'aria-current="page"' : ''} aria-label="${pages[i]}" onclick="navigate(${i})">${svg(symbols[i], 18)}${pages[i]}${i === 4 && overdue ? '<span class="push navBadge">' + overdue + '</span>' : ''}</button>`
+    `<button data-tab="${i}" class="tab ${i === page ? 'active' : ''}" ${i === page ? 'aria-current="page"' : ''} aria-label="${pages[i]}" onclick="navigate(${i})">${svg(symbols[i], 18)}${pages[i]}${i === 4 ? '<span class="push navBadge">' + (overdue || '') + '</span>' : ''}</button>`
   const brandIcon = `<button class="identity" title="Choose workspace" onclick="login()"><span class="brandMark">${mark()}</span><span>${brand}<small>${product}</small></span>${svg('chevrons-up-down', 15)}</button>`
   const menu = `<div class="mobile menuBox">${icon('menu', 'Open navigation', "toggleMenu('mobileMenu',this)")}<div class="mobileMenu popover" hidden>${groups
     .flatMap((x) => x[1])
-    .map((i) =>
-      action(
-        symbols[i],
-        pages[i],
-        'navigate(' + i + ')',
-        i === page ? 'current' : '',
-      ),
+    .map(
+      (i) =>
+        `<button type="button" data-tab="${i}" class="${i === page ? 'current' : ''}" ${i === page ? 'aria-current="page"' : ''} onclick="navigate(${i})">${svg(symbols[i], 16)}${pages[i]}</button>`,
     )
     .join('')}${action('arrow-left', 'Workspace', 'login()')}</div></div>`
   const btnNew = `<button class="primary newBtn" aria-label="Add ${h ? 'Lead' : 'College'}" onclick="detail(-1)">${svg('plus', 17)}Add ${h ? 'lead' : 'college'}</button>`
@@ -29,10 +24,52 @@ function workspaceShell() {
  <span class="crumb">${product} ${svg('chevron-right', 15)} <b>${pages[page]}</b></span>
  <div class="tools push"><button class="find" aria-label="Search pages and leads" onclick="searchAll()">${svg('search', 17)}<span>Search</span><kbd>⌘K</kbd></button>
  ${role ? flagsButton() : ''}${role === 2 ? icon('printer', 'Print', 'window.print()') : checkShortcut()}${btnNew}
- ${themeButton()}<button class="icon notify" title="Notifications" aria-label="Notifications" onclick="notifications()">${svg('bell', 18)}${overdue ? '<b>' + overdue + '</b>' : ''}</button>
+ ${themeButton()}<button class="icon notify" title="Notifications" aria-label="Notifications" onclick="notifications()">${svg('bell', 18)}<b>${overdue || ''}</b></button>
  <button class="profileButton" title="${profileName()} · Switch profile" aria-label="Workspace and profile" onclick="profileMenu()">${initials(profileName())}<i></i></button>
  </div></header><div class="mobileContext">${flagsButton() + checkShortcut()}</div><p class="syncIssue danger" hidden>Attendance sync unavailable. Times may be incomplete.</p>
  <main id="content" data-page="${page}"></main><footer>${titleProduct()} · Demo workspace · Fictional data · ${linkTo('Switch profile', 'login(h)')}</footer></div></div>`
+}
+// Keep the shell, keyboard focus and sidebar scroll across page switches.
+// A different profile or workspace must get its own navigation and controls.
+function prepareWorkspace() {
+  const identity = [h, role, profileId].join('/')
+  const cutoff = today()
+  const overdue = visible().filter((l) => dueBy(l, cutoff)).length
+  let content = $('content')
+  if (content?.dataset.identity !== identity) {
+    document.body.className = 'work ' + theme
+    document.body.dataset.terrain = ['employee', 'lead', 'executive'][role]
+    $('root').innerHTML = workspaceShell(overdue)
+    content = $('content')
+    content.dataset.identity = identity
+    positionSlider()
+    return true
+  }
+  const changed = content.dataset.page !== String(page)
+  const mobileNav = document.activeElement?.closest('.mobileMenu')
+  const restoreFocus = document.activeElement?.classList.contains('tab')
+  closeMenus()
+  mobileNav?.previousElementSibling?.focus({ preventScroll: true })
+  for (const el of document.querySelectorAll('.navBadge, .notify b'))
+    el.textContent = overdue || ''
+  refreshFlags()
+  if (changed) {
+    document.querySelector('.crumb b').textContent = pages[page]
+    for (const el of document.querySelectorAll('[data-tab]')) {
+      const current = Number(el.dataset.tab) === page
+      el.classList.toggle(
+        el.classList.contains('tab') ? 'active' : 'current',
+        current,
+      )
+      if (current) el.setAttribute('aria-current', 'page')
+      else el.removeAttribute('aria-current')
+    }
+    content.dataset.page = page
+    if (restoreFocus)
+      document.querySelector('.pills .active')?.focus({ preventScroll: true })
+    positionSlider(true)
+  }
+  return changed
 }
 function dayPriorities(ls) {
   const due = ls.filter(dueNow).sort((a, b) => a.due.localeCompare(b.due))
@@ -59,8 +96,8 @@ function leadSummary(id) {
   const l = db.list[id],
     latest = lastCalls.get(id)
   const nextEvents = events().filter((e) => e.lead === id && !ended(e))
-  const updates = db.logs
-    .filter((c) => c.id === id)
+  const updates = (callIndex.byLead.get(id) || [])
+    .slice()
     .reverse()
     .sort((a, b) => b.time.localeCompare(a.time))
     .slice(0, 6)

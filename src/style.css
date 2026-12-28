@@ -520,7 +520,6 @@ footer {
   border-radius: inherit;
   background: var(--a);
   transform-origin: left;
-  animation: extend 0.58s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 .insight {
   padding: 12px 15px;
@@ -617,8 +616,6 @@ footer {
   background: linear-gradient(var(--a), #da7850);
   border-radius: 10px 10px 0 0;
   transform-origin: bottom;
-  animation: rise 0.6s calc(var(--index) * 55ms) cubic-bezier(0.2, 0.8, 0.2, 1)
-    both;
 }
 .trend .col:not(:last-child) i {
   background: #b99bfa;
@@ -643,7 +640,6 @@ footer {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  animation: pop 0.55s ease-out;
 }
 .ring div {
   width: 76%;
@@ -812,10 +808,9 @@ dialog {
 }
 dialog::backdrop {
   background: #18152f55;
-  backdrop-filter: blur(4px);
 }
 dialog[open] {
-  animation: pop 0.25s cubic-bezier(0.18, 0.8, 0.27, 1);
+  animation: pop 0.16s cubic-bezier(0.18, 0.8, 0.27, 1);
 }
 dialog h2 {
   font-size: 20px;
@@ -958,7 +953,6 @@ dialog h2 {
   background: color-mix(in srgb, var(--tone) 13%, var(--solid));
   color: color-mix(in srgb, var(--tone) 78%, var(--ink));
   transition: 0.2s;
-  animation: pop 0.32s ease-out;
 }
 .dark .event {
   color: var(--ink);
@@ -1147,16 +1141,6 @@ dialog h2 {
   font-size: 12px;
   margin: 8px 0;
 }
-@keyframes extend {
-  from {
-    transform: scaleX(0);
-  }
-}
-@keyframes rise {
-  from {
-    transform: scaleY(0);
-  }
-}
 @keyframes pop {
   from {
     transform: translateY(5px) scale(0.975);
@@ -1169,29 +1153,8 @@ dialog h2 {
     opacity: 0;
   }
 }
-.entry,
-.choice,
-.roles button {
-  animation: in 0.32s cubic-bezier(0.2, 0.7, 0.1, 1) both;
-}
-.choice:last-child,
-.roles button:nth-child(2) {
-  animation-delay: 55ms;
-}
-.roles button:nth-child(3) {
-  animation-delay: 100ms;
-}
-.metrics > .box {
-  animation: in 0.3s ease backwards;
-}
-.metrics > .box:nth-child(2) {
-  animation-delay: 0.04s;
-}
-.metrics > .box:nth-child(3) {
-  animation-delay: 0.08s;
-}
-.metrics > .box:nth-child(4) {
-  animation-delay: 0.12s;
+.entry {
+  animation: in 0.18s ease-out both;
 }
 @media (max-width: 1190px) {
   :root {

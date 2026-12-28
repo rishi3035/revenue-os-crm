@@ -656,7 +656,6 @@ kbd {
   height: 100%;
   width: 100%;
   overflow: visible;
-  animation: drawLine 1.05s cubic-bezier(0.18, 0.58, 0.18, 1) both;
 }
 .priorLine,
 .salesLine {
@@ -766,7 +765,6 @@ kbd {
 .strip {
   display: flex;
   gap: 3px;
-  animation: extend 0.75s 0.2s ease both;
   transform-origin: left;
 }
 .strip i {
@@ -854,8 +852,6 @@ kbd {
   opacity: 0.6;
   border-radius: inherit;
   transform-origin: bottom;
-  animation: rise 0.6s calc(0.025s * var(--i)) cubic-bezier(0.16, 0.69, 0.19, 1)
-    both;
 }
 .paceGraph button.latest span,
 .paceGraph button:hover span {
@@ -930,15 +926,6 @@ kbd {
   color: var(--a);
   background: none;
 }
-@keyframes drawLine {
-  from {
-    clip-path: inset(-10px 100% -10px -10px);
-  }
-  to {
-    clip-path: inset(-10px -10px -10px -10px);
-  }
-}
-
 .sectionTitle {
   margin: 23px 0 14px;
   gap: 12px;
@@ -1334,18 +1321,6 @@ tr:nth-child(3n) .avatar,
 .spark {
   width: 39%;
   min-width: 0;
-}
-.trace {
-  stroke-dasharray: 1;
-  animation: trace 0.95s 0.1s ease-in-out both;
-}
-@keyframes trace {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
 }
 .leaderRow {
   display: grid;

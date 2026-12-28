@@ -79,12 +79,21 @@ const snapshot = () =>
       (!region || region === area(l)) && (!channel || channel === l.partner),
   )
 const area = (l) => (h ? l.area : l.extra || l.area)
-const dayOf = (date, o = { day: 'numeric', month: 'short' }) =>
-  new Date(date.slice(0, 10) + 'T12:00').toLocaleDateString('en-GB', o)
+const dateFormats = new Map()
+function dayOf(date, options = { day: 'numeric', month: 'short' }) {
+  const key = JSON.stringify(options)
+  if (!dateFormats.has(key))
+    dateFormats.set(key, new Intl.DateTimeFormat('en-GB', options))
+  const value = new Date(date.slice(0, 10) + 'T12:00')
+  return Number.isNaN(value.getTime())
+    ? '—'
+    : dateFormats.get(key).format(value)
+}
 const niceDate = (s) =>
   s ? dayOf(s) + (s.length > 10 ? ' · ' + clock(s.slice(11)) : '') : '—'
 const active = (l) => isOpenStage(l.stage)
-const dueNow = (l) => active(l) && l.due && l.due.slice(0, 10) <= today()
+const dueBy = (l, date) => active(l) && l.due && l.due.slice(0, 10) <= date
+const dueNow = (l) => dueBy(l, today())
 const stale = (l) =>
   active(l) &&
   (l.lastTouch || lastCalls.get(l.id)?.time || l.added || today()).slice(
@@ -168,6 +177,10 @@ function switchTheme() {
 }
 function login(p = -1) {
   stopSession()
+  pendingRows = null
+  callRows = []
+  sampleSearch.clear()
+  window.scrollTo(0, 0)
   h = p
   db = null
   document.body.className = 'access ' + theme
@@ -205,13 +218,11 @@ const profileMenu = () =>
   )
 let lastCalls = new Map()
 function draw() {
-  const previous = motionStart()
-  document.body.className = 'work ' + theme
-  document.body.dataset.terrain = ['employee', 'lead', 'executive'][role]
+  pendingRows = null
   pages[5] = directoryName()
   indexCalls()
   pages[7] = h ? 'Deals & proposals' : 'Deals & MOU'
-  $('root').innerHTML = renderFrame()
+  const changed = prepareWorkspace()
   const renderers = [
     dashboard,
     pipeline,
@@ -233,7 +244,7 @@ function draw() {
   if (page === 3) focusCalendar()
   if (page === 0) initTrend()
   if (page === 8) labelStaffTables($('content'))
-  motionEnd(previous)
+  revealPage($('content'), changed)
   paintClocks()
 }
 function searchAll() {
@@ -276,7 +287,6 @@ function notifications() {
 }
 document.addEventListener('keydown', (e) => {
   if (!db || $('modal').open) return
-  if (e.key === 'Escape') document.body.classList.remove('menu')
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault()
     searchAll()

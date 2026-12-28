@@ -8,19 +8,11 @@ const monthWins = (m, ls = snapshot()) =>
 const dayCalls = (d = activeDay) => {
   const start = shift(today(), d === 2 ? -6 : -d),
     end = d === 2 ? today() : start
-  return db.logs.filter(
-    (c) =>
-      inScope(c.rep) &&
-      matchesLocation(c) &&
-      c.time.slice(0, 10) >= start &&
-      c.time.slice(0, 10) <= end,
-  )
+  return callsBetween(start, end)
 }
 const monthCalls = () => {
   const m = key(month)
-  return db.logs.filter(
-    (c) => inScope(c.rep) && c.time.startsWith(m) && matchesLocation(c),
-  )
+  return callsBetween(m + '-01', m + '-31')
 }
 const connected = (c) => c.filter((x) => connectedOut(x.out)).length
 const booked = (c) => c.filter((x) => x.out === 4).length
@@ -412,39 +404,76 @@ function dropCard(e, i) {
   )
     detail(+id, i)
 }
+// Large account tables render in batches. Append in place so checked
+// leads and horizontal scroll are preserved. Print always includes every row.
+let pendingRows
+const batchSize = 40
+function batchedTable(heads, items, row) {
+  const first = items.slice(0, batchSize).map(row).join('')
+  const left = items.length - batchSize
+  pendingRows = left > 0 ? { items, row, offset: batchSize } : null
+  return (
+    table(heads, first) +
+    (left > 0
+      ? btn(
+          'Show more · ' + left + ' left',
+          'appendRows()',
+          'moreRows tableMore',
+        )
+      : '')
+  )
+}
+function appendRows(count = batchSize) {
+  const button = document.querySelector('#content .tableMore')
+  if (!pendingRows || !button) return
+  const { items, row, offset } = pendingRows
+  const next = Math.min(items.length, offset + count)
+  const body = button.previousElementSibling.querySelector('tbody')
+  body.insertAdjacentHTML(
+    'beforeend',
+    items.slice(offset, next).map(row).join(''),
+  )
+  if (next === items.length) {
+    button.remove()
+    pendingRows = null
+  } else {
+    pendingRows.offset = next
+    button.textContent = 'Show more · ' + (items.length - next) + ' left'
+  }
+}
+window.addEventListener('beforeprint', () => appendRows(Infinity))
+
 function directoryTable() {
   let ls = sortAccounts()
   return panel(
     ls.length + ' leads',
-    table(
+    batchedTable(
       (role ? 'Select|' : '') +
         (h ? 'Company' : 'College') +
         '|Contact|Stage|Plan|Employee|Callback|Action',
-      ls
-        .map((l) =>
-          tr(
-            ...(role
-              ? [
-                  '<input type="checkbox" aria-label="Select ' +
-                    esc(l.name) +
-                    '" value="' +
-                    l.id +
-                    '">',
-                ]
-              : []),
-            linkTo(esc(l.name), 'detail(' + l.id + ')') +
-              '<small>' +
-              esc(l.area) +
-              '</small>',
-            esc(l.contact) || '—',
-            badge(l.stage),
-            money(plans[l.plan]),
-            repName(l.owner),
-            niceDate(l.due),
-            logAction(l.id),
-          ),
-        )
-        .join(''),
+      ls,
+      (l) =>
+        tr(
+          ...(role
+            ? [
+                '<input type="checkbox" aria-label="Select ' +
+                  esc(l.name) +
+                  '" value="' +
+                  l.id +
+                  '">',
+              ]
+            : []),
+          linkTo(esc(l.name), 'detail(' + l.id + ')') +
+            '<small>' +
+            esc(l.area) +
+            '</small>',
+          esc(l.contact) || '—',
+          badge(l.stage),
+          money(plans[l.plan]),
+          repName(l.owner),
+          niceDate(l.due),
+          logAction(l.id),
+        ),
     ),
     role ? action('users', 'Assign selected', 'assignSelected()') : '',
   )
@@ -496,24 +525,20 @@ function deals() {
     ) +
     panel(
       'Agreements',
-      table(
+      batchedTable(
         (h ? 'Company' : 'College') + '|Stage|Plan|Employee|Close date|Value',
-        ls
-          .filter(
-            (l) =>
-              !dealTab || (dealTab === 1 ? active(l) : isWonStage(l.stage)),
-          )
-          .map((l) =>
-            tr(
-              linkTo(esc(l.name), 'detail(' + l.id + ')'),
-              badge(l.stage),
-              planNames()[l.plan],
-              repName(l.owner),
-              niceDate(l.won),
-              money(plans[l.plan]),
-            ),
-          )
-          .join(''),
+        ls.filter(
+          (l) => !dealTab || (dealTab === 1 ? active(l) : isWonStage(l.stage)),
+        ),
+        (l) =>
+          tr(
+            linkTo(esc(l.name), 'detail(' + l.id + ')'),
+            badge(l.stage),
+            planNames()[l.plan],
+            repName(l.owner),
+            niceDate(l.won),
+            money(plans[l.plan]),
+          ),
       ),
     )
   )
@@ -536,7 +561,8 @@ function teamDirectory() {
   )
 }
 function playbook() {
-  if (!h) return heading('Playbook', 'Daily practice') + '<div id="campusBook"></div>'
+  if (!h)
+    return heading('Playbook', 'Daily practice') + '<div id="campusBook"></div>'
   return heading('Playbook', 'Plans & scripts') + planScripts()
 }
 function planScripts() {

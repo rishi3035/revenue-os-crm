@@ -131,6 +131,10 @@ function editLead(id, destination) {
         filter = -1
       }
       commit(fresh ? 'Added to the open pool' : 'Lead updated')
+      if (fresh) {
+        $('board').scrollLeft = 0
+        window.scrollTo(0, 0)
+      }
     },
     fresh ? 'Add to open pool' : 'Save changes',
   )

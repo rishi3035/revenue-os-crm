@@ -390,7 +390,7 @@ function viewDayReport(i, d) {
   const r = staffRecord(i, d),
     result = clockResult(r, d)
   const ids = teamReps(i),
-    rows = db.logs.filter((c) => ids.includes(c.rep) && c.time.startsWith(d))
+    rows = (callIndex.byDay.get(d) || []).filter((c) => ids.includes(c.rep))
   const leads = db.list.filter((l) => ids.includes(l.owner))
   const bookedDeals = leads.filter((l) => isWonStage(l.stage) && l.won === d)
   const meetings = db.events.filter(

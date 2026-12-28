@@ -11,9 +11,33 @@ with sync_playwright() as p:
     t.evaluate('login(0);enter(2)')
     t.locator('nav .tab').nth(1).evaluate('el => el.click()')
     assert t.evaluate("document.querySelector('.slider').getAnimations().length === 1")
+    # A burst of clicks should retarget the same shell, with no animation queue.
+    assert t.evaluate("""() => {
+        const shell = document.querySelector('.sidePanel')
+        for (const i of [3, 5, 2, 7]) navigate(i)
+        const content = $('content')
+        const results = rangeCalls()
+        const [start, end] = dateRange()
+        const expected = db.logs.filter(c=>inScope(c.rep) && matchesLocation(c) &&
+            c.time>=start && c.time.slice(0,10)<=end)
+        const expectedRows = pendingRows.items.length
+        const first = content.querySelector('tbody tr')
+        appendRows()
+        const appended = content.querySelectorAll('tbody tr').length
+        window.dispatchEvent(new Event('beforeprint'))
+        return shell === document.querySelector('.sidePanel') &&
+            document.querySelector('.mobileMenu .current').dataset.tab === '7' &&
+            shell.querySelector('[aria-current=page]').dataset.tab === '7' &&
+            document.querySelector('.slider').getAnimations().length <= 1 &&
+            content.getAnimations({subtree:true}).length <= 1 &&
+            first.isConnected && appended === 80 &&
+            content.querySelectorAll('tbody tr').length === expectedRows &&
+            expected.length === results.length && new Set(results).size === expected.length &&
+            expected.reverse().sort((a,b)=>b.time.localeCompare(a.time)).every((c,i)=>c===results[i])
+    }""")
     t.emulate_media(reduced_motion='reduce')
     t.locator('nav .tab').first.click()
-    assert t.evaluate("page === 0")
+    assert t.evaluate("page === 0 && !document.getAnimations().length")
     for product in (0,1):
         t.evaluate(f'login({product});enter(2)')
         for report in (0,1,4):

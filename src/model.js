@@ -28,6 +28,11 @@ let h = 0,
   product,
   query = '',
   filter = -1
+const monthFormat = new Intl.DateTimeFormat('en-IN', {
+  month: 'short',
+  year: 'numeric',
+})
+const currencyFormat = new Intl.NumberFormat('en-IN')
 const roles = ['Employee', 'Team lead', 'Executive'],
   depts = ['North sales', 'South sales'],
   day = (d) =>
@@ -39,9 +44,8 @@ const roles = ['Employee', 'Team lead', 'Executive'],
     return new Date(d.getFullYear(), d.getMonth() - m, 1)
   },
   key = (m) => day(period(m)).slice(0, 7),
-  mon = (m) =>
-    period(m).toLocaleString('en-IN', { month: 'short', year: 'numeric' }),
-  money = (n) => '₹' + n.toLocaleString('en-IN'),
+  mon = (m) => monthFormat.format(period(m)),
+  money = (n) => '₹' + currencyFormat.format(n),
   short = (n) =>
     n >= 10000000
       ? '₹' + +(n / 10000000).toFixed(2) + 'Cr'
@@ -372,6 +376,7 @@ function navigate(i) {
   }
   logPage = 0
   callFilter = 0
+  callQuery = ''
   page = i
   if (i === 8) fetchMonth(key(staffMonth))
   if (page === 5) planFilter = -1
@@ -519,12 +524,12 @@ const memory = {}
 function save() {
   memory[h] = db
   try {
-    const compact = { ...db, logs: [], samples: {}, compact: false }
-    for (const c of db.logs) {
-      if (c.note === 'Sample outreach' && !('person' in c)) {
-        const rows = (compact.samples[c.time.slice(0, 10)] ??= [])
-        rows.push(c.id, c.rep, minutes(c.time.slice(11)), c.out)
-      } else compact.logs.push(c)
+    indexCalls()
+    const compact = {
+      ...db,
+      logs: callIndex.entries,
+      samples: callIndex.samples,
+      compact: false,
     }
     localStorage.setItem(dataKey(), JSON.stringify(compact))
     return true

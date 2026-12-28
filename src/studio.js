@@ -14,7 +14,6 @@ const initials = (name) =>
     .map((w) => w[0] || '')
     .join('')
     .toUpperCase()
-const renderFrame = () => workspaceShell()
 function closeMenus() {
   for (const menu of document.querySelectorAll('.popover:not([hidden])')) {
     menu.hidden = true
@@ -32,110 +31,54 @@ document.addEventListener('click', (e) => {
   if (!e.target.closest('.menuBox')) closeMenus()
 })
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeMenus()
+  if (e.key === 'Escape') {
+    const opener = document.querySelector(
+      '.popover:not([hidden])',
+    )?.previousElementSibling
+    closeMenus()
+    opener?.focus({ preventScroll: true })
+  }
 })
 const reduced = () => matchMedia('(prefers-reduced-motion:reduce)').matches
-function motionStart() {
-  const bar = document.querySelector('.pills')
-  const current = bar?.querySelector('.slider')
-  const prev = current?.getBoundingClientRect()
-  const active = document.activeElement
-  return {
-    page: $('content')?.dataset.page,
-    prev,
-    focus: active?.classList.contains('tab'),
-  }
-}
-function positionSlider(from) {
+// Only the page surface and the navigation marker move. Retarget the
+// marker from its current position if another click interrupts the slide.
+function positionSlider(slide = false) {
   const bar = document.querySelector('.pills'),
     pill = bar?.querySelector('.slider'),
     el = bar?.querySelector('.active')
   if (!el || !bar.offsetWidth) return
-  const rect = bar.getBoundingClientRect(),
-    dest = el.getBoundingClientRect()
-  const target = dest.top - rect.top - bar.clientTop
-  pill.style.top = target + 'px'
-  pill.style.height = dest.height + 'px'
-  if (!from?.height || reduced() || Math.abs(dest.top - from.top) < 1) return
-  const start = Math.min(dest.top, from.top),
-    end = Math.max(dest.bottom, from.bottom)
-  const frames = [from, { top: start, bottom: end }, dest].map(
-    ({ top, bottom }, i) => ({
-      top: top - rect.top - bar.clientTop + 'px',
-      height: bottom - top + 'px',
-      offset: [0, 0.39, 1][i],
-      easing: 'cubic-bezier(.18,.78,.24,1)',
-    }),
-  )
-  pill.animate(frames, { duration: 535 })
-}
-function animateValue(el) {
-  const full = el.textContent.trim()
-  const match = full.match(/^(₹?)([\d,]+(?:\.\d+)?)(%|L|Cr)?$/)
-  if (!match) return
-  const value = Number(match[2].replaceAll(',', ''))
-  if (!value) return
-  const digits = match[2].split('.')[1]?.length || 0
-  const formatter = new Intl.NumberFormat('en-IN', {
-    maximumFractionDigits: digits,
-    minimumFractionDigits: digits,
-  })
-  let start = performance.now()
-  el.setAttribute('aria-label', full)
-  function tick(t) {
-    if (!el.isConnected) return
-    const progress = Math.max(0, (t - start) / 780)
-    if (progress >= 1) {
-      el.textContent = full
-      return
-    }
-    el.textContent =
-      match[1] +
-      formatter.format(value * (1 - (1 - progress) ** 3)) +
-      (match[3] || '')
-    requestAnimationFrame(tick)
-  }
-  requestAnimationFrame(tick)
-}
-function motionEnd(old) {
-  positionSlider(old.prev)
-  if (old.focus)
-    document.querySelector('.pills .active')?.focus({ preventScroll: true })
-  if (reduced()) return
-  const swap = old.page !== String(page)
-  const reveal = (el, i) =>
-    el.animate(
+  const from = slide
+    ? pill.getBoundingClientRect().top - el.getBoundingClientRect().top
+    : 0
+  const top = el.offsetTop,
+    height = el.offsetHeight
+  for (const animation of pill.getAnimations()) animation.cancel()
+  pill.style.top = top + 'px'
+  pill.style.height = height + 'px'
+  if (!reduced() && Math.abs(from) >= 1)
+    pill.animate(
       [
-        { opacity: 0, transform: 'translateY(14px)' },
-        { opacity: 1, transform: 'translateY(0)' },
+        { transform: 'translateY(' + from + 'px)' },
+        { transform: 'translateY(0)' },
       ],
-      {
-        duration: 490,
-        delay: Math.min(500, 50 * i),
-        easing: 'cubic-bezier(.18,.78,.24,1)',
-        fill: 'backwards',
-      },
+      { duration: 180, easing: 'cubic-bezier(.2,.75,.2,1)' },
     )
-  if (swap) {
-    const scope = document.querySelectorAll(
-      '#content > .box:not(#steps),#content > .pageTitle,.heroTitle,.heroPanels > .box,.lane,.accountCard,.leaderRow',
-    )
-    Array.from(scope).slice(0, 24).forEach(reveal)
-    for (const el of document.querySelectorAll('.pageTitle h1,.heroTitle h1'))
-      el.animate(
-        [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)' }],
-        { duration: 420, easing: 'ease-out' },
-      )
-    for (const el of document.querySelectorAll('.lane .card:nth-child(-n+5)'))
-      reveal(
-        el,
-        4 + Number(el.parentElement.id.slice(5)) + Number(el.dataset.n),
-      )
-    for (const el of document.querySelectorAll('.num,.countUp'))
-      if (el.getBoundingClientRect().top < innerHeight + 120) animateValue(el)
-  }
 }
-window.addEventListener('resize', () => positionSlider())
+function revealPage(content, changed) {
+  for (const animation of content.getAnimations()) animation.cancel()
+  if (!changed || reduced()) return
+  content.animate(
+    [
+      { opacity: 0.76, transform: 'translateY(5px)' },
+      { opacity: 1, transform: 'translateY(0)' },
+    ],
+    { duration: 160, easing: 'ease-out' },
+  )
+}
+window.addEventListener('resize', () => {
+  if (!document.querySelector('.mobile.menuBox')?.offsetWidth) closeMenus()
+  positionSlider()
+})
 document.fonts.ready.then(() => positionSlider())
 // Add earlier demo wins for the twelve-month comparison without modifying saved accounts.
 function extendHistory(list, from = 0, to = people.length) {
@@ -247,7 +190,36 @@ function pipeline() {
     `<div class="row leadTools">${segment(['Board', 'All deals', 'Won & lost'], boardMode, (i) => 'boardMode=' + i + ';draw()')}${values('All sources', ['Open pool', 'Assigned'], subset, 'subset=this.value;board()')}${geography()}${searchField('board()')}</div><div id="steps"></div><div id="board" class="board"></div>`
   )
 }
-function board(limit = 18) {
+function pipelineCard(l, i) {
+  return `<div class="card" draggable="true" ondragstart="event.dataTransfer.setData('text/aivi','${l.id}')">
+ <div class="row"><button class="plain grow" onclick="detail(${l.id})"><small>${esc(l.area) || 'New lead'} · ${planLabels()[l.plan]}</small><b>${esc(l.name)}</b></button>${icon('pencil', 'Edit details', 'editLead(' + l.id + ')')}</div>
+ <div class="row dealValue">${money(plans[l.plan])}<label class="stagePick">Move ${svg('chevron-down', 12)}${stageMenu('Move stage', l.stage, 'let n=+this.value;this.value=' + i + ';detail(' + l.id + ',n)')}</label></div>
+ ${callPreview(l)}
+ <div class="row ownerLine"><span class="avatar" title="${repName(l.owner)}">${l.owner < 0 ? '—' : initials(people[l.owner])}</span><small class="${late(l) ? 'danger' : ''}">${l.due ? niceDate(l.due) : l.won ? 'Won ' + niceDate(l.won) : repName(l.owner)}</small><div class="push">${role === 2 ? '' : icon('phone', 'Log call', 'callForm(' + l.id + ')') + icon('calendar-plus', 'Schedule', 'eventForm(0,-1,' + l.id + ')')}</div></div>
+ </div>`
+}
+function moreCards(i, count) {
+  return count > 0
+    ? btn(
+        'Show more · ' + count + ' left',
+        'expandLane(' + i + ',this)',
+        'moreRows',
+      )
+    : ''
+}
+function laneItems(ls, i) {
+  const items = ls.filter((l) => l.stage === i)
+  // A newly added account should be visible immediately in Start.
+  if (i === 0)
+    items.sort(
+      (a, b) =>
+        (b.lastTouch || '').localeCompare(a.lastTouch || '') ||
+        (a.lastTouch ? b.id - a.id : 0),
+    )
+  return items
+}
+function board(limit = 6) {
+  pendingRows = null
   const ls = results()
   if (boardMode) {
     $('steps').innerHTML = ''
@@ -257,7 +229,7 @@ function board(limit = 18) {
   const columns = stageOrder().map((i) => ({
     name: stages[i],
     i,
-    items: ls.filter((l) => l.stage === i),
+    items: laneItems(ls, i),
   }))
   $('steps').innerHTML = columns
     .map(
@@ -272,30 +244,21 @@ function board(limit = 18) {
  ${
    items
      .slice(0, limit)
-     .map(
-       (
-         l,
-         n,
-       ) => `<div class="card" data-n="${n}" draggable="true" ondragstart="event.dataTransfer.setData('text/aivi','${l.id}')">
- <div class="row"><button class="plain grow" onclick="detail(${l.id})"><small>${esc(l.area) || 'New lead'} · ${planLabels()[l.plan]}</small><b>${esc(l.name)}</b></button>${icon('pencil', 'Edit details', 'editLead(' + l.id + ')')}</div>
- <div class="row dealValue">${money(plans[l.plan])}<label class="stagePick">Move ${svg('chevron-down', 12)}${stageMenu('Move stage', l.stage, 'let n=+this.value;this.value=' + i + ';detail(' + l.id + ',n)')}</label></div>
- ${callPreview(l)}
- <div class="row ownerLine"><span class="avatar" title="${repName(l.owner)}">${l.owner < 0 ? '—' : initials(people[l.owner])}</span><small class="${late(l) ? 'danger' : ''}">${l.due ? niceDate(l.due) : l.won ? 'Won ' + niceDate(l.won) : repName(l.owner)}</small><div class="push">${role === 2 ? '' : icon('phone', 'Log call', 'callForm(' + l.id + ')') + icon('calendar-plus', 'Schedule', 'eventForm(0,-1,' + l.id + ')')}</div></div>
- </div>`,
-     )
+     .map((l) => pipelineCard(l, i))
      .join('') || '<p class="empty">No leads</p>'
- }${items.length > limit ? btn('Show more · ' + (items.length - limit) + ' left', 'expandLanes(' + (limit + 24) + ')', 'moreRows') : ''}</div>`,
+ }${moreCards(i, items.length - limit)}</div>`,
     )
     .join('')
 }
-function expandLanes(limit) {
-  const offset = $('board').scrollLeft
-  const lanes = [...document.querySelectorAll('.lane')].map(
-    (el) => el.scrollTop,
-  )
-  board(limit)
-  $('board').scrollLeft = offset
-  lanes.forEach((top, n) => ($('stage' + stageOrder()[n]).scrollTop = top))
+function expandLane(i, button) {
+  const offset = button.parentElement.querySelectorAll('.card').length
+  const rows = laneItems(results(), i)
+  const next = offset + 24
+  button.outerHTML =
+    rows
+      .slice(offset, next)
+      .map((l) => pipelineCard(l, i))
+      .join('') + moreCards(i, rows.length - next)
 }
 function directory() {
   const ls = snapshot()
@@ -320,37 +283,28 @@ function directory() {
   )
 }
 function sortAccounts() {
-  return results().sort(
+  const compare = [
     (a, b) =>
-      [
-        Number(active(b)) - Number(active(a)) ||
-          plans[b.plan] - plans[a.plan] ||
-          Number(!!b.contact) - Number(!!a.contact),
-        plans[b.plan] - plans[a.plan],
-        (b.lastTouch || b.added || '').localeCompare(
-          a.lastTouch || a.added || '',
-        ),
-        a.name.localeCompare(b.name),
-      ][accountSort],
-  )
+      Number(active(b)) - Number(active(a)) ||
+      plans[b.plan] - plans[a.plan] ||
+      Number(!!b.contact) - Number(!!a.contact),
+    (a, b) => plans[b.plan] - plans[a.plan],
+    (a, b) =>
+      (b.lastTouch || b.added || '').localeCompare(
+        a.lastTouch || a.added || '',
+      ),
+    (a, b) => a.name.localeCompare(b.name),
+  ]
+  return results().sort(compare[accountSort])
 }
 function directoryRows(limit = 30) {
+  pendingRows = null
   const ls = sortAccounts()
   if (directoryMode) {
     $('directory').innerHTML = directoryTable()
     return
   }
-  const weeks = new Map(),
-    shiftStart = shift(today(), -83),
-    todayTime = Date.parse(today())
-  for (const log of db.logs) {
-    if (log.time.slice(0, 10) < shiftStart) continue
-    const index =
-      11 -
-      Math.floor((todayTime - Date.parse(log.time.slice(0, 10))) / 604800000)
-    if (!weeks.has(log.id)) weeks.set(log.id, Array(12).fill(0))
-    weeks.get(log.id)[index]++
-  }
+  const weeks = weeklyCalls()
   const cards = ls
     .slice(0, limit)
     .map((l) => {

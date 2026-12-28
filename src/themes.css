@@ -117,13 +117,31 @@
         var(--bg) 610px
       );
   }
-  .sidePanel {
-    backdrop-filter: blur(22px);
-  }
+  /* Use the tinted surfaces without blurring the page again for each card. */
   .work .box,
   .work .upnext,
   .work .calendar {
-    backdrop-filter: blur(14px);
+    backdrop-filter: none;
+  }
+  .navBadge:empty,
+  .notify b:empty {
+    display: none;
+  }
+  .mobileMenu {
+    max-height: min(80vh, calc(100dvh - 80px));
+    overscroll-behavior: contain;
+  }
+  dialog[open] {
+    overscroll-behavior: contain;
+  }
+  .work
+    :is(.card, .accountCard, .leadSummary, dialog)
+    :is(h2, h3, b, .plain, p, small) {
+    overflow-wrap: anywhere;
+  }
+  .board .card {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 187px;
   }
   .work .topbar .icon,
   .work .topbar .find {

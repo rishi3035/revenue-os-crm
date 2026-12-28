@@ -1,11 +1,37 @@
 // Call reports follow the employee credited at the time of the call.
 // Current ownership controls who can edit the lead.
+// Calls are append-only. Rebuild on workspace replacement and index only
+// the new rows on a normal save, including calls logged for a previous day.
 let callIndex
 function indexCalls() {
-  if (callIndex?.logs === db.logs && callIndex.length === db.logs.length) return
-  callIndex = { logs: db.logs, length: db.logs.length }
-  lastCalls = new Map()
-  for (const c of db.logs) {
+  const logs = db.logs
+  if (callIndex?.logs !== logs || callIndex.length > logs.length) {
+    callIndex = {
+      logs,
+      length: 0,
+      byDay: new Map(),
+      newest: new Map(),
+      byLead: new Map(),
+      samples: {},
+      entries: [],
+    }
+    lastCalls = new Map()
+  }
+  if (callIndex.length === logs.length) return
+  const { byDay, byLead, samples, entries } = callIndex
+  callIndex.weeks = null
+  for (let i = callIndex.length; i < logs.length; i++) {
+    const c = logs[i],
+      date = c.time.slice(0, 10)
+    if (!byDay.has(date)) byDay.set(date, [])
+    if (!byLead.has(c.id)) byLead.set(c.id, [])
+    byDay.get(date).push(c)
+    callIndex.newest.delete(date)
+    byLead.get(c.id).push(c)
+    if (c.note === 'Sample outreach' && !('person' in c)) {
+      const rows = (samples[date] ??= [])
+      rows.push(c.id, c.rep, minutes(c.time.slice(11)), c.out)
+    } else entries.push(c)
     const last = lastCalls.get(c.id)
     if (
       !last ||
@@ -14,6 +40,34 @@ function indexCalls() {
     )
       lastCalls.set(c.id, c)
   }
+  callIndex.length = logs.length
+}
+// Apply current role and geography on every read, never cache scoped results.
+function callsBetween(start, end) {
+  const calls = []
+  for (const [date, rows] of callIndex.byDay) {
+    if (date < start || date > end) continue
+    for (const c of rows)
+      if (inScope(c.rep) && matchesLocation(c)) calls.push(c)
+  }
+  return calls
+}
+function weeklyCalls() {
+  const date = today()
+  if (callIndex.weeks && callIndex.weekDate === date) return callIndex.weeks
+  const weeks = new Map(),
+    base = Date.parse(date)
+  for (const [d, rows] of callIndex.byDay) {
+    const index = 11 - Math.floor((base - Date.parse(d)) / 604800000)
+    if (index < 0 || index > 11) continue
+    for (const log of rows) {
+      if (!weeks.has(log.id)) weeks.set(log.id, Array(12).fill(0))
+      weeks.get(log.id)[index]++
+    }
+  }
+  callIndex.weekDate = date
+  callIndex.weeks = weeks
+  return weeks
 }
 let callFilter = 0
 function viewCalls(filter) {
@@ -36,19 +90,26 @@ const matchesLocation = (c) => {
     l && (!region || region === area(l)) && (!channel || channel === l.partner)
   )
 }
-const rangeCalls = () => {
+// Only the log and Recent calls require reverse chronological order.
+function rangeCalls() {
   const [start, end] = dateRange()
-  return db.logs
-    .filter((c) => {
-      return (
-        inScope(c.rep) &&
-        c.time >= start &&
-        c.time.slice(0, 10) <= end &&
-        matchesLocation(c)
+  const { byDay, newest } = callIndex
+  const calls = []
+  for (const d of [...byDay.keys()].sort().reverse()) {
+    if (d < start || d > end) continue
+    if (!newest.has(d))
+      newest.set(
+        d,
+        byDay
+          .get(d)
+          .slice()
+          .reverse()
+          .sort((a, b) => b.time.localeCompare(a.time)),
       )
-    })
-    .reverse()
-    .sort((a, b) => b.time.localeCompare(a.time))
+    for (const c of newest.get(d))
+      if (inScope(c.rep) && matchesLocation(c)) calls.push(c)
+  }
+  return calls
 }
 function callPreview(l, full = false) {
   const c = lastCalls.get(l.id)
@@ -58,8 +119,8 @@ function callPreview(l, full = false) {
 function thread(id) {
   const l = db.list[id]
   const accessible = visible().includes(l)
-  const calls = db.logs
-    .filter((c) => c.id === id && (accessible || inScope(c.rep)))
+  const calls = (callIndex.byLead.get(id) || [])
+    .filter((c) => accessible || inScope(c.rep))
     .reverse()
     .sort((a, b) => b.time.localeCompare(a.time))
   openForm(
@@ -305,29 +366,44 @@ function setReminder(n) {
     : ''
   $('editor').elements.due.dispatchEvent(new Event('input', { bubbles: true }))
 }
-let callRows = []
+let callRows = [],
+  callQuery = ''
+// Search text belongs to the current result set. Sample records with the
+// same lead, rep and outcome share the same text across hundreds of days.
+const sampleSearch = new Map()
+function filterCallRows() {
+  const text = callQuery.trim().toLowerCase()
+  const rows = matchingCalls(callRows)
+  if (!text) return rows
+  const labels = outcomes()
+  return rows.filter((c) => {
+    const sample = c.note === 'Sample outreach' && !c.person && !c.by && !c.next
+    const key = sample && c.id + '/' + c.rep + '/' + c.out
+    let value = sample && sampleSearch.get(key)
+    if (!value) {
+      const lead = db.list[c.id]
+      value = [
+        lead.name,
+        c.person || lead.contact,
+        repName(c.rep),
+        c.by,
+        noteText(c),
+        c.next,
+        labels[c.out],
+      ]
+        .join(' ')
+        .toLowerCase()
+      if (sample) sampleSearch.set(key, value)
+    }
+    return value.includes(text)
+  })
+}
 function callSearch(c) {
+  sampleSearch.clear()
   callRows = c
-  return `<div class="row logSearch"><input id="logQuery" type="search" aria-label="Search calls" placeholder="Find a lead, contact or discussion" oninput="logPage=0;refreshLogs()"><select id="callFilter" aria-label="Call result" onchange="callFilter=+this.value;logPage=0;refreshLogs()">${opts(['All calls', 'Connected', h ? 'Walkthroughs booked' : 'Demos booked', 'No answer or busy'], callFilter)}</select>${region || channel ? btn('Clear location and partner filters', "region=channel='';draw()") : ''}</div><div id="logResults">${logRows(matchingCalls(c))}</div>`
+  return `<div class="row logSearch"><input id="logQuery" value="${esc(callQuery)}" type="search" aria-label="Search calls" placeholder="Find a lead, contact or discussion" oninput="logPage=0;refreshLogs()"><select id="callFilter" aria-label="Call result" onchange="callFilter=+this.value;logPage=0;refreshLogs()">${opts(['All calls', 'Connected', h ? 'Walkthroughs booked' : 'Demos booked', 'No answer or busy'], callFilter)}</select>${region || channel ? btn('Clear location and partner filters', "region=channel='';draw()") : ''}</div><div id="logResults">${logRows(filterCallRows())}</div>`
 }
 function refreshLogs() {
-  const q = $('logQuery').value.trim().toLowerCase()
-  $('logResults').innerHTML = logRows(
-    matchingCalls(callRows).filter(
-      (c) =>
-        !q ||
-        [
-          db.list[c.id].name,
-          c.person || db.list[c.id].contact,
-          repName(c.rep),
-          c.by,
-          noteText(c),
-          c.next,
-          outcomes()[c.out],
-        ]
-          .join(' ')
-          .toLowerCase()
-          .includes(q),
-    ),
-  )
+  callQuery = $('logQuery').value
+  $('logResults').innerHTML = logRows(filterCallRows())
 }

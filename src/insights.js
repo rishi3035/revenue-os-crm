@@ -484,6 +484,7 @@ function dashboard() {
   )
 }
 function monthlyActivity() {
+  const calls = monthCalls()
   logPage = 0
   openForm(
     'Monthly calls · ' + mon(month),
@@ -491,7 +492,7 @@ function monthlyActivity() {
       'Employee|Calls|Connected|Demos',
       names()
         .map((i) => {
-          const c = monthCalls().filter((l) => l.rep === i)
+          const c = calls.filter((l) => l.rep === i)
           return tr(people[i], c.length, connected(c), booked(c))
         })
         .join(''),
