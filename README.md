@@ -8,6 +8,17 @@ Choose CampusOS or HMW and a demo profile. Each workspace has ten employees, two
 
 ![CampusOS executive dashboard with daily bookings and monthly progress](Dashboard.png)
 
+## Appearance and daily practice
+
+Use the sun or moon in the top bar to change mode. This preference applies to both products and the sign-in screens in this browser. The role determines the workspace background. Employees get teal hills, team leads get a violet sunset and executives get gold and charcoal mountains. The workspace and profile pickers share a separate architectural background.
+
+In **CampusOS → Playbook**, use **Overview** to practise a daily question and review selling points and buyer priorities. **Pitchbook** has the short pitch, acting scripts and a comparison table. **Q&A** supports bilingual search, category filters and copying a response. Switch the material between English and Hinglish. **Plans & scripts** retains the CRM examples. HMW keeps its own playbook.
+
+- **Live local demo** — Run `node server/demo.cjs` with Node.js 24 and open http://127.0.0.1:4311/. The server reads the sales guide on opening Playbook, on **Refresh**, and every five minutes while visible. If an update fails, the last successful copy stays available for the session. For a private deployment, see the [integration guide](server/README.md#campusos-playbook).
+- **Static demo** — GitHub Pages and offline files link to each section on AIVI. For in-app practice, save the sales page as HTML in your browser, then choose **Open saved HTML**. A saved page is a snapshot. Reopen a newer file to update it. Switching profiles, signing out or reloading clears imported content.
+
+The build includes the reader only. Keep actual guide files and responses outside this repository. The app reads the JSON data block without executing source-page scripts.
+
 ## Attendance and pay
 
 1. Select an employee or team lead and choose **Check in**. Use **Attendance → Check out** to finish. Reopening the same shift preserves the original check-in. A later check-in after checkout creates a new shift. Executives skip check-in.
@@ -57,6 +68,8 @@ The Playwright checks use isolated browser contexts, Python Playwright and Chrom
 
 ```sh
 node tests/attendance.cjs
+node tests/playbook.cjs
+python3 tests/playbook.py
 python3 tests/dummy.py
 python3 tests/presence.py
 python3 tests/workflows.py
@@ -67,4 +80,4 @@ python3 tests/reports.py
 python3 tests/viewport.py
 ```
 
-The dark interface retains the animated navigation and charts and respects reduced motion preferences. The [office photograph](https://images.unsplash.com/photo-1497366811353-6870744d04b2) is used under the Unsplash License. Outfit and Lucide licenses are embedded.
+Both modes respect reduced motion preferences. The workspace uses the supplied E3, L3 and X3 artwork. The login scene was generated separately. Outfit and Lucide licenses are embedded.

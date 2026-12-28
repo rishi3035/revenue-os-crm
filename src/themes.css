@@ -1,0 +1,197 @@
+/* The login scene is shared. Only the signed-in role selects terrain. */
+@media screen {
+  body {
+    --scene: url(backgrounds/login.webp);
+    --glow: #ffd096;
+    --accent: #94450d;
+    --base: #1a202c;
+    --shade: #080f1e;
+    --tone-weight: 100%;
+    --attention: #ffcb8e;
+    --wash: #08101c;
+    --title-wash: 75%;
+    --sky-wash: 26%;
+    font-size: 15px;
+  }
+  body[data-terrain='employee'] {
+    --scene: url(backgrounds/employee.webp);
+    --glow: #7ae3d5;
+    --accent: #006a66;
+    --base: #15282d;
+    --shade: #071b20;
+  }
+  body[data-terrain='lead'] {
+    --scene: url(backgrounds/lead.webp);
+    --glow: #c6b4ff;
+    --accent: #6039a6;
+    --base: #22213b;
+    --shade: #101026;
+  }
+  body[data-terrain='executive'] {
+    --scene: url(backgrounds/executive.webp);
+    --glow: #ffd394;
+    --accent: #874916;
+    --base: #252630;
+    --shade: #10131d;
+  }
+  body.dark {
+    --success: #8de2ba;
+    --danger: #ffa498;
+    --wash: var(--shade);
+    --bg: var(--shade);
+    --solid: var(--base);
+    --sidebar: color-mix(in srgb, var(--shade) 88%, transparent);
+    --glass: color-mix(in srgb, var(--base) 88%, transparent);
+    --elevated: color-mix(in srgb, var(--base) 93%, white);
+    --stroke: #f2f5ff30;
+    --rim: #ffffff20;
+    --rail: #e3ecff18;
+    --ink: #fafbff;
+    --text: #d1d8e4;
+    --a: var(--glow);
+    --line: var(--glow);
+    --strong: var(--glow);
+    --onStrong: #131928;
+  }
+  body.light {
+    color-scheme: light;
+    --wash: #f9fbff;
+    --title-wash: 86%;
+    --sky-wash: 42%;
+    --bg: #eff3f8;
+    --ink: #161f32;
+    --text: #415067;
+    --strong: var(--accent);
+    --a: var(--accent);
+    --line: var(--accent);
+    --solid: #fff;
+    --sidebar: #f7faffed;
+    --glass: #fffffff0;
+    --elevated: #f0f4f9;
+    --stroke: #1d355331;
+    --rim: #172c491c;
+    --rail: #213d6114;
+    --attention: #8f4208;
+    --tone-weight: 36%;
+    --shadow: 0 5px 19px #1026410c;
+  }
+  body:is(.light, .dark) {
+    --apricot: var(--glow);
+    --gradient: linear-gradient(
+      115deg,
+      color-mix(in srgb, var(--glow) 72%, white),
+      var(--glow)
+    );
+    --p: color-mix(in srgb, var(--a) 16%, var(--solid));
+    --positive: color-mix(in srgb, var(--success) 13%, var(--solid));
+  }
+  body::before {
+    inset: 0;
+    background: var(--scene) 64% center / cover no-repeat;
+  }
+  body::after {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--wash) 80%, transparent),
+      color-mix(in srgb, var(--wash) 48%, transparent) 45%,
+      color-mix(in srgb, var(--wash) 76%, transparent)
+    );
+  }
+  body.work::before {
+    /* Keep the ridgeline in the space above the first row of cards. */
+    background-size: cover;
+    background-position: 62% 56%;
+    height: clamp(420px, 54vh, 640px);
+    mask-image: linear-gradient(black 65%, transparent);
+  }
+  body.work::after {
+    background:
+      linear-gradient(
+        to right,
+        color-mix(in srgb, var(--wash) var(--title-wash), transparent) 15%,
+        color-mix(in srgb, var(--wash) var(--sky-wash), transparent) 72%
+      ),
+      linear-gradient(
+        color-mix(in srgb, var(--wash) 45%, transparent),
+        transparent 145px,
+        var(--bg) 610px
+      );
+  }
+  .sidePanel {
+    backdrop-filter: blur(22px);
+  }
+  .work .box,
+  .work .upnext,
+  .work .calendar {
+    backdrop-filter: blur(14px);
+  }
+  .work .topbar .icon,
+  .work .topbar .find {
+    background: var(--glass);
+  }
+  .brandMark,
+  button.primary,
+  button.primary:hover,
+  a.primary,
+  a.primary:hover,
+  .arrow {
+    color: #182033;
+    border-color: transparent;
+    box-shadow:
+      inset 0 1px #fff4,
+      0 2px 10px #07132a10;
+  }
+  .profileButton,
+  .profileButton:hover {
+    background: var(--glow) !important;
+    color: #172038;
+  }
+  .access .themeButton {
+    background: var(--elevated);
+    border-color: var(--stroke);
+  }
+  .access .entry > :is(p, small) {
+    color: var(--ink);
+  }
+  .light .periodSummary button:nth-child(4) > span {
+    background: #f1edff;
+    color: #5b3b99;
+  }
+  .light .periodSummary button:nth-child(5) > span {
+    background: #fff3db;
+    color: #894812;
+  }
+  .light .agenda .marker svg {
+    color: color-mix(in srgb, var(--tone) 40%, var(--ink));
+  }
+}
+@media screen and (max-width: 850px) {
+  body.work::after {
+    background: linear-gradient(
+      110deg,
+      color-mix(in srgb, var(--wash) 85%, transparent),
+      color-mix(in srgb, var(--wash) 54%, transparent)
+    );
+  }
+}
+@media screen and (max-width: 480px) {
+  .access header {
+    gap: 8px;
+  }
+  .access .demo {
+    display: none;
+  }
+  .access .themeButton {
+    margin-left: auto;
+  }
+  .workArea .topbar .tools {
+    gap: 4px;
+  }
+  .workArea .topbar .tools .newBtn {
+    font-size: 0;
+    gap: 0;
+  }
+  .workArea .topbar .tools .newBtn svg {
+    display: block;
+  }
+}

@@ -1,25 +1,4 @@
-/* Solid working surfaces. The warm accent and the existing chart motion stay consistent. */
-body.dark {
-  --bg: #141416;
-  --solid: #232326;
-  --glass: #212124;
-  --stroke: #414146;
-  --rim: #36363c;
-  --ink: #faf9f7;
-  --text: #c6c5c9;
-  --rail: #39393f;
-  --p: #3d2e29;
-  --elevated: #2c2c31;
-  --line: #ffad82;
-  --a: #ffb78f;
-  --success: #8de2ba;
-  --danger: #ffa498;
-  font-size: 15px;
-}
-body.work:before,
-body.work:after {
-  display: none;
-}
+/* Working surfaces use the active theme and role palette. */
 body.work #root {
   padding: 0;
 }
@@ -35,8 +14,8 @@ body.work .appShell {
   height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: #1c1c1f;
-  border-right: 1px solid #343438;
+  background: var(--sidebar);
+  border-right: 1px solid var(--stroke);
   padding: 22px 13px 16px;
   overflow-y: auto;
   scrollbar-width: thin;
@@ -68,7 +47,7 @@ body.work .appShell {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-weight: 550;
-  color: #aaa9b1;
+  color: var(--text);
   padding: 19px 12px 6px;
 }
 .sidePanel .pills .tab {
@@ -80,14 +59,14 @@ body.work .appShell {
   border-radius: 11px;
   font-size: 15px;
   font-weight: 440;
-  color: #dddbe0;
+  color: var(--ink);
 }
 .sidePanel .pills .tab.active,
 .sidePanel .pills .tab:hover {
-  color: #ffbc98;
+  color: var(--a);
 }
 .sidePanel .tab:not(.active):hover {
-  background: #29292d;
+  background: var(--rail);
 }
 .sidePanel .slider {
   top: 0;
@@ -95,12 +74,12 @@ body.work .appShell {
   left: 0;
   right: 0;
   border-radius: 10px;
-  background: #49352d;
-  border: 1px solid #654536;
+  background: var(--p);
+  border: 1px solid var(--stroke);
 }
 .navBadge {
-  background: #573832;
-  color: #ffc0aa;
+  background: var(--p);
+  color: var(--a);
   font-size: 12px;
   min-width: 23px;
   padding: 1px 5px;
@@ -137,7 +116,7 @@ body.work .appShell {
   padding: 10px 0;
   border-radius: 0;
   border-width: 0 0 1px;
-  background: var(--bg);
+  background: transparent;
   box-shadow: none;
   backdrop-filter: none;
 }
@@ -169,11 +148,11 @@ body.work .appShell {
 }
 .workArea .myClock {
   color: var(--success);
-  background: #1d312a;
+  background: var(--positive);
 }
 .attention,
 .workArea button.attention {
-  color: #ffc78d;
+  color: var(--attention);
 }
 .workArea .tools .newBtn {
   white-space: nowrap;
@@ -284,9 +263,9 @@ body .popover {
   gap: 12px;
 }
 .priorities .row button {
-  background: #41312a;
+  background: var(--p);
   color: var(--a);
-  border-color: #674935;
+  border-color: var(--stroke);
 }
 .priorityList {
   display: grid;
@@ -295,7 +274,7 @@ body .popover {
   margin-top: 12px;
 }
 .priorityItem {
-  background: #2b2b2f;
+  background: var(--elevated);
   border-radius: 14px;
   display: flex;
   align-items: center;
@@ -318,8 +297,8 @@ body .popover {
   font-size: 16px;
 }
 .priorityItem .icon {
-  background: #47332a;
-  color: #ffbd96;
+  background: var(--p);
+  color: var(--a);
 }
 .attentionBox .row {
   margin-bottom: 7px;
@@ -362,14 +341,14 @@ body .popover {
   color: var(--a);
 }
 .work .board .lane {
-  background: color-mix(in srgb, var(--tone) 6%, #1b1b1f);
-  border-color: color-mix(in srgb, var(--tone) 24%, #1b1b1f);
+  background: color-mix(in srgb, var(--tone) 6%, var(--solid));
+  border-color: color-mix(in srgb, var(--tone) 24%, var(--solid));
   border-top: 3px solid var(--tone);
   flex: 0 0 max(264px, calc((100% - 36px) / 4));
   max-height: max(480px, calc(100dvh - 370px));
 }
 .work .board .lane h3 {
-  color: var(--tone);
+  color: color-mix(in srgb, var(--tone) var(--tone-weight), var(--ink));
   font-size: 15px;
 }
 .work .board .lane.over {
@@ -377,8 +356,8 @@ body .popover {
   outline-offset: -3px;
 }
 .work .board .card {
-  background: color-mix(in srgb, var(--tone) 7%, #222226);
-  border-color: color-mix(in srgb, var(--tone) 24%, #25252a);
+  background: color-mix(in srgb, var(--tone) 7%, var(--solid));
+  border-color: color-mix(in srgb, var(--tone) 24%, var(--stroke));
   border-left: 3px solid var(--tone);
 }
 .work .board .card:hover {
@@ -390,11 +369,11 @@ body .popover {
   font-size: 13px;
 }
 .work .summaryStage > span {
-  color: var(--tone);
+  color: color-mix(in srgb, var(--tone) var(--tone-weight), var(--ink));
 }
 .work button.plain.callPreview {
   font-size: 14px;
-  background: #1c1c20;
+  background: var(--rail);
 }
 .work .card .stagePick {
   font-size: 13px;
@@ -507,8 +486,8 @@ body .popover {
 .work .wideCalendar .event.block {
   background: repeating-linear-gradient(
     135deg,
-    #323949 0 6px,
-    #2a3241 6px 12px
+    var(--rail) 0 6px,
+    var(--solid) 6px 12px
   );
 }
 .welcomeClock {
@@ -541,7 +520,7 @@ body .popover {
   font-variant-numeric: tabular-nums;
 }
 .clockValues > div:first-child {
-  background: #1d382e;
+  background: var(--positive);
 }
 .clockValues > div:first-child b,
 .live,
@@ -793,20 +772,20 @@ dialog.quickCall {
   line-height: 1.2;
   gap: 6px;
   font-size: 14px;
-  background: #2d2d32;
+  background: var(--elevated);
   font-weight: 500;
   padding: 6px 8px;
   border-radius: 12px;
-  border-color: #414148;
+  border-color: var(--stroke);
 }
 .outcomeGrid svg {
   flex-shrink: 0;
-  color: var(--tone);
+  color: color-mix(in srgb, var(--tone) var(--tone-weight), var(--ink));
 }
 .work .quickCall .outcomeGrid button:hover,
 .work .quickCall .outcomeGrid button[aria-pressed='true'] {
-  background: color-mix(in srgb, var(--tone) 17%, #222226);
-  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 17%, var(--solid));
+  color: color-mix(in srgb, var(--tone) var(--tone-weight), var(--ink));
   border-color: var(--tone);
 }
 .quickCall .callSelectors {

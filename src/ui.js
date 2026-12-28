@@ -141,14 +141,44 @@ const monthSelector = () =>
     'month=+this.value;logPage=0;draw()',
   )
 const localRole = () => (role ? roles[role] : people[profileId])
+const themeKey = 'revenue-os-theme'
+let theme = 'dark'
+try {
+  if (localStorage.getItem(themeKey) === 'light') theme = 'light'
+} catch {
+  // Private browsing can disable storage. The toggle still works for this tab.
+}
+function themeButton() {
+  const dark = theme === 'dark'
+  const label = dark ? 'Switch to light mode' : 'Switch to dark mode'
+  return `<button type="button" class="icon themeButton" aria-label="${label}" title="${label}" onclick="switchTheme()">${svg(dark ? 'sun' : 'moon', 18)}</button>`
+}
+function switchTheme() {
+  const previous = theme
+  theme = theme === 'dark' ? 'light' : 'dark'
+  document.body.classList.replace(previous, theme)
+  const button = document.querySelector('.themeButton')
+  button.outerHTML = themeButton()
+  document.querySelector('.themeButton').focus({ preventScroll: true })
+  try {
+    localStorage.setItem(themeKey, theme)
+  } catch {
+    toast('Theme changed for this tab only.')
+  }
+}
 function login(p = -1) {
   stopSession()
   h = p
   db = null
-  document.body.className = 'access dark'
+  document.body.className = 'access ' + theme
+  delete document.body.dataset.terrain
+  campusBook.reset()
+  clearTimeout(toastTimer)
+  $('toast').className = ''
+  $('toast').textContent = ''
   product = h ? 'HMW' : 'CampusOS'
   $('root').innerHTML =
-    `<header><span class="brandMark">${mark()}</span>${brand}${demo}</header><main class="entry ${p >= 0 ? 'profilePicker' : ''}"><div class="label">AIVI Sales CRM</div>${p < 0 ? `<h1>Choose your workspace</h1><p>Select the product you work with to continue.</p><div class="grid choices">${['CampusOS', 'HMW'].map((x, i) => `<button class="choice" onclick="login(${i})">${art(i)}<section><span class="arrow">${svg('arrow-up-right', 20)}</span><strong>${x}</strong><p>${i ? 'HackMyWebsite · Startups & agencies' : 'Higher education · Colleges & universities'}</p></section></button>`).join('')}</div><small>Each workspace has its own leads, team, calendar and reports.</small>` : selectProfile()}</main>`
+    `<header><span class="brandMark">${mark()}</span>${brand}${demo}${themeButton()}</header><main class="entry ${p >= 0 ? 'profilePicker' : ''}"><div class="label">AIVI Sales CRM</div>${p < 0 ? `<h1>Choose your workspace</h1><p>Select the product you work with to continue.</p><div class="grid choices">${['CampusOS', 'HMW'].map((x, i) => `<button class="choice" onclick="login(${i})">${art(i)}<section><span class="arrow">${svg('arrow-up-right', 20)}</span><strong>${x}</strong><p>${i ? 'HackMyWebsite · Startups & agencies' : 'Higher education · Colleges & universities'}</p></section></button>`).join('')}</div><small>Each workspace has its own leads, team, calendar and reports.</small>` : selectProfile()}</main>`
 }
 function commit(message = 'Changes saved') {
   const saved = save()
@@ -176,7 +206,8 @@ const profileMenu = () =>
 let lastCalls = new Map()
 function draw() {
   const previous = motionStart()
-  document.body.className = 'work dark'
+  document.body.className = 'work ' + theme
+  document.body.dataset.terrain = ['employee', 'lead', 'executive'][role]
   pages[5] = directoryName()
   indexCalls()
   pages[7] = h ? 'Deals & proposals' : 'Deals & MOU'
@@ -196,6 +227,7 @@ function draw() {
     settings,
   ]
   $('content').innerHTML = renderers[page]()
+  if (page === 10 && !h) campusBook.open()
   if (page === 1) board()
   if (page === 5) directoryRows()
   if (page === 3) focusCalendar()
