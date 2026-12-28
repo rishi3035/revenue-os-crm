@@ -30,3 +30,6 @@ Path("../docs").mkdir(exist_ok=True)
 Path('../docs/index.html').write_text(out)
 Path('../docs/Dashboard.html').write_text(out.replace('\nboot()\n</script>', '\nboot(true)\n</script>'))
 
+# Mirror both entry points for GitHub Pages branches served from the root.
+for entry in ("index.html", "Dashboard.html"):
+    Path("..", entry).write_bytes(Path("../docs", entry).read_bytes())

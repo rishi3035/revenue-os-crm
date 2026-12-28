@@ -1,5 +1,7 @@
 # Revenue OS · AIVI prototype
 
+[Open the CRM](https://rishi3035.github.io/revenue-os-crm/) · [Executive dashboard](https://rishi3035.github.io/revenue-os-crm/Dashboard.html)
+
 Open docs/index.html to choose a workspace, or open docs/Dashboard.html to jump directly to the CampusOS executive demo. It includes the UI, font, icons and data generator. To use an HTTP origin with consistent browser storage, run `python3 -m http.server 4173 --directory docs` and visit http://localhost:4173.
 
 ## Try the three profiles
@@ -22,7 +24,7 @@ Revenue uses plan value of deals currently won by close month and current owner.
 
 ## Rebuild
 
-Edit the files in src and run `python3 src/build.py` with Python 3.10 or later. The build writes docs/index.html and docs/Dashboard.html. Deploy only the docs folder. The font and icon licenses are included. The optional Playwright checks in tests use a local Chromium installation and the server above.
+Edit the files in src and run `python3 src/build.py` with Python 3.10 or later. The build writes index.html and Dashboard.html to the repository root and to docs/. Either location works for GitHub Pages. The font and icon licenses are included. The optional Playwright checks in tests use a local Chromium installation and the server above.
 
 ## Reporting and motion
 
