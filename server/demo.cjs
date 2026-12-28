@@ -3,6 +3,7 @@ const http = require('node:http')
 const fs = require('node:fs')
 const path = require('node:path')
 const { createAttendance } = require('./attendance.cjs')
+const { playbookHandler } = require('./playbook.cjs')
 const port = Number(process.env.PORT || 4311)
 const base = 'http://127.0.0.1:' + port
 const app = createAttendance({
@@ -16,6 +17,7 @@ const members = [0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 1].map((team, index) => ({
 }))
 // The profile picker substitutes for sign-in only in the loopback demonstration.
 const setup = `<script>
+window.revenuePlaybook='/api/campus-sales'
 window.revenueAttendance=(()=>{
  let actor,queue=Promise.resolve()
  function call(payload,month){
@@ -61,6 +63,9 @@ http
           .writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' })
           .end(html.replace('<script>', setup + '<script>'))
         return
+      }
+      if (url.pathname === '/api/campus-sales') {
+        return playbookHandler(req, res)
       }
       if (url.pathname !== '/api/attendance') {
         res.writeHead(404).end()

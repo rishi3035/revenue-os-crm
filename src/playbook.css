@@ -1,0 +1,187 @@
+#campusBook {
+  overflow-wrap: anywhere;
+}
+.bookBar .row {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.bookTabs,
+.bookTools,
+.bookSource,
+.bookLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bookTabs {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.bookTabs button {
+  background: none;
+  border-color: transparent;
+  color: var(--text);
+}
+.bookTabs button[aria-pressed='true'] {
+  background: var(--p);
+  color: var(--a);
+  font-weight: 550;
+}
+.bookNote {
+  margin-top: 10px;
+}
+.bookSource,
+.bookLink {
+  color: var(--a);
+  text-decoration: none;
+  font-size: 13px;
+}
+.bookSource:hover {
+  text-decoration: underline;
+}
+.bookLinks,
+.bookGrid,
+.bookFilters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.bookLinks {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 18px;
+}
+.bookLink {
+  padding: 18px 14px;
+  background: var(--elevated);
+  border-radius: 14px;
+  border: 1px solid var(--rim);
+  gap: 12px;
+}
+.bookLink:hover {
+  background: var(--p);
+  border-color: var(--a);
+}
+.bookLink svg {
+  flex-shrink: 0;
+}
+.bookLink svg:last-child {
+  margin-left: auto;
+}
+.bookLink strong {
+  color: var(--ink);
+  font-size: 16px;
+}
+.bookLink small {
+  display: block;
+  margin-top: 3px;
+}
+.bookDaily {
+  background: linear-gradient(110deg, var(--p), var(--glass));
+}
+#bookDaily h2 {
+  font-size: clamp(19px, 1.6vw, 25px);
+  line-height: 1.35;
+  max-width: 64ch;
+  margin: 10px 0 18px;
+}
+#bookDaily .row > small,
+.bookCue,
+.bookIndex {
+  color: var(--a);
+  font-weight: 550;
+}
+.bookIndex {
+  display: inline-block;
+  margin-right: 12px;
+  font-variant-numeric: tabular-nums;
+}
+#bookContent details {
+  border-top: 1px solid var(--stroke);
+}
+#bookContent summary {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 15px 0;
+  cursor: pointer;
+}
+#bookContent summary::marker,
+#bookDaily summary,
+#bookContent h3 {
+  color: var(--a);
+}
+#bookContent summary:hover {
+  color: var(--a);
+}
+#bookContent :is(details, .bookGrid) p {
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 0 0 13px;
+  white-space: pre-line;
+}
+#bookContent h3 {
+  margin: 12px 0 6px;
+}
+#bookContent blockquote {
+  margin: 14px 0;
+  padding-left: 14px;
+  border-left: 3px solid var(--a);
+}
+.bookAnswer {
+  padding: 1px 18px 16px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: var(--elevated);
+}
+.bookTable {
+  overflow-x: auto;
+}
+.bookTable :is(th, td) {
+  white-space: normal;
+  min-width: 165px;
+  vertical-align: top;
+}
+.bookTable :is(th, td):nth-child(2) {
+  background: var(--p);
+}
+.bookFilters {
+  margin-bottom: 12px;
+}
+#bookResults > p {
+  margin-bottom: 10px;
+}
+@media (max-width: 1090px) {
+  .bookLinks {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+@media (max-width: 720px) {
+  .bookGrid,
+  .bookFilters {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .bookBar .push {
+    margin-left: 0;
+  }
+  .bookTabs {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+  }
+  .bookTabs button {
+    padding: 7px 4px;
+  }
+  .bookBar .bookTools {
+    width: 100%;
+    justify-content: space-between;
+  }
+  #bookDaily .row {
+    align-items: start;
+    flex-direction: column;
+  }
+  #bookDaily .push {
+    margin-left: 0;
+  }
+}

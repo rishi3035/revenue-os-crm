@@ -6,6 +6,23 @@ Use Node.js 24 and run `node server/demo.cjs` from the repository root. Visit ht
 
 This demonstration shares attendance only. CRM records, simulated role switching, sales performance data and salary drafts remain browser-side examples. The loopback server allows choosing any fictional profile. Never expose it as a public or employee-facing service. GitHub Pages is static and uses the browser-only version.
 
+## CampusOS playbook
+
+The loopback demo also serves `GET /api/campus-sales`. It fetches the fixed CampusOS sales URL on demand, validates the embedded `app-data` JSON and returns it with `Cache-Control: private, no-store`. It forwards no CRM data or credentials and writes no guide files. The URL is defined in `src/campus-feed.js`. If it changes, update that file, rebuild and restart the server. Content updates at the same URL require no rebuild.
+
+For a private host, mount the handler after your own session and CampusOS permission checks. Provide the endpoint in the page before the main CRM script.
+
+```js
+const { playbookHandler } = require('./server/playbook.cjs')
+app.get('/api/campus-sales', requireSession, requireCampusAccess, playbookHandler)
+```
+
+```html
+<script>window.revenuePlaybook = '/api/campus-sales'</script>
+```
+
+If the CRM runs on the exact origin of the sales guide, it reads the source directly. The guide currently permits same-origin framing only. GitHub Pages runs on a separate origin and has no private API, so the static build provides section links and an in-memory HTML reader. Never publish the loopback server or treat the demo profile picker as authentication.
+
 ## Connect a host application
 
 `attendance.cjs` exports the server-side service. It accepts server-authenticated staff identities and applies roster scope. The demo server supplies simulated identities. A production host must supply its own authentication, authorization, origin and CSRF checks, payload limits, rate limits, retention policy and secure storage. The repository contains no credentials.

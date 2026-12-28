@@ -29,7 +29,7 @@ function workspaceShell() {
  <span class="crumb">${product} ${svg('chevron-right', 15)} <b>${pages[page]}</b></span>
  <div class="tools push"><button class="find" aria-label="Search pages and leads" onclick="searchAll()">${svg('search', 17)}<span>Search</span><kbd>⌘K</kbd></button>
  ${role ? flagsButton() : ''}${role === 2 ? icon('printer', 'Print', 'window.print()') : checkShortcut()}${btnNew}
- <button class="icon notify" title="Notifications" aria-label="Notifications" onclick="notifications()">${svg('bell', 18)}${overdue ? '<b>' + overdue + '</b>' : ''}</button>
+ ${themeButton()}<button class="icon notify" title="Notifications" aria-label="Notifications" onclick="notifications()">${svg('bell', 18)}${overdue ? '<b>' + overdue + '</b>' : ''}</button>
  <button class="profileButton" title="${profileName()} · Switch profile" aria-label="Workspace and profile" onclick="profileMenu()">${initials(profileName())}<i></i></button>
  </div></header><div class="mobileContext">${flagsButton() + checkShortcut()}</div><p class="syncIssue danger" hidden>Attendance sync unavailable. Times may be incomplete.</p>
  <main id="content" data-page="${page}"></main><footer>${titleProduct()} · Demo workspace · Fictional data · ${linkTo('Switch profile', 'login(h)')}</footer></div></div>`

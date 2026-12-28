@@ -536,8 +536,11 @@ function teamDirectory() {
   )
 }
 function playbook() {
+  if (!h) return heading('Playbook', 'Daily practice') + '<div id="campusBook"></div>'
+  return heading('Playbook', 'Plans & scripts') + planScripts()
+}
+function planScripts() {
   return (
-    heading('Playbook', 'Plans & scripts') +
     kpis(
       ...plans.map((v, i) => metric(planNames()[i], money(v), 'Plan value')),
     ) +

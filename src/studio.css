@@ -61,20 +61,6 @@ body:after {
   pointer-events: none;
   z-index: -2;
 }
-body:before {
-  background: center 52% / cover url(studio.jpg);
-  filter: blur(7px) saturate(0.64) sepia(0.27);
-  transform: scaleX(-1);
-}
-body:after {
-  z-index: -1;
-  background: #ece6dacc;
-}
-body.dark:after {
-  background:
-    linear-gradient(180deg, #1b150bd9, #2a210ea6 28%, #21180881 65%, #171004b5),
-    #31271242;
-}
 #root {
   padding: 13px clamp(16px, 1.65vw, 34px);
 }
