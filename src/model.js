@@ -59,10 +59,48 @@ const roles = ['Employee', 'Team lead', 'Executive'],
       .join(''),
   demo = '<span class="demo push">Interactive demo</span>'
 
-function seed() {
-  const list = [],
-    logs = []
-  for (let i = 0; i < 6; i++) {
+// The first six employee IDs and their teams are stable across saved demos.
+let profileId = 0
+const teamOf = (i) => [0, 0, 0, 1, 1, 1, 0, 0, 1, 1][i]
+const roster = () =>
+  h
+    ? [
+        [
+          'Asha Roy',
+          'Sahil Rao',
+          'Nina Shah',
+          'Jay Bose',
+          'Ravi Nair',
+          'Anu Das',
+          'Yash Mehta',
+          'Meera Kapoor',
+          'Divya Iyer',
+          'Kiran Reddy',
+        ],
+        ['Rohan Sen', 'Lakshmi Nair'],
+        ['Nisha Das', 'Vikram Rao'],
+      ]
+    : [
+        [
+          'Mira Shah',
+          'Kabir Jain',
+          'Aditi Roy',
+          'Arun Das',
+          'Leah Paul',
+          'Isha Rao',
+          'Neha Sethi',
+          'Kunal Verma',
+          'Tara Menon',
+          'Dev Iyer',
+        ],
+        ['Arjun Rao', 'Priya Nair'],
+        ['Ananya Roy', 'Rishabh Sen'],
+      ]
+const baseAttendance = [0, 0, 1, 2, 0, 3, 0, 1, 0, 0]
+function seed(from = 0, list = [], logs = []) {
+  const seedTime = now(),
+    seedDay = seedTime.slice(0, 10)
+  for (let i = from; i < people.length; i++) {
     const offset = list.length
     function add(s, m = 0, j = 0) {
       const n = list.length - offset
@@ -102,7 +140,18 @@ function seed() {
             ])[n % 14] +
         ' ' +
         (h
-          ? ['Labs', 'Studio', 'Cloud', 'Digital', 'Commerce', 'Works']
+          ? [
+              'Labs',
+              'Studio',
+              'Cloud',
+              'Digital',
+              'Commerce',
+              'Works',
+              'Technologies',
+              'Media',
+              'Systems',
+              'Ventures',
+            ]
           : [
               'Institute',
               'College',
@@ -110,6 +159,10 @@ function seed() {
               'Academy',
               'Polytechnic',
               'School of Design',
+              'Business School',
+              'Technical College',
+              'Medical College',
+              'College of Arts',
             ])[i] +
         (n >= 14
           ? ' ' + ['', 'East', 'West', 'South', 'North'][Math.floor(n / 14)]
@@ -131,7 +184,18 @@ function seed() {
         stage: s,
         area: h
           ? ['SaaS', 'Agency', 'D2C'][i % 3]
-          : ['Delhi', 'Jaipur', 'Lucknow', 'Chennai', 'Kochi', 'Mysuru'][i],
+          : [
+              'Delhi',
+              'Jaipur',
+              'Lucknow',
+              'Chennai',
+              'Kochi',
+              'Mysuru',
+              'Chandigarh',
+              'Noida',
+              'Hyderabad',
+              'Coimbatore',
+            ][i],
         extra: h
           ? ''
           : [
@@ -141,12 +205,27 @@ function seed() {
               'Tamil Nadu',
               'Kerala',
               'Karnataka',
+              'Punjab',
+              'Uttar Pradesh',
+              'Telangana',
+              'Tamil Nadu',
             ][i],
         plan: (n + i) % plans.length,
         contact: s
           ? ['Ajay', 'Leena', 'Vikram', 'Riya', 'Aruna', 'Karan'][n % 6] +
             ' ' +
-            ['Rao', 'Sen', 'Shah', 'Roy', 'Das', 'Jain'][i]
+            [
+              'Rao',
+              'Sen',
+              'Shah',
+              'Roy',
+              'Das',
+              'Jain',
+              'Patel',
+              'Kapoor',
+              'Reddy',
+              'Iyer',
+            ][i]
           : '',
         phone: s ? '0000000000' : '',
         title: h ? 'Founder' : 'Placement head',
@@ -177,14 +256,14 @@ function seed() {
         ? d % 7 === 6
           ? 0
           : 13 + ((i * 7 + d * 17) % 38)
-        : [31, 45, 18, 39, 24, 48][i]
-      const date = shift(today(), -d)
+        : [31, 45, 18, 39, 24, 48, 47, 36, 52, 29][i]
+      const date = shift(seedDay, -d)
       for (let k = 0; k < count; k++) {
         let t = Math.floor(
           (d ? 540 : Math.min(540, new Date().getHours() * 30)) +
             ((d
               ? 480
-              : minutes(now().slice(11)) -
+              : minutes(seedTime.slice(11)) -
                 Math.min(540, new Date().getHours() * 30)) *
               k) /
               count,
@@ -199,10 +278,11 @@ function seed() {
       }
     }
   }
-  extendHistory(list)
-  return { list, logs, historyVersion: 1 }
+  extendHistory(list, from)
+  return { list, logs, historyVersion: 1, rosterSize: people.length }
 }
-function enter(r) {
+function enter(r, id = 0) {
+  profileId = id
   role = r
   trendRange = 1
   directoryMode = 0
@@ -212,16 +292,7 @@ function enter(r) {
   accountSort = 0
   month = r === 2 ? 1 : 0
   dept = who = -1
-  people = h
-    ? ['Asha Roy', 'Sahil Rao', 'Nina Shah', 'Jay Bose', 'Ravi Nair', 'Anu Das']
-    : [
-        'Mira Shah',
-        'Kabir Jain',
-        'Aditi Roy',
-        'Arun Das',
-        'Leah Paul',
-        'Isha Rao',
-      ]
+  people = roster()[0]
   plans = h ? [18000, 59988, 150000] : [99999, 179999, 249999, 450000]
   stages = h
     ? [
@@ -244,13 +315,15 @@ function enter(r) {
         'Pilot live',
         'Not interested',
       ]
+  const firstVisit = !memory[h]
   db = memory[h] || loadWorkspace()
   viewDay = today()
   miniMonth = viewDay.slice(0, 7)
   mode = role ? 'team' : 'week'
   resetFilters()
+  if (role === 1) dept = profileId
   if (db.dark === undefined) db.dark = true
-  save()
+  if(firstVisit) save()
   navigate(r === 0 ? 4 : 0)
 }
 function navigate(i) {
@@ -272,10 +345,8 @@ function navigate(i) {
 }
 const inScope = (i) =>
     role === 0
-      ? i === 0
-      : i >= 0 &&
-        (who < 0 || i === who) &&
-        (dept < 0 || Math.floor(i / 3) === dept),
+      ? i === profileId
+      : i >= 0 && (who < 0 || i === who) && (dept < 0 || teamOf(i) === dept),
   visible = () =>
     db.list.filter(
       (l) => inScope(l.owner) || (l.owner === -1 && who < 0 && dept < 0),
@@ -318,7 +389,10 @@ function loadWorkspace() {
           ? {
               id: a[0],
               rep: a[1],
-              time: a[2],
+              time:
+                typeof a[2] === 'number'
+                  ? new Date(a[2] * 60000).toISOString().slice(0, 16)
+                  : a[2],
               out: a[3],
               note: 'Sample outreach',
             }
@@ -330,8 +404,18 @@ function loadWorkspace() {
   }
   if (!data.historyVersion) {
     if (data.logs?.some((c) => c.note === 'Sample outreach'))
-      extendHistory(data.list)
+      extendHistory(data.list, 0, 6)
     data.historyVersion = 1
+  }
+  if ((data.rosterSize ?? 6) < people.length) {
+    const first = data.rosterSize ?? 6
+    seed(first, data.list, data.logs)
+    if (data.events) seedMeetings(data.list, first, data.events)
+    if (data.attendance)
+      data.attendance.data = baseAttendance.map(
+        (s, i) => data.attendance.data[i] ?? s,
+      )
+    data.rosterSize = people.length
   }
   if (!data.events) data.events = seedMeetings(data.list)
   return data
@@ -345,7 +429,7 @@ function save() {
       compact: true,
       logs: db.logs.map((c) =>
         c.note === 'Sample outreach' && !('person' in c)
-          ? [c.id, c.rep, c.time, c.out]
+          ? [c.id, c.rep, Date.parse(c.time + 'Z') / 60000, c.out]
           : c,
       ),
     }
@@ -364,13 +448,14 @@ function resetDemo() {
     )
   )
     return
-  db = seed()
+  db = { ...seed(), dark: db.dark }
   db.events = seedMeetings(db.list)
   save()
   dept = who = -1
   viewDay = today()
   miniMonth = viewDay.slice(0, 7)
   resetFilters()
+  if (role === 1) dept = profileId
   navigate(role ? 0 : 4)
 }
 

@@ -209,7 +209,7 @@ function monthlyTable(ls, c) {
         )
       return tr(
         linkTo(avatar(i), 'repFilter(' + i + ')'),
-        depts[Math.floor(i / 3)],
+        depts[teamOf(i)],
         x.length,
         pct(connected(x), x.length),
         booked(x),
@@ -350,7 +350,7 @@ function todayPage() {
           ? 'afternoon'
           : 'evening') +
       ', ' +
-      people[0].split(' ')[0]
+      people[profileId].split(' ')[0]
   let content =
     list
       .map(
@@ -508,7 +508,7 @@ function teamDirectory() {
           calls = c.filter((x) => x.rep === i).length
         return panel(
           avatar(i),
-          `<p>${depts[Math.floor(i / 3)]} · ${ls.length} accounts</p><div class="line">Calls today · ${calls} / ${target()}${meter(calls, target())}</div><h3>${money(sum(ls.filter(active)))} open</h3><div class="row line">${btn('Performance', 'repFilter(' + i + ')')}${action('calendar-days', 'Calendar', 'who=' + i + ';mode="week";navigate(3)')}</div>`,
+          `<p>${depts[teamOf(i)]} · ${roster()[1][teamOf(i)]} · ${ls.length} accounts</p><div class="line">Calls today · ${calls} / ${target()}${meter(calls, target())}</div><h3>${money(sum(ls.filter(active)))} open</h3><div class="row line">${btn('Performance', 'repFilter(' + i + ')')}${action('calendar-days', 'Calendar', 'who=' + i + ';mode="week";navigate(3)')}</div>`,
         )
       })
       .join('') +
@@ -517,8 +517,20 @@ function teamDirectory() {
 }
 function attendance() {
   let status = ['Present', 'Late', 'Absent', 'Signed out'],
-    signins = ['09:10', '09:45', '10:48', '—', '09:55', '09:30'],
-    a = db.attendance?.day === today() ? db.attendance.data : [0, 0, 1, 2, 0, 3]
+    signins = [
+      '09:10',
+      '09:45',
+      '10:48',
+      '—',
+      '09:55',
+      '09:30',
+      '09:18',
+      '10:22',
+      '09:34',
+      '09:42',
+    ],
+    a =
+      db.attendance?.day === today() ? db.attendance.data : [...baseAttendance]
   return (
     heading('Attendance', 'Sample roster · ' + dayOf(today()), scope()) +
     kpis(
@@ -534,7 +546,7 @@ function attendance() {
           .map((i) =>
             tr(
               avatar(i),
-              depts[Math.floor(i / 3)],
+              depts[teamOf(i)],
               signins[i],
               role === 1
                 ? select(
@@ -553,7 +565,7 @@ function attendance() {
 }
 function updateStatus(i, v) {
   if (db.attendance?.day !== today())
-    db.attendance = { day: today(), data: [0, 0, 1, 2, 0, 3] }
+    db.attendance = { day: today(), data: [...baseAttendance] }
   db.attendance.data[i] = v
   commit('Attendance updated')
 }
@@ -627,7 +639,7 @@ function departments(ls, c) {
   if (!role || who >= 0) return ''
   const rows = depts
     .map((name, i) => {
-      const reps = names().filter((n) => Math.floor(n / 3) === i)
+      const reps = names().filter((n) => teamOf(n) === i)
       if (!reps.length) return ''
       const leads = ls.filter((l) => reps.includes(l.owner)),
         calls = c.filter((x) => reps.includes(x.rep))

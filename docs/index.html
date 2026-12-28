@@ -3646,6 +3646,132 @@ tr:nth-child(3n) .avatar,
     width: 100%;
   }
 }
+.entry.profilePicker {
+  margin: clamp(22px, 5vh, 70px) auto 0;
+  max-width: 1040px;
+}
+.profilePicker h1 {
+  font-size: clamp(30px, 3vw, 43px);
+}
+.roles.roster {
+  max-width: none;
+  display: grid;
+  grid-template-columns: 1.85fr 1fr;
+  gap: 16px;
+  margin: 26px auto 14px;
+}
+.roster .box {
+  padding: 17px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.roster .staff {
+  grid-row: span 2;
+}
+.roster h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 3px 5px;
+  font-size: 17px;
+}
+.roster h2 svg {
+  color: var(--a);
+}
+.roster h2 small {
+  margin-left: auto;
+  background: var(--rail);
+  border-radius: 20px;
+  min-width: 26px;
+  padding: 3px 7px;
+}
+.rosterColumns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  flex: 1;
+}
+.rosterColumns > div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.roles.roster button {
+  flex: 1;
+  justify-content: start;
+  border-radius: 13px;
+  gap: 10px;
+  margin: 0;
+  padding: 11px 13px;
+  background: var(--elevated);
+  backdrop-filter: none;
+  min-height: 65px;
+  box-shadow: none;
+}
+.roster .avatar {
+  width: 36px;
+  height: 36px;
+  margin: 0;
+}
+.roster button:hover {
+  background: var(--p);
+  transform: translateY(-2px);
+}
+.roster button svg {
+  margin-left: auto;
+  color: var(--text);
+}
+.roster button small {
+  display: block;
+  font-size: 12px;
+}
+.roster button strong {
+  font-size: 15px;
+}
+@media (max-width: 840px) {
+  .roles.roster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+  .roster .staff {
+    grid-row: 2;
+    grid-column: span 2;
+  }
+  .roster .box {
+    padding: 12px;
+  }
+  .roles.roster button {
+    padding: 9px;
+  }
+}
+@media (max-width: 540px) {
+  .roles.roster {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .roster .staff {
+    order: 3;
+  }
+  .rosterColumns {
+    grid-template-columns: 1fr;
+  }
+  .roster .box {
+    gap: 6px;
+  }
+  .roles.roster button {
+    padding: 7px 12px;
+    min-height: 54px;
+  }
+  .profilePicker .label {
+    display: none;
+  }
+  .profilePicker .roles {
+    margin: 15px auto;
+  }
+}
 </style></head>
 <body><div id="root"></div><dialog id="modal"></dialog><div id="toast" role="status"></div>
 <script>const glyphs={"activity": "<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>", "arrow-down": "<path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/>", "arrow-left": "<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>", "arrow-right": "<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>", "arrow-up": "<path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/>", "arrow-up-right": "<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>", "badge": "<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76\"/>", "bell": "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>", "book-open": "<path d=\"M12 5v16\"/><path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\"/>", "box": "<path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/><path d=\"m3.3 7 8.7 5 8.7-5\"/><path d=\"M12 22V12\"/>", "building": "<path d=\"M12 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M12 6h.01\"/><path d=\"M16 10h.01\"/><path d=\"M16 14h.01\"/><path d=\"M16 6h.01\"/><path d=\"M8 10h.01\"/><path d=\"M8 14h.01\"/><path d=\"M8 6h.01\"/><path d=\"M9 22v-3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3\"/><rect x=\"4\" y=\"2\" width=\"16\" height=\"20\" rx=\"2\"/>", "calendar-check": "<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"m9 15 2 2 4-4\"/>", "calendar-clock": "<path d=\"M16 2v3\"/><path d=\"M17 15.5v1.7l1 .625\"/><path d=\"M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935\"/><path d=\"M3 9h9.873\"/><path d=\"M8 2v3\"/><circle cx=\"17\" cy=\"17\" r=\"5\"/>", "calendar-days": "<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M8 13h.01\"/><path d=\"M12 13h.01\"/><path d=\"M16 13h.01\"/><path d=\"M8 17h.01\"/><path d=\"M12 17h.01\"/><path d=\"M16 17h.01\"/>", "calendar-plus": "<path d=\"M16 18h6\"/><path d=\"M16 2v3\"/><path d=\"M19 15v6\"/><path d=\"M21 11.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3\"/><path d=\"M3 9h18\"/><path d=\"M8 2v3\"/>", "calendar-range": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v3\"/><path d=\"M3 9h18\"/><path d=\"M8 2v3\"/><path d=\"M17 13h-6\"/><path d=\"M13 17H7\"/><path d=\"M7 13h.01\"/><path d=\"M17 17h.01\"/>", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>", "chart-no-axes-combined": "<path d=\"M12 16v5\"/><path d=\"M16 14.639V21\"/><path d=\"M20 10.656V21\"/><path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\"/><path d=\"M4 18.463V21\"/><path d=\"M8 14.656V21\"/>", "chart-pie": "<path d=\"M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z\"/><path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "chevron-down": "<path d=\"m6 9 6 6 6-6\"/>", "chevron-left": "<path d=\"m15 18-6-6 6-6\"/>", "chevron-right": "<path d=\"m9 18 6-6-6-6\"/>", "chevrons-up-down": "<path d=\"m7 15 5 5 5-5\"/><path d=\"m7 9 5-5 5 5\"/>", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16 9-5.5 5.5L8 12\"/>", "circle-dot": "<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>", "clock-3": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>", "coffee": "<path d=\"M10 2v2\"/><path d=\"M14 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/><path d=\"M6 2v2\"/>", "columns-3": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/><path d=\"M15 3v18\"/>", "contact": "<path d=\"M16 2v2\"/><path d=\"M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2\"/><path d=\"M8 2v2\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/>", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>", "download": "<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>", "file-pen-line": "<path d=\"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z\"/><path d=\"M14.487 7.858A1 1 0 0 1 14 7V2\"/><path d=\"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516\"/><path d=\"M8 18h1\"/>", "file-text": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>", "flag": "<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>", "ghost": "<path d=\"M15 10v1\"/><path d=\"M7.528 20.472a1.6 1.6 0 0 1 2.277 0l1.057 1.056a1.6 1.6 0 0 0 2.276 0l1.057-1.056a1.6 1.6 0 0 1 2.277 0l1.114 1.114a1.4 1.4 0 0 0 2.414-1V10a8 8 0 0 0-16 0v10.586a1.4 1.4 0 0 0 2.414 1z\"/><path d=\"M9 10v1\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>", "layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>", "layout-dashboard": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>", "link": "<path d=\"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13\"/><path d=\"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11\"/><path d=\"m9 15 6-6\"/>", "list-checks": "<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>", "list-filter": "<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>", "lock": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>", "log-out": "<path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>", "menu": "<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>", "monitor-up": "<path d=\"m9 10 3-3 3 3\"/><path d=\"M12 13V7\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><path d=\"M12 17v4\"/><path d=\"M8 21h8\"/>", "moon": "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>", "mouse": "<rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"7\"/><path d=\"M12 6v4\"/>", "notebook-pen": "<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>", "panels-top-left": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M9 21V9\"/>", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>", "person": "<path d=\"M12 8v6\"/><path d=\"m15 21-.578-1.734A26.6 26.6 0 0 0 12 14a26.6 26.6 0 0 0-2.422 5.266L9 21\"/><path d=\"M7 13s2.415-5 5-5 5 5 5 5\"/><circle cx=\"12\" cy=\"4\" r=\"1\" fill=\"currentColor\"/>", "phone": "<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\"/>", "phone-call": "<path d=\"M13 2a9 9 0 0 1 9 9\"/><path d=\"M13 6a5 5 0 0 1 5 5\"/><path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\"/>", "plus": "<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>", "presentation": "<path d=\"M2 3h20\"/><path d=\"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3\"/><path d=\"m7 21 5-5 5 5\"/>", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>", "scroll": "<path d=\"M19 17V5a2 2 0 0 0-2-2H4\"/><path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\"/>", "search": "<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>", "settings": "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "settings-2": "<path d=\"M14 17H5\"/><path d=\"M19 7h-9\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/>", "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>", "sliders-horizontal": "<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>", "timeline": "<path d=\"M4 12h.01\"/><path d=\"M4 16h.01\"/><path d=\"M4 20h.01\"/><path d=\"M4 4h.01\"/><path d=\"M4 8h.01\"/><path d=\"M9.414 13.414a2 2 0 0 0 1.414.586H19a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-8.172a2 2 0 0 0-1.414.586L8 12z\"/><path d=\"M9.414 21.414a2 2 0 0 0 1.414.586H19a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-8.172a2 2 0 0 0-1.414.586L8 20z\"/><path d=\"M9.414 5.414A2 2 0 0 0 10.828 6H19a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1h-8.172a2 2 0 0 0-1.414.586L8 4z\"/>", "trending-down": "<path d=\"M16 17h6v-6\"/><path d=\"m22 17-8.5-8.5-5 5L2 7\"/>", "trending-up": "<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>", "trophy": "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\"/><path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\"/><path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\"/><path d=\"M4 22h16\"/><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/><path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\"/>", "type": "<path d=\"M12 4v16\"/><path d=\"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2\"/><path d=\"M9 20h6\"/>", "user-round": "<circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/>", "user-round-check": "<path d=\"M2 21a8 8 0 0 1 13.292-6\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"m16 19 2 2 4-4\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>", "users-round": "<path d=\"M18 21a8 8 0 0 0-16 0\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\"/>", "video": "<path d=\"m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5\"/><rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"/>", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>", "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>"}
@@ -3710,10 +3836,48 @@ const roles = ['Employee', 'Team lead', 'Executive'],
       .join(''),
   demo = '<span class="demo push">Interactive demo</span>'
 
-function seed() {
-  const list = [],
-    logs = []
-  for (let i = 0; i < 6; i++) {
+// The first six employee IDs and their teams are stable across saved demos.
+let profileId = 0
+const teamOf = (i) => [0, 0, 0, 1, 1, 1, 0, 0, 1, 1][i]
+const roster = () =>
+  h
+    ? [
+        [
+          'Asha Roy',
+          'Sahil Rao',
+          'Nina Shah',
+          'Jay Bose',
+          'Ravi Nair',
+          'Anu Das',
+          'Yash Mehta',
+          'Meera Kapoor',
+          'Divya Iyer',
+          'Kiran Reddy',
+        ],
+        ['Rohan Sen', 'Lakshmi Nair'],
+        ['Nisha Das', 'Vikram Rao'],
+      ]
+    : [
+        [
+          'Mira Shah',
+          'Kabir Jain',
+          'Aditi Roy',
+          'Arun Das',
+          'Leah Paul',
+          'Isha Rao',
+          'Neha Sethi',
+          'Kunal Verma',
+          'Tara Menon',
+          'Dev Iyer',
+        ],
+        ['Arjun Rao', 'Priya Nair'],
+        ['Ananya Roy', 'Rishabh Sen'],
+      ]
+const baseAttendance = [0, 0, 1, 2, 0, 3, 0, 1, 0, 0]
+function seed(from = 0, list = [], logs = []) {
+  const seedTime = now(),
+    seedDay = seedTime.slice(0, 10)
+  for (let i = from; i < people.length; i++) {
     const offset = list.length
     function add(s, m = 0, j = 0) {
       const n = list.length - offset
@@ -3753,7 +3917,18 @@ function seed() {
             ])[n % 14] +
         ' ' +
         (h
-          ? ['Labs', 'Studio', 'Cloud', 'Digital', 'Commerce', 'Works']
+          ? [
+              'Labs',
+              'Studio',
+              'Cloud',
+              'Digital',
+              'Commerce',
+              'Works',
+              'Technologies',
+              'Media',
+              'Systems',
+              'Ventures',
+            ]
           : [
               'Institute',
               'College',
@@ -3761,6 +3936,10 @@ function seed() {
               'Academy',
               'Polytechnic',
               'School of Design',
+              'Business School',
+              'Technical College',
+              'Medical College',
+              'College of Arts',
             ])[i] +
         (n >= 14
           ? ' ' + ['', 'East', 'West', 'South', 'North'][Math.floor(n / 14)]
@@ -3782,7 +3961,18 @@ function seed() {
         stage: s,
         area: h
           ? ['SaaS', 'Agency', 'D2C'][i % 3]
-          : ['Delhi', 'Jaipur', 'Lucknow', 'Chennai', 'Kochi', 'Mysuru'][i],
+          : [
+              'Delhi',
+              'Jaipur',
+              'Lucknow',
+              'Chennai',
+              'Kochi',
+              'Mysuru',
+              'Chandigarh',
+              'Noida',
+              'Hyderabad',
+              'Coimbatore',
+            ][i],
         extra: h
           ? ''
           : [
@@ -3792,12 +3982,27 @@ function seed() {
               'Tamil Nadu',
               'Kerala',
               'Karnataka',
+              'Punjab',
+              'Uttar Pradesh',
+              'Telangana',
+              'Tamil Nadu',
             ][i],
         plan: (n + i) % plans.length,
         contact: s
           ? ['Ajay', 'Leena', 'Vikram', 'Riya', 'Aruna', 'Karan'][n % 6] +
             ' ' +
-            ['Rao', 'Sen', 'Shah', 'Roy', 'Das', 'Jain'][i]
+            [
+              'Rao',
+              'Sen',
+              'Shah',
+              'Roy',
+              'Das',
+              'Jain',
+              'Patel',
+              'Kapoor',
+              'Reddy',
+              'Iyer',
+            ][i]
           : '',
         phone: s ? '0000000000' : '',
         title: h ? 'Founder' : 'Placement head',
@@ -3828,14 +4033,14 @@ function seed() {
         ? d % 7 === 6
           ? 0
           : 13 + ((i * 7 + d * 17) % 38)
-        : [31, 45, 18, 39, 24, 48][i]
-      const date = shift(today(), -d)
+        : [31, 45, 18, 39, 24, 48, 47, 36, 52, 29][i]
+      const date = shift(seedDay, -d)
       for (let k = 0; k < count; k++) {
         let t = Math.floor(
           (d ? 540 : Math.min(540, new Date().getHours() * 30)) +
             ((d
               ? 480
-              : minutes(now().slice(11)) -
+              : minutes(seedTime.slice(11)) -
                 Math.min(540, new Date().getHours() * 30)) *
               k) /
               count,
@@ -3850,10 +4055,11 @@ function seed() {
       }
     }
   }
-  extendHistory(list)
-  return { list, logs, historyVersion: 1 }
+  extendHistory(list, from)
+  return { list, logs, historyVersion: 1, rosterSize: people.length }
 }
-function enter(r) {
+function enter(r, id = 0) {
+  profileId = id
   role = r
   trendRange = 1
   directoryMode = 0
@@ -3863,16 +4069,7 @@ function enter(r) {
   accountSort = 0
   month = r === 2 ? 1 : 0
   dept = who = -1
-  people = h
-    ? ['Asha Roy', 'Sahil Rao', 'Nina Shah', 'Jay Bose', 'Ravi Nair', 'Anu Das']
-    : [
-        'Mira Shah',
-        'Kabir Jain',
-        'Aditi Roy',
-        'Arun Das',
-        'Leah Paul',
-        'Isha Rao',
-      ]
+  people = roster()[0]
   plans = h ? [18000, 59988, 150000] : [99999, 179999, 249999, 450000]
   stages = h
     ? [
@@ -3895,13 +4092,15 @@ function enter(r) {
         'Pilot live',
         'Not interested',
       ]
+  const firstVisit = !memory[h]
   db = memory[h] || loadWorkspace()
   viewDay = today()
   miniMonth = viewDay.slice(0, 7)
   mode = role ? 'team' : 'week'
   resetFilters()
+  if (role === 1) dept = profileId
   if (db.dark === undefined) db.dark = true
-  save()
+  if(firstVisit) save()
   navigate(r === 0 ? 4 : 0)
 }
 function navigate(i) {
@@ -3923,10 +4122,8 @@ function navigate(i) {
 }
 const inScope = (i) =>
     role === 0
-      ? i === 0
-      : i >= 0 &&
-        (who < 0 || i === who) &&
-        (dept < 0 || Math.floor(i / 3) === dept),
+      ? i === profileId
+      : i >= 0 && (who < 0 || i === who) && (dept < 0 || teamOf(i) === dept),
   visible = () =>
     db.list.filter(
       (l) => inScope(l.owner) || (l.owner === -1 && who < 0 && dept < 0),
@@ -3969,7 +4166,10 @@ function loadWorkspace() {
           ? {
               id: a[0],
               rep: a[1],
-              time: a[2],
+              time:
+                typeof a[2] === 'number'
+                  ? new Date(a[2] * 60000).toISOString().slice(0, 16)
+                  : a[2],
               out: a[3],
               note: 'Sample outreach',
             }
@@ -3981,8 +4181,18 @@ function loadWorkspace() {
   }
   if (!data.historyVersion) {
     if (data.logs?.some((c) => c.note === 'Sample outreach'))
-      extendHistory(data.list)
+      extendHistory(data.list, 0, 6)
     data.historyVersion = 1
+  }
+  if ((data.rosterSize ?? 6) < people.length) {
+    const first = data.rosterSize ?? 6
+    seed(first, data.list, data.logs)
+    if (data.events) seedMeetings(data.list, first, data.events)
+    if (data.attendance)
+      data.attendance.data = baseAttendance.map(
+        (s, i) => data.attendance.data[i] ?? s,
+      )
+    data.rosterSize = people.length
   }
   if (!data.events) data.events = seedMeetings(data.list)
   return data
@@ -3996,7 +4206,7 @@ function save() {
       compact: true,
       logs: db.logs.map((c) =>
         c.note === 'Sample outreach' && !('person' in c)
-          ? [c.id, c.rep, c.time, c.out]
+          ? [c.id, c.rep, Date.parse(c.time + 'Z') / 60000, c.out]
           : c,
       ),
     }
@@ -4015,13 +4225,14 @@ function resetDemo() {
     )
   )
     return
-  db = seed()
+  db = { ...seed(), dark: db.dark }
   db.events = seedMeetings(db.list)
   save()
   dept = who = -1
   viewDay = today()
   miniMonth = viewDay.slice(0, 7)
   resetFilters()
+  if (role === 1) dept = profileId
   navigate(role ? 0 : 4)
 }
 
@@ -4165,7 +4376,7 @@ const scope = () =>
         "dept=+this.value;who=-1;region=channel='';logPage=0;draw()",
         'All departments',
       ) +
-      `<select aria-label="Employee" onchange="who=+this.value;logPage=0;region=channel='';draw()"><option value="-1">All employees</option>${people.map((x, i) => (dept < 0 || Math.floor(i / 3) === dept ? `<option value="${i}" ${i === who ? 'selected' : ''}>${x}</option>` : '')).join('')}</select>`
+      `<select aria-label="Employee" onchange="who=+this.value;logPage=0;region=channel='';draw()"><option value="-1">All employees</option>${people.map((x, i) => (dept < 0 || teamOf(i) === dept ? `<option value="${i}" ${i === who ? 'selected' : ''}>${x}</option>` : '')).join('')}</select>`
 const geography = () =>
   values(
     h ? 'All segments' : 'All states',
@@ -4188,14 +4399,14 @@ const monthSelector = () =>
     month,
     'month=+this.value;logPage=0;draw()',
   )
-const localRole = () => (role ? roles[role] : people[0])
+const localRole = () => (role ? roles[role] : people[profileId])
 function login(p = -1) {
   h = p
   db = null
   document.body.className = 'access dark'
   product = h ? 'HMW' : 'CampusOS'
   $('root').innerHTML =
-    `<header><span class="brandMark">${mark()}</span>${brand}${demo}</header><main class="entry"><div class="label">AIVI Sales CRM</div>${p < 0 ? `<h1>Choose your workspace</h1><p>Select the product you work with to continue.</p><div class="grid choices">${['CampusOS', 'HMW'].map((x, i) => `<button class="choice" onclick="login(${i})">${art(i)}<section><span class="arrow">${svg('arrow-up-right', 20)}</span><strong>${x}</strong><p>${i ? 'HackMyWebsite · Startups & agencies' : 'Higher education · Colleges & universities'}</p></section></button>`).join('')}</div><small>Each workspace has its own leads, team, calendar and reports.</small>` : `<h1>Sign in to ${product}</h1><p>Choose a demo profile to explore this workspace.</p><div class="roles">${roles.map((x, i) => btn('<span class="roleIcon">' + svg(['phone-call', 'users', 'chart-no-axes-combined'][i], 23) + '</span><div><strong>' + x + '</strong><p>' + ['Work leads, log calls and join meetings', 'Monitor daily progress and manage team calendars', 'Review revenue by month, department and employee'][i] + '</p></div><span class="push">' + svg('arrow-right', 19) + '</span>', 'enter(' + i + ')')).join('')}</div>${action('arrow-left', 'Change workspace', 'login()', 'ghost')}`}</main>`
+    `<header><span class="brandMark">${mark()}</span>${brand}${demo}</header><main class="entry ${p >= 0 ? 'profilePicker' : ''}"><div class="label">AIVI Sales CRM</div>${p < 0 ? `<h1>Choose your workspace</h1><p>Select the product you work with to continue.</p><div class="grid choices">${['CampusOS', 'HMW'].map((x, i) => `<button class="choice" onclick="login(${i})">${art(i)}<section><span class="arrow">${svg('arrow-up-right', 20)}</span><strong>${x}</strong><p>${i ? 'HackMyWebsite · Startups & agencies' : 'Higher education · Colleges & universities'}</p></section></button>`).join('')}</div><small>Each workspace has its own leads, team, calendar and reports.</small>` : selectProfile()}</main>`
 }
 function commit(message = 'Changes saved') {
   const saved = save()
@@ -4298,6 +4509,29 @@ document.addEventListener('keydown', (e) => {
   }
 })
 
+function selectProfile() {
+  const users = roster()
+  const card = (r, i) => {
+    const name = users[r][i]
+    const sub =
+      r === 0
+        ? depts[teamOf(i)]
+        : r === 1
+          ? depts[i] + ' · 5 employees'
+          : ['Revenue director', 'Head of sales'][i]
+    return `<button type="button" data-role="${r}" data-person="${i}" onclick="enter(${r},${i})"><span class="avatar" style="background:${['#f1d6c4', '#d3e2f4', '#d4e9de', '#f5e6bf', '#e6daf6'][(i + r * 2) % 5]}">${initials(name)}</span><span><strong>${name}</strong><small>${sub}</small></span>${svg('chevron-right', 15)}</button>`
+  }
+  const head = (r, label) =>
+    `<h2>${svg(['phone-call', 'users', 'chart-no-axes-combined'][r], 18)}${label}<small>${users[r].length}</small></h2>`
+  return `<h1>Sign in to ${product}</h1><p>Choose a demo profile to explore the workspace.</p>
+  <div class="roles roster">
+    <section class="box staff">${head(0, 'Employees')}
+    <div class="rosterColumns">${depts.map((_, d) => '<div>' + users[0].map((n, i) => (teamOf(i) === d ? card(0, i) : '')).join('') + '</div>').join('')}</div></section>
+    <section class="box">${head(1, 'Team leads')}${card(1, 0)}${card(1, 1)}</section>
+    <section class="box">${head(2, 'Executives')}${card(2, 0)}${card(2, 1)}</section>
+  </div>${action('arrow-left', 'Change workspace', 'login()', 'ghost')}`
+}
+
 const field = (name, title, v = '', type = 'text', extra = '') =>
     `<label>${title}<input name="${name}" type="${type}" value="${esc(v)}" ${extra}></label>`,
   pick = (name, title, a, v, empty = '') =>
@@ -4334,7 +4568,7 @@ function move(l, s) {
   if (s !== 6) l.won = ''
   if (s === 6) l.due = ''
   l.stage = s
-  if (l.owner < 0 && role === 0 && (s || l.verified)) l.owner = 0
+  if (l.owner < 0 && role === 0 && (s || l.verified)) l.owner = profileId
 }
 function detail(id, destination) {
   let fresh = id < 0,
@@ -4455,10 +4689,10 @@ function callForm(id) {
         return error('Open account details and verify a contact first.')
       if (role === 1 && l.owner < 0)
         return error('Assign an employee in account details first.')
-      if (l.owner < 0 && connectedOut(out)) l.owner = 0
+      if (l.owner < 0 && connectedOut(out)) l.owner = profileId
       l.due = d.due
       move(l, s)
-      db.logs.push({ ...d, out, id, rep: l.owner < 0 ? 0 : l.owner })
+      db.logs.push({ ...d, out, id, rep: l.owner < 0 ? profileId : l.owner })
       commit('Call saved')
       if (out === 4 && s === 3) offerMeeting(id)
     },
@@ -4684,7 +4918,7 @@ function monthlyTable(ls, c) {
         )
       return tr(
         linkTo(avatar(i), 'repFilter(' + i + ')'),
-        depts[Math.floor(i / 3)],
+        depts[teamOf(i)],
         x.length,
         pct(connected(x), x.length),
         booked(x),
@@ -4825,7 +5059,7 @@ function todayPage() {
           ? 'afternoon'
           : 'evening') +
       ', ' +
-      people[0].split(' ')[0]
+      people[profileId].split(' ')[0]
   let content =
     list
       .map(
@@ -4983,7 +5217,7 @@ function teamDirectory() {
           calls = c.filter((x) => x.rep === i).length
         return panel(
           avatar(i),
-          `<p>${depts[Math.floor(i / 3)]} · ${ls.length} accounts</p><div class="line">Calls today · ${calls} / ${target()}${meter(calls, target())}</div><h3>${money(sum(ls.filter(active)))} open</h3><div class="row line">${btn('Performance', 'repFilter(' + i + ')')}${action('calendar-days', 'Calendar', 'who=' + i + ';mode="week";navigate(3)')}</div>`,
+          `<p>${depts[teamOf(i)]} · ${roster()[1][teamOf(i)]} · ${ls.length} accounts</p><div class="line">Calls today · ${calls} / ${target()}${meter(calls, target())}</div><h3>${money(sum(ls.filter(active)))} open</h3><div class="row line">${btn('Performance', 'repFilter(' + i + ')')}${action('calendar-days', 'Calendar', 'who=' + i + ';mode="week";navigate(3)')}</div>`,
         )
       })
       .join('') +
@@ -4992,8 +5226,20 @@ function teamDirectory() {
 }
 function attendance() {
   let status = ['Present', 'Late', 'Absent', 'Signed out'],
-    signins = ['09:10', '09:45', '10:48', '—', '09:55', '09:30'],
-    a = db.attendance?.day === today() ? db.attendance.data : [0, 0, 1, 2, 0, 3]
+    signins = [
+      '09:10',
+      '09:45',
+      '10:48',
+      '—',
+      '09:55',
+      '09:30',
+      '09:18',
+      '10:22',
+      '09:34',
+      '09:42',
+    ],
+    a =
+      db.attendance?.day === today() ? db.attendance.data : [...baseAttendance]
   return (
     heading('Attendance', 'Sample roster · ' + dayOf(today()), scope()) +
     kpis(
@@ -5009,7 +5255,7 @@ function attendance() {
           .map((i) =>
             tr(
               avatar(i),
-              depts[Math.floor(i / 3)],
+              depts[teamOf(i)],
               signins[i],
               role === 1
                 ? select(
@@ -5028,7 +5274,7 @@ function attendance() {
 }
 function updateStatus(i, v) {
   if (db.attendance?.day !== today())
-    db.attendance = { day: today(), data: [0, 0, 1, 2, 0, 3] }
+    db.attendance = { day: today(), data: [...baseAttendance] }
   db.attendance.data[i] = v
   commit('Attendance updated')
 }
@@ -5102,7 +5348,7 @@ function departments(ls, c) {
   if (!role || who >= 0) return ''
   const rows = depts
     .map((name, i) => {
-      const reps = names().filter((n) => Math.floor(n / 3) === i)
+      const reps = names().filter((n) => teamOf(n) === i)
       if (!reps.length) return ''
       const leads = ls.filter((l) => reps.includes(l.owner)),
         calls = c.filter((x) => reps.includes(x.rep))
@@ -5197,9 +5443,9 @@ const zone = () => Intl.DateTimeFormat().resolvedOptions().timeZone
 const eventTypes = ['Meeting', 'Demo', 'Time block']
 const eventColor = ['#e89561', '#53b9a0', '#9ab3ea']
 const eventIcon = ['video', 'presentation', 'lock']
-function seedMeetings(list) {
-  let events = []
-  for (let i = 0; i < 6; i++) {
+function seedMeetings(list, first = 0, events = []) {
+  let nextId = Math.max(0, ...events.map((e) => e.id)) + 1
+  for (let i = first; i < people.length; i++) {
     const mine = list.filter((l) => l.owner === i)
     const add = (type, title, d, start, duration, lead = -1) => {
       let date = shift(today(), d)
@@ -5214,7 +5460,7 @@ function seedMeetings(list) {
       )
         return
       events.push({
-        id: events.length + 1,
+        id: nextId++,
         rep: i,
         lead,
         type,
@@ -5480,13 +5726,13 @@ function eventForm(
   openForm(
     old ? 'Edit booking' : type === 2 ? 'Block time' : 'New meeting',
     `
- <div class="grid">${pick('type', 'Booking type', eventTypes, e.type)}${role ? pick('rep', 'Employee', people, e.rep) : '<label>Employee<input disabled value="' + people[0] + '"></label>'}</div>
+ <div class="grid">${pick('type', 'Booking type', eventTypes, e.type)}${role ? pick('rep', 'Employee', people, e.rep) : '<label>Employee<input disabled value="' + people[profileId] + '"></label>'}</div>
  ${field('title', 'Title', e.title, 'text', 'required maxlength="95" placeholder="e.g. Placement team review"')}
  ${field('date', 'Date · ' + zone(), e.date, 'date', 'required min="2000-01-01" max="2099-12-31"')}
  <div class="grid">${field('start', 'Start', e.start, 'time', 'required')}${field('end', 'End', e.end, 'time', 'required')}</div>
  <div id="availability" aria-live="polite"></div>
  <div id="meetingOnly"><label>Linked lead<select name="lead"><option value="-1">No linked lead</option>${db.list
-   .filter((l) => role || l.owner === 0 || l.owner < 0)
+   .filter((l) => role || l.owner === profileId || l.owner < 0)
    .map(
      (l) =>
        `<option value="${l.id}" ${l.id === e.lead ? 'selected' : ''}>${esc(l.name)}</option>`,
@@ -5500,7 +5746,7 @@ function eventForm(
       let value = {
         ...d,
         title: d.title.trim(),
-        rep: +(d.rep || 0),
+        rep: +(d.rep ?? profileId),
         lead: +d.lead,
         type: +d.type,
         id: old ? id : Math.max(0, ...db.events.map((x) => x.id)) + 1,
@@ -5543,7 +5789,7 @@ function eventForm(
       chooseDate(value.date)
       if (role) {
         who = value.rep
-        if (dept !== Math.floor(who / 3)) dept = -1
+        if (dept !== teamOf(who)) dept = -1
       }
       if (page !== 3) mode = 'week'
       page = 3
@@ -5561,7 +5807,7 @@ function eventForm(
     f = form.elements
   function check() {
     let d = Object.fromEntries(new FormData(form)),
-      r = +(d.rep || 0)
+      r = +(d.rep ?? profileId)
     $('meetingOnly').hidden = d.type === '2'
     f.url.disabled = d.type === '2'
     form.querySelector('button.primary').textContent = old
@@ -6073,7 +6319,7 @@ function chooseFilters() {
     (d) => {
       dept = Number(d.department ?? -1)
       who = Number(d.employee ?? -1)
-      if (dept >= 0 && who >= 0 && Math.floor(who / 3) !== dept)
+      if (dept >= 0 && who >= 0 && teamOf(who) !== dept)
         return error('Choose an employee in the selected department.')
       region = d.region
       channel = d.channel
@@ -6089,7 +6335,7 @@ function chooseFilters() {
         o.hidden =
           o.value >= 0 &&
           f.department.value >= 0 &&
-          Math.floor(o.value / 3) != f.department.value
+          teamOf(o.value) != f.department.value
       if (f.employee.selectedOptions[0].hidden) f.employee.value = -1
     }
     f.department.onchange = update
@@ -6236,10 +6482,7 @@ function boot(preview = false) {
 }
 const mark = () =>
   '<svg viewBox="0 0 32 30" width="24" height="23" aria-hidden="true"><path fill="currentColor" d="M0 27 12 3h7L7 27zM15 17l4-8 11 18h-8l-3-6-3 6h-6z"/></svg>'
-const profileName = () =>
-  [people[0], h ? 'Rohan Sen' : 'Arjun Rao', h ? 'Nisha Das' : 'Ananya Roy'][
-    role
-  ]
+const profileName = () => roster()[role][profileId]
 const initials = (name) =>
   name
     .trim()
@@ -6400,7 +6643,7 @@ function motionEnd(old) {
 window.addEventListener('resize', () => positionSlider())
 document.fonts.ready.then(() => positionSlider())
 // Add earlier demo wins for the twelve-month comparison without modifying saved accounts.
-function extendHistory(list) {
+function extendHistory(list, from = 0, to = people.length) {
   const roots = h
     ? [
         'Vector',
@@ -6431,8 +6674,30 @@ function extendHistory(list) {
         'Evergreen',
       ]
   const types = h
-    ? ['Design', 'Digital', 'Systems', 'Studio', 'Technologies', 'Analytics']
-    : ['College', 'University', 'Academy', 'Institute', 'School', 'Polytechnic']
+    ? [
+        'Design',
+        'Digital',
+        'Systems',
+        'Studio',
+        'Technologies',
+        'Analytics',
+        'Networks',
+        'Cloud',
+        'Ventures',
+        'Data',
+      ]
+    : [
+        'College',
+        'University',
+        'Academy',
+        'Institute',
+        'School',
+        'Polytechnic',
+        'Centre',
+        'School of Studies',
+        'Graduate College',
+        'Institute of Technology',
+      ]
   const partners = h
     ? ['Co', 'Labs', 'Group', 'HQ', 'Works', 'One']
     : [
@@ -6443,7 +6708,7 @@ function extendHistory(list) {
         'of Law',
         'of Design',
       ]
-  for (let i = 0; i < 6; i++) {
+  for (let i = from; i < to; i++) {
     const record = list.find((x) => x.owner === i && x.stage === 6)
     if (!record) continue
     let n = 0
@@ -6659,7 +6924,7 @@ function team() {
             { i, v, pipeline, calls, wins },
             j,
           ) => `<div class="leaderRow"><span class="number">${j ? j + 1 : svg('trophy', 14)}</span>
- <button class="plain whoName" onclick="repFilter(${i})"><span class="avatar">${initials(people[i])}</span><span>${people[i]}<small>${depts[Math.floor(i / 3)]}</small></span></button>
+ <button class="plain whoName" onclick="repFilter(${i})"><span class="avatar">${initials(people[i])}</span><span>${people[i]}<small>${depts[teamOf(i)]}</small></span></button>
  <div class="achieved">${meter(v, Math.max(goal * 1.2, ...items.map((x) => x.v)))}<i style="left:${(100 * goal) / Math.max(goal * 1.2, ...items.map((x) => x.v))}%"></i><small>${pct(v, goal)} of target</small></div>
  <div><small>Booked</small>${money(v)}</div><div><small>Open pipeline</small>${short(pipeline)}</div><div><small>Wins</small>${wins}</div><div><small>Calls today</small>${calls} / ${target()}</div></div>`,
         )

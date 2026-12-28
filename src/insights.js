@@ -305,7 +305,7 @@ function chooseFilters() {
     (d) => {
       dept = Number(d.department ?? -1)
       who = Number(d.employee ?? -1)
-      if (dept >= 0 && who >= 0 && Math.floor(who / 3) !== dept)
+      if (dept >= 0 && who >= 0 && teamOf(who) !== dept)
         return error('Choose an employee in the selected department.')
       region = d.region
       channel = d.channel
@@ -321,7 +321,7 @@ function chooseFilters() {
         o.hidden =
           o.value >= 0 &&
           f.department.value >= 0 &&
-          Math.floor(o.value / 3) != f.department.value
+          teamOf(o.value) != f.department.value
       if (f.employee.selectedOptions[0].hidden) f.employee.value = -1
     }
     f.department.onchange = update

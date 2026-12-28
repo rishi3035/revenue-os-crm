@@ -34,7 +34,7 @@ function move(l, s) {
   if (s !== 6) l.won = ''
   if (s === 6) l.due = ''
   l.stage = s
-  if (l.owner < 0 && role === 0 && (s || l.verified)) l.owner = 0
+  if (l.owner < 0 && role === 0 && (s || l.verified)) l.owner = profileId
 }
 function detail(id, destination) {
   let fresh = id < 0,
@@ -155,10 +155,10 @@ function callForm(id) {
         return error('Open account details and verify a contact first.')
       if (role === 1 && l.owner < 0)
         return error('Assign an employee in account details first.')
-      if (l.owner < 0 && connectedOut(out)) l.owner = 0
+      if (l.owner < 0 && connectedOut(out)) l.owner = profileId
       l.due = d.due
       move(l, s)
-      db.logs.push({ ...d, out, id, rep: l.owner < 0 ? 0 : l.owner })
+      db.logs.push({ ...d, out, id, rep: l.owner < 0 ? profileId : l.owner })
       commit('Call saved')
       if (out === 4 && s === 3) offerMeeting(id)
     },

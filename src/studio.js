@@ -5,10 +5,7 @@ function boot(preview = false) {
 }
 const mark = () =>
   '<svg viewBox="0 0 32 30" width="24" height="23" aria-hidden="true"><path fill="currentColor" d="M0 27 12 3h7L7 27zM15 17l4-8 11 18h-8l-3-6-3 6h-6z"/></svg>'
-const profileName = () =>
-  [people[0], h ? 'Rohan Sen' : 'Arjun Rao', h ? 'Nisha Das' : 'Ananya Roy'][
-    role
-  ]
+const profileName = () => roster()[role][profileId]
 const initials = (name) =>
   name
     .trim()
@@ -169,7 +166,7 @@ function motionEnd(old) {
 window.addEventListener('resize', () => positionSlider())
 document.fonts.ready.then(() => positionSlider())
 // Add earlier demo wins for the twelve-month comparison without modifying saved accounts.
-function extendHistory(list) {
+function extendHistory(list, from = 0, to = people.length) {
   const roots = h
     ? [
         'Vector',
@@ -200,8 +197,30 @@ function extendHistory(list) {
         'Evergreen',
       ]
   const types = h
-    ? ['Design', 'Digital', 'Systems', 'Studio', 'Technologies', 'Analytics']
-    : ['College', 'University', 'Academy', 'Institute', 'School', 'Polytechnic']
+    ? [
+        'Design',
+        'Digital',
+        'Systems',
+        'Studio',
+        'Technologies',
+        'Analytics',
+        'Networks',
+        'Cloud',
+        'Ventures',
+        'Data',
+      ]
+    : [
+        'College',
+        'University',
+        'Academy',
+        'Institute',
+        'School',
+        'Polytechnic',
+        'Centre',
+        'School of Studies',
+        'Graduate College',
+        'Institute of Technology',
+      ]
   const partners = h
     ? ['Co', 'Labs', 'Group', 'HQ', 'Works', 'One']
     : [
@@ -212,7 +231,7 @@ function extendHistory(list) {
         'of Law',
         'of Design',
       ]
-  for (let i = 0; i < 6; i++) {
+  for (let i = from; i < to; i++) {
     const record = list.find((x) => x.owner === i && x.stage === 6)
     if (!record) continue
     let n = 0
@@ -428,7 +447,7 @@ function team() {
             { i, v, pipeline, calls, wins },
             j,
           ) => `<div class="leaderRow"><span class="number">${j ? j + 1 : svg('trophy', 14)}</span>
- <button class="plain whoName" onclick="repFilter(${i})"><span class="avatar">${initials(people[i])}</span><span>${people[i]}<small>${depts[Math.floor(i / 3)]}</small></span></button>
+ <button class="plain whoName" onclick="repFilter(${i})"><span class="avatar">${initials(people[i])}</span><span>${people[i]}<small>${depts[teamOf(i)]}</small></span></button>
  <div class="achieved">${meter(v, Math.max(goal * 1.2, ...items.map((x) => x.v)))}<i style="left:${(100 * goal) / Math.max(goal * 1.2, ...items.map((x) => x.v))}%"></i><small>${pct(v, goal)} of target</small></div>
  <div><small>Booked</small>${money(v)}</div><div><small>Open pipeline</small>${short(pipeline)}</div><div><small>Wins</small>${wins}</div><div><small>Calls today</small>${calls} / ${target()}</div></div>`,
         )

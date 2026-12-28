@@ -16,9 +16,9 @@ const zone = () => Intl.DateTimeFormat().resolvedOptions().timeZone
 const eventTypes = ['Meeting', 'Demo', 'Time block']
 const eventColor = ['#e89561', '#53b9a0', '#9ab3ea']
 const eventIcon = ['video', 'presentation', 'lock']
-function seedMeetings(list) {
-  let events = []
-  for (let i = 0; i < 6; i++) {
+function seedMeetings(list, first = 0, events = []) {
+  let nextId = Math.max(0, ...events.map((e) => e.id)) + 1
+  for (let i = first; i < people.length; i++) {
     const mine = list.filter((l) => l.owner === i)
     const add = (type, title, d, start, duration, lead = -1) => {
       let date = shift(today(), d)
@@ -33,7 +33,7 @@ function seedMeetings(list) {
       )
         return
       events.push({
-        id: events.length + 1,
+        id: nextId++,
         rep: i,
         lead,
         type,
@@ -299,13 +299,13 @@ function eventForm(
   openForm(
     old ? 'Edit booking' : type === 2 ? 'Block time' : 'New meeting',
     `
- <div class="grid">${pick('type', 'Booking type', eventTypes, e.type)}${role ? pick('rep', 'Employee', people, e.rep) : '<label>Employee<input disabled value="' + people[0] + '"></label>'}</div>
+ <div class="grid">${pick('type', 'Booking type', eventTypes, e.type)}${role ? pick('rep', 'Employee', people, e.rep) : '<label>Employee<input disabled value="' + people[profileId] + '"></label>'}</div>
  ${field('title', 'Title', e.title, 'text', 'required maxlength="95" placeholder="e.g. Placement team review"')}
  ${field('date', 'Date · ' + zone(), e.date, 'date', 'required min="2000-01-01" max="2099-12-31"')}
  <div class="grid">${field('start', 'Start', e.start, 'time', 'required')}${field('end', 'End', e.end, 'time', 'required')}</div>
  <div id="availability" aria-live="polite"></div>
  <div id="meetingOnly"><label>Linked lead<select name="lead"><option value="-1">No linked lead</option>${db.list
-   .filter((l) => role || l.owner === 0 || l.owner < 0)
+   .filter((l) => role || l.owner === profileId || l.owner < 0)
    .map(
      (l) =>
        `<option value="${l.id}" ${l.id === e.lead ? 'selected' : ''}>${esc(l.name)}</option>`,
@@ -319,7 +319,7 @@ function eventForm(
       let value = {
         ...d,
         title: d.title.trim(),
-        rep: +(d.rep || 0),
+        rep: +(d.rep ?? profileId),
         lead: +d.lead,
         type: +d.type,
         id: old ? id : Math.max(0, ...db.events.map((x) => x.id)) + 1,
@@ -362,7 +362,7 @@ function eventForm(
       chooseDate(value.date)
       if (role) {
         who = value.rep
-        if (dept !== Math.floor(who / 3)) dept = -1
+        if (dept !== teamOf(who)) dept = -1
       }
       if (page !== 3) mode = 'week'
       page = 3
@@ -380,7 +380,7 @@ function eventForm(
     f = form.elements
   function check() {
     let d = Object.fromEntries(new FormData(form)),
-      r = +(d.rep || 0)
+      r = +(d.rep ?? profileId)
     $('meetingOnly').hidden = d.type === '2'
     f.url.disabled = d.type === '2'
     form.querySelector('button.primary').textContent = old

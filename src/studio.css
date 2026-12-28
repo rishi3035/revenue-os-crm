@@ -1943,3 +1943,129 @@ tr:nth-child(3n) .avatar,
     width: 100%;
   }
 }
+.entry.profilePicker {
+  margin: clamp(22px, 5vh, 70px) auto 0;
+  max-width: 1040px;
+}
+.profilePicker h1 {
+  font-size: clamp(30px, 3vw, 43px);
+}
+.roles.roster {
+  max-width: none;
+  display: grid;
+  grid-template-columns: 1.85fr 1fr;
+  gap: 16px;
+  margin: 26px auto 14px;
+}
+.roster .box {
+  padding: 17px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.roster .staff {
+  grid-row: span 2;
+}
+.roster h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 3px 5px;
+  font-size: 17px;
+}
+.roster h2 svg {
+  color: var(--a);
+}
+.roster h2 small {
+  margin-left: auto;
+  background: var(--rail);
+  border-radius: 20px;
+  min-width: 26px;
+  padding: 3px 7px;
+}
+.rosterColumns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  flex: 1;
+}
+.rosterColumns > div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.roles.roster button {
+  flex: 1;
+  justify-content: start;
+  border-radius: 13px;
+  gap: 10px;
+  margin: 0;
+  padding: 11px 13px;
+  background: var(--elevated);
+  backdrop-filter: none;
+  min-height: 65px;
+  box-shadow: none;
+}
+.roster .avatar {
+  width: 36px;
+  height: 36px;
+  margin: 0;
+}
+.roster button:hover {
+  background: var(--p);
+  transform: translateY(-2px);
+}
+.roster button svg {
+  margin-left: auto;
+  color: var(--text);
+}
+.roster button small {
+  display: block;
+  font-size: 12px;
+}
+.roster button strong {
+  font-size: 15px;
+}
+@media (max-width: 840px) {
+  .roles.roster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+  .roster .staff {
+    grid-row: 2;
+    grid-column: span 2;
+  }
+  .roster .box {
+    padding: 12px;
+  }
+  .roles.roster button {
+    padding: 9px;
+  }
+}
+@media (max-width: 540px) {
+  .roles.roster {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .roster .staff {
+    order: 3;
+  }
+  .rosterColumns {
+    grid-template-columns: 1fr;
+  }
+  .roster .box {
+    gap: 6px;
+  }
+  .roles.roster button {
+    padding: 7px 12px;
+    min-height: 54px;
+  }
+  .profilePicker .label {
+    display: none;
+  }
+  .profilePicker .roles {
+    margin: 15px auto;
+  }
+}

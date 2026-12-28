@@ -6,9 +6,13 @@ Open docs/index.html to choose a workspace, or open docs/Dashboard.html to jump 
 
 ![CampusOS executive dashboard with weekly bookings and monthly goal progress](Dashboard.png)
 
-## Try the three profiles
+## Try the 14 profiles in each workspace
 
 Choose CampusOS or HMW, then choose a demo profile. Use the top-right profile menu to change roles. The two products have separate sample accounts and calendars. Use fictional data only.
+
+Each product has its own ten sales employees, two team leads and two executives. Choose any of the 14 names. Each lead opens with their five-person team selected and can switch to all departments. Both executives see the full product. Employees see their own calls and bookings, assigned accounts and the shared open pool. Demo profiles simulate these views locally.
+
+![CampusOS demo profiles](Profiles.png)
 
 - Employee opens Today. Log calls, set reminders, select a pipeline card to verify a contact, or drag the card to request a stage change. A demo outcome offers a slot on the calendar.
 - Team lead opens Overview. Review activity, compare call targets, and open an employee’s calendar. Meetings → Team day shows availability across staff. Use Accounts to assign selected open leads.
@@ -39,6 +43,7 @@ The reference-inspired visual theme uses a warm office backdrop, a stretching to
 Start the local server on port 4173 as described above. With Python Playwright and Chromium installed at `/usr/bin/chromium`, run these from the repository root.
 
 ```sh
+python3 tests/roster.py
 python3 tests/dashboard.py
 python3 tests/meetings.py
 python3 tests/reports.py

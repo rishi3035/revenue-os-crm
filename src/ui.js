@@ -113,7 +113,7 @@ const scope = () =>
         "dept=+this.value;who=-1;region=channel='';logPage=0;draw()",
         'All departments',
       ) +
-      `<select aria-label="Employee" onchange="who=+this.value;logPage=0;region=channel='';draw()"><option value="-1">All employees</option>${people.map((x, i) => (dept < 0 || Math.floor(i / 3) === dept ? `<option value="${i}" ${i === who ? 'selected' : ''}>${x}</option>` : '')).join('')}</select>`
+      `<select aria-label="Employee" onchange="who=+this.value;logPage=0;region=channel='';draw()"><option value="-1">All employees</option>${people.map((x, i) => (dept < 0 || teamOf(i) === dept ? `<option value="${i}" ${i === who ? 'selected' : ''}>${x}</option>` : '')).join('')}</select>`
 const geography = () =>
   values(
     h ? 'All segments' : 'All states',
@@ -136,14 +136,14 @@ const monthSelector = () =>
     month,
     'month=+this.value;logPage=0;draw()',
   )
-const localRole = () => (role ? roles[role] : people[0])
+const localRole = () => (role ? roles[role] : people[profileId])
 function login(p = -1) {
   h = p
   db = null
   document.body.className = 'access dark'
   product = h ? 'HMW' : 'CampusOS'
   $('root').innerHTML =
-    `<header><span class="brandMark">${mark()}</span>${brand}${demo}</header><main class="entry"><div class="label">AIVI Sales CRM</div>${p < 0 ? `<h1>Choose your workspace</h1><p>Select the product you work with to continue.</p><div class="grid choices">${['CampusOS', 'HMW'].map((x, i) => `<button class="choice" onclick="login(${i})">${art(i)}<section><span class="arrow">${svg('arrow-up-right', 20)}</span><strong>${x}</strong><p>${i ? 'HackMyWebsite · Startups & agencies' : 'Higher education · Colleges & universities'}</p></section></button>`).join('')}</div><small>Each workspace has its own leads, team, calendar and reports.</small>` : `<h1>Sign in to ${product}</h1><p>Choose a demo profile to explore this workspace.</p><div class="roles">${roles.map((x, i) => btn('<span class="roleIcon">' + svg(['phone-call', 'users', 'chart-no-axes-combined'][i], 23) + '</span><div><strong>' + x + '</strong><p>' + ['Work leads, log calls and join meetings', 'Monitor daily progress and manage team calendars', 'Review revenue by month, department and employee'][i] + '</p></div><span class="push">' + svg('arrow-right', 19) + '</span>', 'enter(' + i + ')')).join('')}</div>${action('arrow-left', 'Change workspace', 'login()', 'ghost')}`}</main>`
+    `<header><span class="brandMark">${mark()}</span>${brand}${demo}</header><main class="entry ${p >= 0 ? 'profilePicker' : ''}"><div class="label">AIVI Sales CRM</div>${p < 0 ? `<h1>Choose your workspace</h1><p>Select the product you work with to continue.</p><div class="grid choices">${['CampusOS', 'HMW'].map((x, i) => `<button class="choice" onclick="login(${i})">${art(i)}<section><span class="arrow">${svg('arrow-up-right', 20)}</span><strong>${x}</strong><p>${i ? 'HackMyWebsite · Startups & agencies' : 'Higher education · Colleges & universities'}</p></section></button>`).join('')}</div><small>Each workspace has its own leads, team, calendar and reports.</small>` : selectProfile()}</main>`
 }
 function commit(message = 'Changes saved') {
   const saved = save()
@@ -245,3 +245,26 @@ document.addEventListener('keydown', (e) => {
     searchAll()
   }
 })
+
+function selectProfile() {
+  const users = roster()
+  const card = (r, i) => {
+    const name = users[r][i]
+    const sub =
+      r === 0
+        ? depts[teamOf(i)]
+        : r === 1
+          ? depts[i] + ' · 5 employees'
+          : ['Revenue director', 'Head of sales'][i]
+    return `<button type="button" data-role="${r}" data-person="${i}" onclick="enter(${r},${i})"><span class="avatar" style="background:${['#f1d6c4', '#d3e2f4', '#d4e9de', '#f5e6bf', '#e6daf6'][(i + r * 2) % 5]}">${initials(name)}</span><span><strong>${name}</strong><small>${sub}</small></span>${svg('chevron-right', 15)}</button>`
+  }
+  const head = (r, label) =>
+    `<h2>${svg(['phone-call', 'users', 'chart-no-axes-combined'][r], 18)}${label}<small>${users[r].length}</small></h2>`
+  return `<h1>Sign in to ${product}</h1><p>Choose a demo profile to explore the workspace.</p>
+  <div class="roles roster">
+    <section class="box staff">${head(0, 'Employees')}
+    <div class="rosterColumns">${depts.map((_, d) => '<div>' + users[0].map((n, i) => (teamOf(i) === d ? card(0, i) : '')).join('') + '</div>').join('')}</div></section>
+    <section class="box">${head(1, 'Team leads')}${card(1, 0)}${card(1, 1)}</section>
+    <section class="box">${head(2, 'Executives')}${card(2, 0)}${card(2, 1)}</section>
+  </div>${action('arrow-left', 'Change workspace', 'login()', 'ghost')}`
+}
