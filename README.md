@@ -2,47 +2,53 @@
 
 [Open the CRM](https://rishi3035.github.io/revenue-os-crm/) · [Executive dashboard](https://rishi3035.github.io/revenue-os-crm/Dashboard.html)
 
-Open docs/index.html to choose a workspace, or open docs/Dashboard.html to jump directly to the CampusOS executive demo. It includes the UI, font, icons and data generator. To use an HTTP origin with consistent browser storage, run `python3 -m http.server 4173 --directory docs` and visit http://localhost:4173.
+Choose CampusOS or HMW and a demo profile. Each workspace has ten employees, two team leads and two executives. Use the profile menu to switch people. The two products keep separate sales records, calendars, attendance and payslip drafts.
 
-![CampusOS executive dashboard with weekly bookings and monthly goal progress](Dashboard.png)
+**Use fictional data only.** This is a public front-end demo. The profile picker simulates roles and provides no access control. Changes are stored in this browser on the current site. No information is sent to a production CRM, payment provider or payroll system.
 
-## Try the 14 profiles in each workspace
+![CampusOS executive dashboard with daily bookings and monthly progress](Dashboard.png)
 
-Choose CampusOS or HMW, then choose a demo profile. Use the top-right profile menu to change roles. The two products have separate sample accounts and calendars. Use fictional data only.
+## Attendance and pay
 
-Each product has its own ten sales employees, two team leads and two executives. Choose any of the 14 names. Each lead opens with their five-person team selected and can switch to all departments. Both executives see the full product. Employees see their own calls and bookings, assigned accounts and the shared open pool. Demo profiles simulate these views locally.
+1. Enter as an employee or team lead. Your first visit each day records the local check-in time. Use **Attendance → Check out** at the end of the shift. Switching profiles and signing out leave attendance unchanged. A second visit preserves the original check-in and an existing check-out.
+2. Open Attendance to see the daily register, month totals and individual history. Hours count completed shifts. Earlier weekdays contain sample shifts. A missing check-in stays unmarked until a manager records a status. Team leads see themselves and their five employees. They can correct their employees’ records. Executives can correct all twelve records in the workspace.
+3. As an executive, open **Attendance → Payroll & targets**. Select a month, department or person. Employee progress uses individual booked revenue. Lead progress uses the total for their five employees. Department and company totals count each sale once.
+4. Select **Payslip** to review a sample monthly salary in INR. Enter any incentive and deduction, save the draft or use **Print / Save PDF**. Estimated pay equals salary plus incentive minus deductions. Attendance and targets inform the review. No automatic proration, tax rules, incentive policy or actual payments are applied.
+
+![Executive monthly payroll review and staff targets](Payroll.png)
+
+## Work a lead
 
 ![CampusOS demo profiles](Profiles.png)
 
-- Employee opens Today. Log calls, set reminders, select a pipeline card to verify a contact, or drag the card to request a stage change. A demo outcome offers a slot on the calendar.
-- Team lead opens Overview. Review activity, compare call targets, and open an employee’s calendar. Meetings → Team day shows availability across staff. Use Accounts to assign selected open leads.
-- Executive opens the last completed month. Select a department, employee or month. Select the revenue figure to see the underlying accounts. Live pipeline values describe current records.
+Employees open Today with their callback queue. Team leads open Overview with their department selected and can switch to all departments. Executives open Overview with the previous full month in Monthly target. All three roles can move leads from Pipeline using drag and drop or Move. A move opens a form for review before saving.
 
-## Meetings
+Colleges in CampusOS and Companies in HMW are directories. A stage describes where one record is in the sales process. New leads start in the open pool. Verify a contact by phone or LinkedIn to advance. Team leads and executives can assign records individually or in bulk.
 
-Select a slot or use New meeting or Block time. A booking belongs to one employee. Another booking for that employee cannot overlap it. Times use the browser’s time zone. Enter an HTTPS invitation link for one-click joining in a new tab. Without one, Join demo opens a local note-taking room. The calendar file downloads a single booking as an ICS file with UTC times and its invitation link, excluding meeting notes. Removing a booking does not change the linked lead's stage.
+**CampusOS** uses Not interested → Start → Follow-up call → Email sent → Confirm demo time → Demo scheduled → MOU sent → MOU signed → Warm lead → Pilot → Paid → Closed. Drag left from Start to park a college. Paid and Closed count as won, with the booking date preserved when moving between them. Legacy Pilot live bookings keep their original dates in Closed. The new Pilot stage is still open.
 
-## Scope
+**HMW** places Not interested to the left of Start and keeps its scan, score, follow-up, trial, proposal and Closed won stages.
 
-This is a local interactive prototype. Profiles simulate roles. The app uses browser storage, with an in-memory fallback. There is no live authentication, shared database, email, dialer, conferencing service, calendar sync or production CRM connection. Changes are local to this browser and origin. Settings → Reset demo replaces local sample records for the selected workspace.
+## Call log and calendar
 
-Revenue uses plan value of deals currently won by close month and current owner. It does not track payments. Editing a plan or reopening a deal can change historical totals. Targets are illustrative and editable in Settings. The reporting month governs booked revenue and monthly calls. Live pipeline, today's queue and bookings keep their own dates. Location and partner filters scope account figures. Call and goal figures use the selected employees.
+Employees and team leads can choose **Log call** from Overview, Today or the lead. Enter the contact, time, outcome, discussion, next action and callback. The outcome suggests a stage, which can be changed before saving. A call older than the latest recorded conversation adds to history without replacing the current stage or reminder. Select a note to open the thread. Call log supports search and date, employee and result filters.
 
-## Rebuild
+A booked demo offers a calendar slot. In Meetings use the top date button to jump to a day. Select a free slot, New meeting or Block time. Bookings use the browser’s time zone and check for overlaps per employee. Enter an HTTPS invitation link for quick joining. Without one, Join demo opens a local note-taking room. Download a calendar file for an individual booking. Meeting notes are excluded from the file.
 
-Edit the files in src and run `python3 src/build.py` with Python 3.10 or later. The build writes index.html and Dashboard.html to the repository root and to docs/. Either location works for GitHub Pages. The font and icon licenses are included. The optional Playwright checks in tests use a local Chromium installation and the server above.
+## Read the dashboard
 
-## Reporting and motion
+The date filter controls the revenue chart, period totals, employee comparison and recent calls. Today and Yesterday compare two individual days. Longer ranges cover 7 days, 30 days, 13 weeks, 6 months or 12 months. Month-based ranges include the current partial month. The prior series shows the preceding period. Hover or use the arrow keys to inspect the chart. Select a point, plan or revenue figure for the underlying deals.
 
-Use Overview to compare the selected 30 days, 13 weeks or 12 months with the preceding period. The chart ends today for the current month, or on the last day of the selected month. A partial month on the 12-month view compares with a full month. The main figure covers the entire chart. The target card and monthly report use the selected month only. Hover over the curve or use arrow keys to inspect a period. Click a point or plan to see its deals. The bars on Monthly target show cumulative revenue every two days. Select Filters to narrow the data. Select an employee or department in a report to focus the dashboard.
+Monthly target has a separate month selector for the target and monthly reports. Revenue is the plan value of won deals grouped by booking date and current owner. Reopening a deal or editing a plan can change historical results. Location and partner filters narrow leads, bookings and related calls. Calendar and sales targets follow the selected staff. Attendance and payroll use their own filters. Settings lets managers change sample targets. Reset demo replaces local data including attendance and payslip drafts for the selected product.
 
-The reference-inspired visual theme uses a warm office backdrop, a stretching top navigation highlight and animated charts. The app respects the operating system's reduced motion setting. Use the sun or moon button to switch theme. The office photograph comes from https://images.unsplash.com/photo-1497366811353-6870744d04b2 under the Unsplash License. Outfit and Lucide licenses are embedded.
+## Rebuild and test
 
-## Browser checks
+Open `index.html` or run `python3 -m http.server 4173 --directory docs` and visit http://localhost:4173 for consistent browser storage. Edit the files in `src` and run `python3 src/build.py` with Python 3.10 or later. The build writes both entry points to the root and `docs/`. GitHub Pages serves the root of `main`.
 
-Start the local server on port 4173 as described above. With Python Playwright and Chromium installed at `/usr/bin/chromium`, run these from the repository root.
+The Playwright checks use isolated browser contexts, Python Playwright and Chromium at `/usr/bin/chromium`. Set `CRM_URL` to test another local port.
 
 ```sh
+python3 tests/workflows.py
 python3 tests/roster.py
 python3 tests/dashboard.py
 python3 tests/meetings.py
@@ -50,4 +56,4 @@ python3 tests/reports.py
 python3 tests/viewport.py
 ```
 
-The tests use new browser contexts with fictional records. They cover chart totals, filter and drilldown interactions, stage changes, calendar conflicts, downloads, local persistence and responsive layouts.
+The dark interface retains the animated navigation and charts and respects reduced motion preferences. The [office photograph](https://images.unsplash.com/photo-1497366811353-6870744d04b2) is used under the Unsplash License. Outfit and Lucide licenses are embedded.

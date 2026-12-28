@@ -96,6 +96,20 @@ const roster = () =>
         ['Arjun Rao', 'Priya Nair'],
         ['Ananya Roy', 'Rishabh Sen'],
       ]
+// Stage IDs are persisted in leads and call history. Display order is independent.
+const stageOrder = () =>
+  h ? [7, 0, 1, 2, 3, 4, 5, 6] : [7, 0, 1, 2, 8, 3, 5, 9, 4, 10, 11, 6]
+const isWonStage = (s) => s === 6 || s === 11
+const isOpenStage = (s) => s !== 7 && !isWonStage(s)
+const closing = (l) => (h ? [4, 5] : [5, 9, 4, 10]).includes(l.stage)
+const directoryName = () => (h ? 'Companies' : 'Colleges')
+const stageMenu = (name, current, action = '', all = '') =>
+  `<select name="${name}" aria-label="${name === 'stage' ? 'Stage' : name}" onchange="${esc(action)}">${all ? '<option value="-1">' + all + '</option>' : ''}${stageOrder()
+    .map(
+      (i) =>
+        `<option value="${i}" ${current === i ? 'selected' : ''}>${stages[i]}</option>`,
+    )
+    .join('')}</select>`
 const baseAttendance = [0, 0, 1, 2, 0, 3, 0, 1, 0, 0]
 function seed(from = 0, list = [], logs = []) {
   const seedTime = now(),
@@ -231,7 +245,7 @@ function seed(from = 0, list = [], logs = []) {
         title: h ? 'Founder' : 'Placement head',
         verified: !!s,
         due:
-          s > 0 && s < 6
+          s > 0 && isOpenStage(s)
             ? day(
                 new Date(
                   Date.now() +
@@ -245,13 +259,26 @@ function seed(from = 0, list = [], logs = []) {
         added: shift(won || today(), -18 - i - j),
       })
     }
-    for (let j = 0; j < 11; j++) add([1, 2, 3, 4, 5, 1, 2, 1, 3, 7, 0][j], 0, j)
+    for (let j = 0; j < 11; j++)
+      add(
+        (h
+          ? [1, 2, 3, 4, 5, 1, 2, 1, 3, 7, 0]
+          : [1, 2, 3, 4, 5, 8, 9, 10, 1, 7, 0])[j],
+        0,
+        j,
+      )
+    // One assigned Start card per rep in addition to the shared pool.
+    add(0)
+    list.at(-1).owner = i
     for (let m = 0; m < 10; m++) {
       const wins =
         1 + ((i * 3 + m * 2 + Math.floor(m / 2)) % 4) + (m === 1 ? 1 : 0)
-      for (let j = 0; j < wins; j++) add(6, m, j)
+      for (let j = 0; j < wins; j++) {
+        add(6, m, j)
+        if (!h && !m && !j) list.at(-1).stage = 11
+      }
     }
-    for (let d = 0; d < 276; d++) {
+    for (let d = 0; d < 370; d++) {
       const count = d
         ? d % 7 === 6
           ? 0
@@ -279,12 +306,19 @@ function seed(from = 0, list = [], logs = []) {
     }
   }
   extendHistory(list, from)
-  return { list, logs, historyVersion: 1, rosterSize: people.length }
+  return {
+    list,
+    logs,
+    historyVersion: 1,
+    extendedCalls: true,
+    pipelineVersion: 2,
+    rosterSize: people.length,
+  }
 }
 function enter(r, id = 0) {
   profileId = id
   role = r
-  trendRange = 1
+  trendRange = 0
   directoryMode = 0
   teamMode = 0
   planFilter = -1
@@ -309,11 +343,15 @@ function enter(r, id = 0) {
         'Start',
         'Follow-up call',
         'Email sent',
-        'Scheduled demo',
+        'Demo scheduled',
         'Warm lead',
-        'MOU signing',
-        'Pilot live',
+        'MOU sent',
+        'Closed',
         'Not interested',
+        'Confirm demo time',
+        'MOU signed',
+        'Pilot',
+        'Paid',
       ]
   const firstVisit = !memory[h]
   db = memory[h] || loadWorkspace()
@@ -322,8 +360,8 @@ function enter(r, id = 0) {
   mode = role ? 'team' : 'week'
   resetFilters()
   if (role === 1) dept = profileId
-  if (db.dark === undefined) db.dark = true
-  if(firstVisit) save()
+  enterAttendance()
+  if (firstVisit) save()
   navigate(r === 0 ? 4 : 0)
 }
 function navigate(i) {
@@ -332,6 +370,7 @@ function navigate(i) {
     queueTab = 0
   }
   logPage = 0
+  callFilter = 0
   page = i
   if (page === 5) planFilter = -1
   if (page === 1) boardMode = 0
@@ -352,7 +391,7 @@ const inScope = (i) =>
       (l) => inScope(l.owner) || (l.owner === -1 && who < 0 && dept < 0),
     ),
   sum = (ls) => ls.reduce((a, l) => a + plans[l.plan], 0),
-  late = (l) => l.due && l.due < now() && l.stage < 6,
+  late = (l) => l.due && l.due < now() && active(l),
   avatar = (i) =>
     '<span class="avatar">' +
     people[i]
@@ -383,6 +422,20 @@ function loadWorkspace() {
     const raw =
       localStorage.getItem(dataKey()) || localStorage.getItem('aiviDemo5' + h)
     data = raw ? JSON.parse(raw) : seed()
+    if (data.samples) {
+      for (const [date, rows] of Object.entries(data.samples)) {
+        for (let i = 0; i < rows.length; i += 4) {
+          data.logs.push({
+            id: rows[i],
+            rep: rows[i + 1],
+            time: date + 'T' + hhmm(rows[i + 2]),
+            out: rows[i + 3],
+            note: 'Sample outreach',
+          })
+        }
+      }
+      delete data.samples
+    }
     if (data.compact) {
       data.logs = data.logs.map((a) =>
         Array.isArray(a)
@@ -417,6 +470,46 @@ function loadWorkspace() {
       )
     data.rosterSize = people.length
   }
+  if (!data.extendedCalls) {
+    // Backfill only older sample dates from six- and ten-rep demo versions.
+    const first = data.logs.reduce(
+      (d, c) =>
+        c.note === 'Sample outreach' && c.time.slice(0, 10) < d
+          ? c.time.slice(0, 10)
+          : d,
+      today(),
+    )
+    if (
+      first > shift(today(), -369) &&
+      data.logs.some((c) => c.note === 'Sample outreach')
+    ) {
+      const ids = people.map((_, i) =>
+        data.list.filter((l) => l.owner === i).slice(0, 9),
+      )
+      for (let d = 369; d >= 276; d--) {
+        const date = shift(today(), -d)
+        if (date >= first || d % 7 === 6) continue
+        ids.forEach((ls, i) => {
+          if (ls.length)
+            for (let k = 0; k < 13 + ((i * 7 + d * 17) % 38); k++)
+              data.logs.push({
+                id: ls[k % ls.length].id,
+                rep: i,
+                time: date + 'T' + hhmm(540 + k * 9),
+                out: k % 19 === 0 ? 4 : k % 3 === 0 ? 0 : 2,
+                note: 'Sample outreach',
+              })
+        })
+      }
+    }
+    data.extendedCalls = true
+  }
+  if (!data.pipelineVersion) {
+    // Legacy Pilot live was already booked. Preserve its date without asserting payment.
+    if (!h) for (const l of data.list) if (l.stage === 6) l.legacyPilot = true
+    data.pipelineVersion = 2
+  }
+  delete data.dark
   if (!data.events) data.events = seedMeetings(data.list)
   return data
 }
@@ -424,14 +517,12 @@ const memory = {}
 function save() {
   memory[h] = db
   try {
-    const compact = {
-      ...db,
-      compact: true,
-      logs: db.logs.map((c) =>
-        c.note === 'Sample outreach' && !('person' in c)
-          ? [c.id, c.rep, Date.parse(c.time + 'Z') / 60000, c.out]
-          : c,
-      ),
+    const compact = { ...db, logs: [], samples: {}, compact: false }
+    for (const c of db.logs) {
+      if (c.note === 'Sample outreach' && !('person' in c)) {
+        const rows = (compact.samples[c.time.slice(0, 10)] ??= [])
+        rows.push(c.id, c.rep, minutes(c.time.slice(11)), c.out)
+      } else compact.logs.push(c)
     }
     localStorage.setItem(dataKey(), JSON.stringify(compact))
     return true
@@ -444,12 +535,17 @@ function resetDemo() {
     !confirm(
       'Replace the local ' +
         product +
-        ' records and calendar with new sample data?',
+        ' records, calendar, attendance and draft payslips with new sample data?',
     )
   )
     return
-  db = { ...seed(), dark: db.dark }
+  delete ledgerCache[h]
+  try {
+    localStorage.removeItem(ledgerKey())
+  } catch {}
+  db = seed()
   db.events = seedMeetings(db.list)
+  enterAttendance()
   save()
   dept = who = -1
   viewDay = today()

@@ -3772,9 +3772,550 @@ tr:nth-child(3n) .avatar,
     margin: 15px auto;
   }
 }
+/* Reporting, calls and attendance use the existing dark workspace palette. */
+.heroTitle .intro {
+  flex: 1 1 350px;
+}
+.heroControls {
+  max-width: 100%;
+  gap: 7px;
+}
+.heroControls select,
+.heroControls button {
+  padding: 8px 11px;
+  min-height: 37px;
+  font-size: 13px;
+}
+.pacePeriod {
+  margin-top: 5px;
+  gap: 8px;
+}
+.pacePeriod select {
+  font-size: 12px;
+  padding: 3px 7px;
+  height: 29px;
+  max-width: 148px;
+}
+.periodSummary {
+  display: grid;
+  grid-template-columns: 1.05fr repeat(4, minmax(0, 1fr)) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 20px;
+}
+.periodSummary > div {
+  padding-left: 3px;
+}
+.periodSummary small,
+.staffLabel small,
+.slipHead small,
+#logResults small,
+.lastNote small,
+.callEntry small,
+#callSummary small {
+  display: block;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.periodSummary button.plain {
+  border-left: 1px solid var(--rim);
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  white-space: normal;
+  padding-left: clamp(10px, 1.5vw, 26px);
+}
+.periodSummary button:hover,
+.recentGrid button:hover,
+button.callPreview:hover,
+button.staffLabel:hover {
+  text-decoration: none;
+}
+.periodSummary button > span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  color: var(--a);
+  background: var(--p);
+}
+.periodSummary button:nth-child(3) > span {
+  color: var(--success);
+  background: #9be3c016;
+}
+.periodSummary button:nth-child(4) > span {
+  color: #bdbbf4;
+  background: #bdbbf416;
+}
+.periodSummary button:nth-child(5) > span {
+  color: #fada92;
+  background: #fada9216;
+}
+.periodSummary strong {
+  font-size: 22px;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  font-weight: 500;
+}
+.oneDay {
+  margin: auto 0;
+  display: grid;
+  gap: 28px;
+  padding: 28px 0;
+}
+.oneDay button:last-child i {
+  background: #b7bbcf;
+}
+.oneDay .track {
+  height: 15px;
+}
+.recentGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+button.plain.recentNote,
+button.plain.callPreview,
+.lastNote {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: start;
+  border-radius: 15px;
+  padding: 16px;
+  background: var(--elevated);
+  gap: 5px;
+  white-space: normal;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+button.plain.callPreview {
+  font-size: 12px;
+  padding: 9px 11px;
+  width: 100%;
+  margin: 8px 0;
+  border-radius: 10px;
+}
+button.plain.recentNote:hover,
+button.plain.callPreview:hover {
+  border-color: var(--a);
+}
+.recentNote b {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.recentNote > span,
+.callPreview > span,
+.lastNote {
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.recentNote > span {
+  margin-bottom: 6px;
+}
+.recentNote small,
+.callPreview small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.recentNote small:last-child {
+  margin-top: auto;
+  color: var(--a);
+}
+.callPreview small svg:last-child {
+  margin-left: auto;
+}
+.callPreview small:first-child {
+  color: var(--a);
+}
+.periodDetails {
+  border-top: 1px solid var(--stroke);
+  padding-top: 14px;
+  margin-top: 16px;
+}
+.periodDetails summary {
+  font-size: 14px;
+  font-weight: 500;
+}
+.periodDetails .scroll {
+  margin-top: 12px;
+}
+.logSearch {
+  margin-bottom: 12px;
+}
+.logSearch input {
+  max-width: 420px;
+}
+#logResults td {
+  white-space: normal;
+  min-width: 110px;
+}
+#logResults td:first-child {
+  min-width: 137px;
+}
+#logResults td:nth-child(3),
+#logResults td:nth-child(7) {
+  min-width: 165px;
+  overflow-wrap: anywhere;
+}
+#logResults .notes {
+  min-width: 220px;
+}
+#callChoices {
+  margin-top: 12px;
+  gap: 6px;
+}
+#callChoices button {
+  text-align: left;
+}
+#callChoices span.grow,
+#callChoices small {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.lastNote {
+  margin: 0 0 4px;
+  padding: 12px;
+  -webkit-line-clamp: 3;
+}
+#callSummary small {
+  margin-top: 6px;
+}
+#callbackFields .row {
+  margin-top: 10px;
+  gap: 7px;
+}
+#callbackFields button {
+  font-size: 12px;
+  padding: 7px 11px;
+}
+.callEntry p {
+  white-space: pre-wrap;
+  margin: 6px 0;
+  color: var(--ink);
+}
+.callEntry,
+.queueRow small,
+dialog h2 {
+  overflow-wrap: anywhere;
+}
+.callEntry h3 {
+  margin: 5px 0;
+}
+#mini {
+  margin: 20px auto 0;
+  max-width: 320px;
+}
+#mini button {
+  padding: 0;
+}
+#mini .dateGrid button {
+  height: 36px;
+}
+.dateLauncher {
+  border: 1px solid var(--stroke);
+  font-size: 15px;
+  font-weight: 500;
+}
+.wideCalendar {
+  width: 100%;
+  margin-bottom: var(--gap);
+}
+.wideCalendar #timeline {
+  max-height: max(475px, calc(100vh - 360px));
+}
+.wideCalendar .calHead {
+  overflow: hidden;
+}
+.wideModal {
+  width: min(920px, 96vw);
+}
+.checkStrip .marker {
+  background: var(--p);
+  color: var(--a);
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+}
+.checkStrip h3 {
+  margin-bottom: 3px;
+}
+.checkStrip {
+  gap: 14px;
+}
+button.plain.staffLabel {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  white-space: nowrap;
+  max-width: none;
+}
+.staffLabel .avatar {
+  margin: 0;
+}
+.slipHead {
+  padding: 14px 16px;
+  background: var(--elevated);
+  border-radius: 15px;
+  margin-top: 18px;
+}
+.slipHead h2 {
+  margin: 6px 0;
+}
+#content[data-page='8'] > .segments {
+  margin: 0 0 var(--gap);
+}
+#content[data-page='8'] .panelHead input {
+  width: auto;
+  max-width: 100%;
+}
+#content[data-page='8'] .track {
+  min-width: 80px;
+}
+#payPrint {
+  display: none;
+}
+@media (min-width: 1021px) and (max-width: 1370px) {
+  .pills .tab {
+    padding: 8px clamp(7px, calc(2vw - 13px), 12px);
+    font-size: 12.5px;
+  }
+  .tools .find kbd,
+  .tools .find span {
+    display: none;
+  }
+  .tools button.find {
+    width: 35px;
+    padding: 8px;
+  }
+}
+@media (max-width: 1020px) {
+  .periodSummary button > span {
+    display: none;
+  }
+  .periodSummary {
+    padding: 12px;
+    gap: 5px;
+  }
+  .heroControls select {
+    padding-inline: 9px;
+  }
+  .topbar .pills .tab {
+    padding: 7px clamp(6px, 1.3vw, 14px);
+    font-size: 12px;
+  }
+}
+@media (max-width: 780px) {
+  .heroControls {
+    width: 100%;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .heroControls select,
+  .heroControls button {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .heroControls .primary:last-child {
+    grid-column: 1/-1;
+  }
+  .periodSummary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 6px;
+  }
+  .periodSummary > div {
+    grid-area: 1/1;
+  }
+  .periodSummary button.ghost {
+    grid-area: 1/2;
+    justify-self: end;
+  }
+  .periodSummary button.plain {
+    border: 0;
+    padding: 0 4px;
+    gap: 9px;
+  }
+  .periodSummary button > span {
+    display: grid;
+    width: 29px;
+    height: 29px;
+  }
+  .periodSummary strong {
+    font-size: 18px;
+  }
+  .recentGrid {
+    grid-template-columns: 1fr;
+  }
+  .pacePeriod select {
+    max-width: 60%;
+  }
+  .dateLauncher {
+    flex: 1;
+    min-width: 160px;
+    font-size: 13px;
+    gap: 6px;
+    padding: 7px;
+  }
+  .wideCalendar .toolbar {
+    padding: 12px 8px;
+  }
+  .checkStrip .grow {
+    flex-basis: 70%;
+  }
+  #content[data-page='8'] .pageTitle .row > * {
+    max-width: 100%;
+  }
+}
+@media print {
+  body:has(#payPrint) > :not(#payPrint),
+  body:has(#payPrint)::before,
+  body:has(#payPrint)::after,
+  body:has(#payPrint) dialog::backdrop {
+    display: none !important;
+  }
+  body:has(#payPrint) #payPrint {
+    display: block;
+    color: #161616;
+    font-size: 15px;
+    margin: 30px;
+  }
+  #payPrint label {
+    display: block;
+    margin: 20px 0;
+  }
+  #payPrint .line,
+  #payPrint .slipHead {
+    padding: 16px 0;
+    border-bottom: 1px solid #ddd;
+  }
+  #payPrint .track,
+  #payPrint button {
+    display: none !important;
+  }
+  #payPrint h1 {
+    font-size: 30px;
+  }
+}
+
+.introLine {
+  gap: 7px;
+}
+.introLine button {
+  font-size: 12px;
+  color: var(--success);
+  border-radius: 30px;
+  padding: 4px 10px;
+  min-height: 0;
+  height: 26px;
+  gap: 6px;
+}
+.introLine button svg {
+  width: 13px;
+  height: 13px;
+}
+@media (max-width: 540px) {
+  .introLine button,
+  .introLine .datePill {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+}
+
+#steps .summaryStage {
+  flex-basis: 145px;
+}
+#content[data-page='8'] .panelHead + p {
+  margin: 0 0 13px;
+}
+@media screen and (max-width: 850px) {
+  .staffTable,
+  .staffTable tbody {
+    display: block;
+    width: 100%;
+    white-space: normal;
+  }
+  .staffTable thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .staffTable tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 12px;
+    gap: 12px;
+    margin-bottom: 10px;
+    border-radius: 15px;
+    border: 1px solid var(--rim);
+    background: var(--elevated);
+  }
+  .staffTable td,
+  .staffTable tbody tr:hover td {
+    padding: 0;
+    border: 0;
+    background: none;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    white-space: normal;
+  }
+  .staffTable td:first-child {
+    grid-column: 1/-1;
+    grid-row: 1;
+    border-bottom: 1px solid var(--stroke);
+    padding: 0 70px 10px 0;
+    align-self: center;
+  }
+  .staffTable td:last-child {
+    grid-column: 2;
+    grid-row: 1;
+    place-self: center end;
+    padding-bottom: 10px;
+  }
+  .staffTable td:not(:first-child, :last-child)::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--text);
+    font-size: 11px;
+    margin-bottom: 3px;
+  }
+  .staffTable td:nth-last-child(2):nth-child(even) {
+    grid-column: 1/-1;
+  }
+  button.plain.staffLabel {
+    max-width: 100%;
+    white-space: normal;
+    gap: 8px;
+  }
+  .staffTable .avatar {
+    margin: 0;
+    flex-shrink: 0;
+  }
+  .staffTable .staffLabel small {
+    font-size: 11px;
+  }
+  .staffTable .track {
+    max-width: 160px;
+  }
+}
 </style></head>
 <body><div id="root"></div><dialog id="modal"></dialog><div id="toast" role="status"></div>
-<script>const glyphs={"activity": "<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>", "arrow-down": "<path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/>", "arrow-left": "<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>", "arrow-right": "<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>", "arrow-up": "<path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/>", "arrow-up-right": "<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>", "badge": "<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76\"/>", "bell": "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>", "book-open": "<path d=\"M12 5v16\"/><path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\"/>", "box": "<path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/><path d=\"m3.3 7 8.7 5 8.7-5\"/><path d=\"M12 22V12\"/>", "building": "<path d=\"M12 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M12 6h.01\"/><path d=\"M16 10h.01\"/><path d=\"M16 14h.01\"/><path d=\"M16 6h.01\"/><path d=\"M8 10h.01\"/><path d=\"M8 14h.01\"/><path d=\"M8 6h.01\"/><path d=\"M9 22v-3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3\"/><rect x=\"4\" y=\"2\" width=\"16\" height=\"20\" rx=\"2\"/>", "calendar-check": "<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"m9 15 2 2 4-4\"/>", "calendar-clock": "<path d=\"M16 2v3\"/><path d=\"M17 15.5v1.7l1 .625\"/><path d=\"M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935\"/><path d=\"M3 9h9.873\"/><path d=\"M8 2v3\"/><circle cx=\"17\" cy=\"17\" r=\"5\"/>", "calendar-days": "<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M8 13h.01\"/><path d=\"M12 13h.01\"/><path d=\"M16 13h.01\"/><path d=\"M8 17h.01\"/><path d=\"M12 17h.01\"/><path d=\"M16 17h.01\"/>", "calendar-plus": "<path d=\"M16 18h6\"/><path d=\"M16 2v3\"/><path d=\"M19 15v6\"/><path d=\"M21 11.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3\"/><path d=\"M3 9h18\"/><path d=\"M8 2v3\"/>", "calendar-range": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v3\"/><path d=\"M3 9h18\"/><path d=\"M8 2v3\"/><path d=\"M17 13h-6\"/><path d=\"M13 17H7\"/><path d=\"M7 13h.01\"/><path d=\"M17 17h.01\"/>", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>", "chart-no-axes-combined": "<path d=\"M12 16v5\"/><path d=\"M16 14.639V21\"/><path d=\"M20 10.656V21\"/><path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\"/><path d=\"M4 18.463V21\"/><path d=\"M8 14.656V21\"/>", "chart-pie": "<path d=\"M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z\"/><path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "chevron-down": "<path d=\"m6 9 6 6 6-6\"/>", "chevron-left": "<path d=\"m15 18-6-6 6-6\"/>", "chevron-right": "<path d=\"m9 18 6-6-6-6\"/>", "chevrons-up-down": "<path d=\"m7 15 5 5 5-5\"/><path d=\"m7 9 5-5 5 5\"/>", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16 9-5.5 5.5L8 12\"/>", "circle-dot": "<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>", "clock-3": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>", "coffee": "<path d=\"M10 2v2\"/><path d=\"M14 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/><path d=\"M6 2v2\"/>", "columns-3": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/><path d=\"M15 3v18\"/>", "contact": "<path d=\"M16 2v2\"/><path d=\"M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2\"/><path d=\"M8 2v2\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/>", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>", "download": "<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>", "file-pen-line": "<path d=\"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z\"/><path d=\"M14.487 7.858A1 1 0 0 1 14 7V2\"/><path d=\"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516\"/><path d=\"M8 18h1\"/>", "file-text": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>", "flag": "<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>", "ghost": "<path d=\"M15 10v1\"/><path d=\"M7.528 20.472a1.6 1.6 0 0 1 2.277 0l1.057 1.056a1.6 1.6 0 0 0 2.276 0l1.057-1.056a1.6 1.6 0 0 1 2.277 0l1.114 1.114a1.4 1.4 0 0 0 2.414-1V10a8 8 0 0 0-16 0v10.586a1.4 1.4 0 0 0 2.414 1z\"/><path d=\"M9 10v1\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>", "layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>", "layout-dashboard": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>", "link": "<path d=\"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13\"/><path d=\"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11\"/><path d=\"m9 15 6-6\"/>", "list-checks": "<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>", "list-filter": "<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>", "lock": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>", "log-out": "<path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>", "menu": "<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>", "monitor-up": "<path d=\"m9 10 3-3 3 3\"/><path d=\"M12 13V7\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><path d=\"M12 17v4\"/><path d=\"M8 21h8\"/>", "moon": "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>", "mouse": "<rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"7\"/><path d=\"M12 6v4\"/>", "notebook-pen": "<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>", "panels-top-left": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M9 21V9\"/>", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>", "person": "<path d=\"M12 8v6\"/><path d=\"m15 21-.578-1.734A26.6 26.6 0 0 0 12 14a26.6 26.6 0 0 0-2.422 5.266L9 21\"/><path d=\"M7 13s2.415-5 5-5 5 5 5 5\"/><circle cx=\"12\" cy=\"4\" r=\"1\" fill=\"currentColor\"/>", "phone": "<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\"/>", "phone-call": "<path d=\"M13 2a9 9 0 0 1 9 9\"/><path d=\"M13 6a5 5 0 0 1 5 5\"/><path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\"/>", "plus": "<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>", "presentation": "<path d=\"M2 3h20\"/><path d=\"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3\"/><path d=\"m7 21 5-5 5 5\"/>", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>", "scroll": "<path d=\"M19 17V5a2 2 0 0 0-2-2H4\"/><path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\"/>", "search": "<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>", "settings": "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "settings-2": "<path d=\"M14 17H5\"/><path d=\"M19 7h-9\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/>", "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>", "sliders-horizontal": "<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>", "timeline": "<path d=\"M4 12h.01\"/><path d=\"M4 16h.01\"/><path d=\"M4 20h.01\"/><path d=\"M4 4h.01\"/><path d=\"M4 8h.01\"/><path d=\"M9.414 13.414a2 2 0 0 0 1.414.586H19a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-8.172a2 2 0 0 0-1.414.586L8 12z\"/><path d=\"M9.414 21.414a2 2 0 0 0 1.414.586H19a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-8.172a2 2 0 0 0-1.414.586L8 20z\"/><path d=\"M9.414 5.414A2 2 0 0 0 10.828 6H19a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1h-8.172a2 2 0 0 0-1.414.586L8 4z\"/>", "trending-down": "<path d=\"M16 17h6v-6\"/><path d=\"m22 17-8.5-8.5-5 5L2 7\"/>", "trending-up": "<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>", "trophy": "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\"/><path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\"/><path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\"/><path d=\"M4 22h16\"/><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/><path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\"/>", "type": "<path d=\"M12 4v16\"/><path d=\"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2\"/><path d=\"M9 20h6\"/>", "user-round": "<circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/>", "user-round-check": "<path d=\"M2 21a8 8 0 0 1 13.292-6\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"m16 19 2 2 4-4\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>", "users-round": "<path d=\"M18 21a8 8 0 0 0-16 0\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\"/>", "video": "<path d=\"m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5\"/><rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"/>", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>", "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>"}
+<script>const glyphs={"activity": "<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>", "arrow-down": "<path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/>", "arrow-left": "<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>", "arrow-right": "<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>", "arrow-up": "<path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/>", "arrow-up-right": "<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>", "badge": "<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76\"/>", "bell": "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>", "book-open": "<path d=\"M12 5v16\"/><path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\"/>", "box": "<path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/><path d=\"m3.3 7 8.7 5 8.7-5\"/><path d=\"M12 22V12\"/>", "building": "<path d=\"M12 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M12 6h.01\"/><path d=\"M16 10h.01\"/><path d=\"M16 14h.01\"/><path d=\"M16 6h.01\"/><path d=\"M8 10h.01\"/><path d=\"M8 14h.01\"/><path d=\"M8 6h.01\"/><path d=\"M9 22v-3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3\"/><rect x=\"4\" y=\"2\" width=\"16\" height=\"20\" rx=\"2\"/>", "calendar-check": "<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"m9 15 2 2 4-4\"/>", "calendar-clock": "<path d=\"M16 2v3\"/><path d=\"M17 15.5v1.7l1 .625\"/><path d=\"M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935\"/><path d=\"M3 9h9.873\"/><path d=\"M8 2v3\"/><circle cx=\"17\" cy=\"17\" r=\"5\"/>", "calendar-days": "<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M8 13h.01\"/><path d=\"M12 13h.01\"/><path d=\"M16 13h.01\"/><path d=\"M8 17h.01\"/><path d=\"M12 17h.01\"/><path d=\"M16 17h.01\"/>", "calendar-plus": "<path d=\"M16 18h6\"/><path d=\"M16 2v3\"/><path d=\"M19 15v6\"/><path d=\"M21 11.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3\"/><path d=\"M3 9h18\"/><path d=\"M8 2v3\"/>", "calendar-range": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v3\"/><path d=\"M3 9h18\"/><path d=\"M8 2v3\"/><path d=\"M17 13h-6\"/><path d=\"M13 17H7\"/><path d=\"M7 13h.01\"/><path d=\"M17 17h.01\"/>", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>", "chart-no-axes-combined": "<path d=\"M12 16v5\"/><path d=\"M16 14.639V21\"/><path d=\"M20 10.656V21\"/><path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\"/><path d=\"M4 18.463V21\"/><path d=\"M8 14.656V21\"/>", "chart-pie": "<path d=\"M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z\"/><path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "chevron-down": "<path d=\"m6 9 6 6 6-6\"/>", "chevron-left": "<path d=\"m15 18-6-6 6-6\"/>", "chevron-right": "<path d=\"m9 18 6-6-6-6\"/>", "chevrons-up-down": "<path d=\"m7 15 5 5 5-5\"/><path d=\"m7 9 5-5 5 5\"/>", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16 9-5.5 5.5L8 12\"/>", "circle-dot": "<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>", "clock-3": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>", "coffee": "<path d=\"M10 2v2\"/><path d=\"M14 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/><path d=\"M6 2v2\"/>", "columns-3": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/><path d=\"M15 3v18\"/>", "contact": "<path d=\"M16 2v2\"/><path d=\"M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2\"/><path d=\"M8 2v2\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/>", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>", "download": "<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>", "file-pen-line": "<path d=\"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z\"/><path d=\"M14.487 7.858A1 1 0 0 1 14 7V2\"/><path d=\"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516\"/><path d=\"M8 18h1\"/>", "file-text": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>", "flag": "<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>", "ghost": "<path d=\"M15 10v1\"/><path d=\"M7.528 20.472a1.6 1.6 0 0 1 2.277 0l1.057 1.056a1.6 1.6 0 0 0 2.276 0l1.057-1.056a1.6 1.6 0 0 1 2.277 0l1.114 1.114a1.4 1.4 0 0 0 2.414-1V10a8 8 0 0 0-16 0v10.586a1.4 1.4 0 0 0 2.414 1z\"/><path d=\"M9 10v1\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>", "layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>", "layout-dashboard": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>", "link": "<path d=\"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13\"/><path d=\"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11\"/><path d=\"m9 15 6-6\"/>", "list-checks": "<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>", "list-filter": "<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>", "lock": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>", "log-out": "<path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>", "menu": "<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>", "monitor-up": "<path d=\"m9 10 3-3 3 3\"/><path d=\"M12 13V7\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><path d=\"M12 17v4\"/><path d=\"M8 21h8\"/>", "mouse": "<rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"7\"/><path d=\"M12 6v4\"/>", "notebook-pen": "<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>", "panels-top-left": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M9 21V9\"/>", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>", "person": "<path d=\"M12 8v6\"/><path d=\"m15 21-.578-1.734A26.6 26.6 0 0 0 12 14a26.6 26.6 0 0 0-2.422 5.266L9 21\"/><path d=\"M7 13s2.415-5 5-5 5 5 5 5\"/><circle cx=\"12\" cy=\"4\" r=\"1\" fill=\"currentColor\"/>", "phone": "<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\"/>", "phone-call": "<path d=\"M13 2a9 9 0 0 1 9 9\"/><path d=\"M13 6a5 5 0 0 1 5 5\"/><path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\"/>", "plus": "<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>", "presentation": "<path d=\"M2 3h20\"/><path d=\"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3\"/><path d=\"m7 21 5-5 5 5\"/>", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>", "scroll": "<path d=\"M19 17V5a2 2 0 0 0-2-2H4\"/><path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\"/>", "search": "<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>", "section": "<path d=\"M16 5a4 3 0 0 0-8 0c0 4 8 3 8 7a4 3 0 0 1-8 0\"/><path d=\"M8 19a4 3 0 0 0 8 0c0-4-8-3-8-7a4 3 0 0 1 8 0\"/>", "settings": "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "settings-2": "<path d=\"M14 17H5\"/><path d=\"M19 7h-9\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/>", "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>", "sliders-horizontal": "<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>", "table": "<path d=\"M12 3v18\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M3 15h18\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>", "timeline": "<path d=\"M4 12h.01\"/><path d=\"M4 16h.01\"/><path d=\"M4 20h.01\"/><path d=\"M4 4h.01\"/><path d=\"M4 8h.01\"/><path d=\"M9.414 13.414a2 2 0 0 0 1.414.586H19a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-8.172a2 2 0 0 0-1.414.586L8 12z\"/><path d=\"M9.414 21.414a2 2 0 0 0 1.414.586H19a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-8.172a2 2 0 0 0-1.414.586L8 20z\"/><path d=\"M9.414 5.414A2 2 0 0 0 10.828 6H19a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1h-8.172a2 2 0 0 0-1.414.586L8 4z\"/>", "trending-down": "<path d=\"M16 17h6v-6\"/><path d=\"m22 17-8.5-8.5-5 5L2 7\"/>", "trending-up": "<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>", "trophy": "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\"/><path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\"/><path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\"/><path d=\"M4 22h16\"/><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/><path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\"/>", "type": "<path d=\"M12 4v16\"/><path d=\"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2\"/><path d=\"M9 20h6\"/>", "user-round": "<circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/>", "user-round-check": "<path d=\"M2 21a8 8 0 0 1 13.292-6\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"m16 19 2 2 4-4\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>", "users-round": "<path d=\"M18 21a8 8 0 0 0-16 0\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\"/>", "video": "<path d=\"m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5\"/><rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"/>", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>", "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>"}
 const $ = (id) => document.getElementById(id),
   esc = (x) =>
     String(x ?? '')
@@ -3873,6 +4414,20 @@ const roster = () =>
         ['Arjun Rao', 'Priya Nair'],
         ['Ananya Roy', 'Rishabh Sen'],
       ]
+// Stage IDs are persisted in leads and call history. Display order is independent.
+const stageOrder = () =>
+  h ? [7, 0, 1, 2, 3, 4, 5, 6] : [7, 0, 1, 2, 8, 3, 5, 9, 4, 10, 11, 6]
+const isWonStage = (s) => s === 6 || s === 11
+const isOpenStage = (s) => s !== 7 && !isWonStage(s)
+const closing = (l) => (h ? [4, 5] : [5, 9, 4, 10]).includes(l.stage)
+const directoryName = () => (h ? 'Companies' : 'Colleges')
+const stageMenu = (name, current, action = '', all = '') =>
+  `<select name="${name}" aria-label="${name === 'stage' ? 'Stage' : name}" onchange="${esc(action)}">${all ? '<option value="-1">' + all + '</option>' : ''}${stageOrder()
+    .map(
+      (i) =>
+        `<option value="${i}" ${current === i ? 'selected' : ''}>${stages[i]}</option>`,
+    )
+    .join('')}</select>`
 const baseAttendance = [0, 0, 1, 2, 0, 3, 0, 1, 0, 0]
 function seed(from = 0, list = [], logs = []) {
   const seedTime = now(),
@@ -4008,7 +4563,7 @@ function seed(from = 0, list = [], logs = []) {
         title: h ? 'Founder' : 'Placement head',
         verified: !!s,
         due:
-          s > 0 && s < 6
+          s > 0 && isOpenStage(s)
             ? day(
                 new Date(
                   Date.now() +
@@ -4022,13 +4577,26 @@ function seed(from = 0, list = [], logs = []) {
         added: shift(won || today(), -18 - i - j),
       })
     }
-    for (let j = 0; j < 11; j++) add([1, 2, 3, 4, 5, 1, 2, 1, 3, 7, 0][j], 0, j)
+    for (let j = 0; j < 11; j++)
+      add(
+        (h
+          ? [1, 2, 3, 4, 5, 1, 2, 1, 3, 7, 0]
+          : [1, 2, 3, 4, 5, 8, 9, 10, 1, 7, 0])[j],
+        0,
+        j,
+      )
+    // One assigned Start card per rep in addition to the shared pool.
+    add(0)
+    list.at(-1).owner = i
     for (let m = 0; m < 10; m++) {
       const wins =
         1 + ((i * 3 + m * 2 + Math.floor(m / 2)) % 4) + (m === 1 ? 1 : 0)
-      for (let j = 0; j < wins; j++) add(6, m, j)
+      for (let j = 0; j < wins; j++) {
+        add(6, m, j)
+        if (!h && !m && !j) list.at(-1).stage = 11
+      }
     }
-    for (let d = 0; d < 276; d++) {
+    for (let d = 0; d < 370; d++) {
       const count = d
         ? d % 7 === 6
           ? 0
@@ -4056,12 +4624,19 @@ function seed(from = 0, list = [], logs = []) {
     }
   }
   extendHistory(list, from)
-  return { list, logs, historyVersion: 1, rosterSize: people.length }
+  return {
+    list,
+    logs,
+    historyVersion: 1,
+    extendedCalls: true,
+    pipelineVersion: 2,
+    rosterSize: people.length,
+  }
 }
 function enter(r, id = 0) {
   profileId = id
   role = r
-  trendRange = 1
+  trendRange = 0
   directoryMode = 0
   teamMode = 0
   planFilter = -1
@@ -4086,11 +4661,15 @@ function enter(r, id = 0) {
         'Start',
         'Follow-up call',
         'Email sent',
-        'Scheduled demo',
+        'Demo scheduled',
         'Warm lead',
-        'MOU signing',
-        'Pilot live',
+        'MOU sent',
+        'Closed',
         'Not interested',
+        'Confirm demo time',
+        'MOU signed',
+        'Pilot',
+        'Paid',
       ]
   const firstVisit = !memory[h]
   db = memory[h] || loadWorkspace()
@@ -4099,8 +4678,8 @@ function enter(r, id = 0) {
   mode = role ? 'team' : 'week'
   resetFilters()
   if (role === 1) dept = profileId
-  if (db.dark === undefined) db.dark = true
-  if(firstVisit) save()
+  enterAttendance()
+  if (firstVisit) save()
   navigate(r === 0 ? 4 : 0)
 }
 function navigate(i) {
@@ -4109,6 +4688,7 @@ function navigate(i) {
     queueTab = 0
   }
   logPage = 0
+  callFilter = 0
   page = i
   if (page === 5) planFilter = -1
   if (page === 1) boardMode = 0
@@ -4129,7 +4709,7 @@ const inScope = (i) =>
       (l) => inScope(l.owner) || (l.owner === -1 && who < 0 && dept < 0),
     ),
   sum = (ls) => ls.reduce((a, l) => a + plans[l.plan], 0),
-  late = (l) => l.due && l.due < now() && l.stage < 6,
+  late = (l) => l.due && l.due < now() && active(l),
   avatar = (i) =>
     '<span class="avatar">' +
     people[i]
@@ -4160,6 +4740,20 @@ function loadWorkspace() {
     const raw =
       localStorage.getItem(dataKey()) || localStorage.getItem('aiviDemo5' + h)
     data = raw ? JSON.parse(raw) : seed()
+    if (data.samples) {
+      for (const [date, rows] of Object.entries(data.samples)) {
+        for (let i = 0; i < rows.length; i += 4) {
+          data.logs.push({
+            id: rows[i],
+            rep: rows[i + 1],
+            time: date + 'T' + hhmm(rows[i + 2]),
+            out: rows[i + 3],
+            note: 'Sample outreach',
+          })
+        }
+      }
+      delete data.samples
+    }
     if (data.compact) {
       data.logs = data.logs.map((a) =>
         Array.isArray(a)
@@ -4194,6 +4788,46 @@ function loadWorkspace() {
       )
     data.rosterSize = people.length
   }
+  if (!data.extendedCalls) {
+    // Backfill only older sample dates from six- and ten-rep demo versions.
+    const first = data.logs.reduce(
+      (d, c) =>
+        c.note === 'Sample outreach' && c.time.slice(0, 10) < d
+          ? c.time.slice(0, 10)
+          : d,
+      today(),
+    )
+    if (
+      first > shift(today(), -369) &&
+      data.logs.some((c) => c.note === 'Sample outreach')
+    ) {
+      const ids = people.map((_, i) =>
+        data.list.filter((l) => l.owner === i).slice(0, 9),
+      )
+      for (let d = 369; d >= 276; d--) {
+        const date = shift(today(), -d)
+        if (date >= first || d % 7 === 6) continue
+        ids.forEach((ls, i) => {
+          if (ls.length)
+            for (let k = 0; k < 13 + ((i * 7 + d * 17) % 38); k++)
+              data.logs.push({
+                id: ls[k % ls.length].id,
+                rep: i,
+                time: date + 'T' + hhmm(540 + k * 9),
+                out: k % 19 === 0 ? 4 : k % 3 === 0 ? 0 : 2,
+                note: 'Sample outreach',
+              })
+        })
+      }
+    }
+    data.extendedCalls = true
+  }
+  if (!data.pipelineVersion) {
+    // Legacy Pilot live was already booked. Preserve its date without asserting payment.
+    if (!h) for (const l of data.list) if (l.stage === 6) l.legacyPilot = true
+    data.pipelineVersion = 2
+  }
+  delete data.dark
   if (!data.events) data.events = seedMeetings(data.list)
   return data
 }
@@ -4201,14 +4835,12 @@ const memory = {}
 function save() {
   memory[h] = db
   try {
-    const compact = {
-      ...db,
-      compact: true,
-      logs: db.logs.map((c) =>
-        c.note === 'Sample outreach' && !('person' in c)
-          ? [c.id, c.rep, Date.parse(c.time + 'Z') / 60000, c.out]
-          : c,
-      ),
+    const compact = { ...db, logs: [], samples: {}, compact: false }
+    for (const c of db.logs) {
+      if (c.note === 'Sample outreach' && !('person' in c)) {
+        const rows = (compact.samples[c.time.slice(0, 10)] ??= [])
+        rows.push(c.id, c.rep, minutes(c.time.slice(11)), c.out)
+      } else compact.logs.push(c)
     }
     localStorage.setItem(dataKey(), JSON.stringify(compact))
     return true
@@ -4221,12 +4853,17 @@ function resetDemo() {
     !confirm(
       'Replace the local ' +
         product +
-        ' records and calendar with new sample data?',
+        ' records, calendar, attendance and draft payslips with new sample data?',
     )
   )
     return
-  db = { ...seed(), dark: db.dark }
+  delete ledgerCache[h]
+  try {
+    localStorage.removeItem(ledgerKey())
+  } catch {}
+  db = seed()
   db.events = seedMeetings(db.list)
+  enterAttendance()
   save()
   dept = who = -1
   viewDay = today()
@@ -4281,14 +4918,18 @@ const colors = [
   '#c5acf8',
   '#f2a7b6',
   '#78d69f',
-  '#b7b4ac',
+  '#fa9088',
+  '#b39cee',
+  '#83d7de',
+  '#d5d996',
+  '#82d5a1',
 ]
 const badge = (s) =>
   `<span class="badge" style="--tone:${colors[s]}"><i></i>${stages[s]}</span>`
 const pages = [
-  'Dashboard',
+  'Overview',
   'Pipeline',
-  'Activity',
+  'Call log',
   'Meetings',
   'Today',
   'Leads',
@@ -4302,7 +4943,7 @@ const pages = [
 const symbols = [
   'chart-column',
   'columns-3',
-  'activity',
+  'phone-call',
   'calendar-days',
   'sun',
   'users',
@@ -4342,7 +4983,7 @@ const dayOf = (date, o = { day: 'numeric', month: 'short' }) =>
   new Date(date.slice(0, 10) + 'T12:00').toLocaleDateString('en-GB', o)
 const niceDate = (s) =>
   s ? dayOf(s) + (s.length > 10 ? ' · ' + clock(s.slice(11)) : '') : '—'
-const active = (l) => l.stage < 6
+const active = (l) => isOpenStage(l.stage)
 const dueNow = (l) => active(l) && l.due && l.due.slice(0, 10) <= today()
 const stale = (l) =>
   active(l) &&
@@ -4395,7 +5036,7 @@ const heading = (t, sub, controls = '') =>
 const monthSelector = () =>
   select(
     'Reporting month',
-    Array.from({ length: 5 }, (_, i) => mon(i) + (i === 0 ? ' to date' : '')),
+    Array.from({ length: 12 }, (_, i) => mon(i) + (i === 0 ? ' to date' : '')),
     month,
     'month=+this.value;logPage=0;draw()',
   )
@@ -4434,11 +5075,9 @@ const profileMenu = () =>
 let lastCalls = new Map()
 function draw() {
   const previous = motionStart()
-  document.body.className = 'work' + (db.dark ? ' dark' : '')
-  lastCalls = new Map()
-  for (const c of db.logs)
-    if (!lastCalls.has(c.id) || lastCalls.get(c.id).time < c.time)
-      lastCalls.set(c.id, c)
+  document.body.className = 'work dark'
+  pages[5] = directoryName()
+  indexCalls()
   pages[7] = h ? 'Deals & proposals' : 'Deals & MOU'
   $('root').innerHTML = renderFrame()
   const renderers = [
@@ -4460,6 +5099,7 @@ function draw() {
   if (page === 5) directoryRows()
   if (page === 3) focusCalendar()
   if (page === 0) initTrend()
+  if (page === 8) labelStaffTables($('content'))
   motionEnd(previous)
 }
 function searchAll() {
@@ -4475,7 +5115,7 @@ function matches(q) {
   $('matches').innerHTML =
     pages
       .map((s, i) =>
-        (role || ![8, 9].includes(i)) && match(s)
+        (role || i !== 9) && match(s)
           ? action(symbols[i], s, 'modal.close();navigate(' + i + ')', 'ghost')
           : '',
       )
@@ -4545,10 +5185,22 @@ const field = (name, title, v = '', type = 'text', extra = '') =>
     'Not interested',
     'Wrong number',
     'Connected · follow-up',
+    ...(h
+      ? []
+      : [
+          'Confirm demo time',
+          'MOU sent',
+          'MOU signed',
+          'Warm lead',
+          'Pilot started',
+          'Paid',
+          'Closed',
+        ]),
   ],
   connectedOut = (i) => ![0, 1, 6].includes(i)
 function openForm(title, html, submit, label) {
   let m = $('modal')
+  m.className = ''
   m.innerHTML = `<div class="row"><h2>${esc(title)}</h2>${btn('Close', 'modal.close()', 'push')}</div><form id="editor">${html}<p id="err" class="danger" role="alert"></p>${label ? '<br><button class="primary">' + label + '</button>' : ''}</form>`
   $('editor').onsubmit = (e) => {
     e.preventDefault()
@@ -4564,9 +5216,11 @@ function error(t) {
   $('err').scrollIntoView()
 }
 function move(l, s) {
-  if (s === 6 && l.stage !== 6) l.won = today()
-  if (s !== 6) l.won = ''
-  if (s === 6) l.due = ''
+  if (isWonStage(s)) {
+    if (!isWonStage(l.stage) || !l.won) l.won = today()
+  } else l.won = ''
+  if (!isOpenStage(s)) l.due = ''
+  if (l.stage !== s) delete l.legacyPilot
   l.stage = s
   if (l.owner < 0 && role === 0 && (s || l.verified)) l.owner = profileId
 }
@@ -4581,40 +5235,19 @@ function detail(id, destination) {
           plan: h ? 0 : 2,
         }
       : db.list[id],
-    hist = db.logs
-      .filter((c) => c.id === id)
-      .sort((a, b) => b.time.localeCompare(a.time)),
-    history =
-      '<details><summary>Call history (' +
-      hist.length +
-      ')</summary>' +
-      hist
-        .map(
-          (c) =>
-            '<div class="line">' +
-            c.time.replace('T', ' ') +
-            ' · ' +
-            people[c.rep] +
-            ' · ' +
-            outcomes()[c.out] +
-            '<p>' +
-            esc(noteText(c)) +
-            '</p></div>',
-        )
-        .join('') +
-      '</details>'
+    history = fresh
+      ? ''
+      : callPreview(l, true) +
+        (l.legacyPilot
+          ? '<small>Previously recorded as Pilot live. The original booking date is preserved.</small>'
+          : '')
   let upcoming = events().filter((e) => e.lead === id && !ended(e))
   if (upcoming.length)
     history +=
       '<div class="leadEvents">' + upcoming.map(agendaEntry).join('') + '</div>'
-  if (role === 2)
-    return openForm(
-      l.name,
-      `<br><p>${people[l.owner] || 'Open pool'} · ${esc(l.area)}</p><h3>${stages[l.stage]} · ${money(plans[l.plan])}</h3>${l.won ? 'Closed ' + l.won : ''}${history}`,
-    )
   openForm(
     fresh ? 'Add ' + (h ? 'lead' : 'college') : l.name,
-    `${fresh ? '<p>New accounts start in the shared pool.</p>' : '<br><button type="button" onclick="callForm(' + id + ')">Log call' + (h ? ' / DM' : '') + '</button>' + meetLink(id) + history}${field('name', h ? 'Company' : 'College / University', l.name, 'text', 'required pattern=".*\\S.*"')}<div class="grid">${
+    `${fresh ? '<p>New leads start in the shared pool.</p>' : (role === 2 ? '' : logAction(id) + meetLink(id)) + history}${field('name', h ? 'Company' : 'College / University', l.name, 'text', 'required pattern=".*\\S.*"')}<div class="grid">${
       field('area', h ? 'Segment' : 'City / district', l.area) +
       field('extra', h ? 'Website' : 'State', l.extra) +
       field('info', h ? 'Technology stack' : 'Tier / affiliation', l.info) +
@@ -4632,11 +5265,12 @@ function detail(id, destination) {
         ),
         l.plan,
       )
-    }${fresh ? '' : pick('stage', 'Stage', stages, destination ?? l.stage)}${role === 1 && !fresh ? pick('owner', 'Assign employee', people, l.owner, 'Open pool') : ''}</div><h3>Decision maker</h3><div class="grid">${field('contact', 'Name', l.contact) + field('title', 'Role', l.title) + field('phone', 'Phone', l.phone, 'tel') + field('email', 'Email', l.email, 'email')}</div>${field('link', 'LinkedIn profile', l.link, 'url')}<label class="row"><input type="checkbox" name="verified" ${l.verified ? 'checked' : ''}>Verified phone or LinkedIn profile</label><p>Leaving Start requires a verified contact. ${role === 0 && l.owner < 0 && !fresh ? 'Verifying claims this lead for you.' : ''}</p>${fresh ? '' : field('due', 'Callback or re-contact time', l.due, 'datetime-local')}`,
+    }${fresh ? '' : '<label>Pipeline stage' + stageMenu('stage', destination ?? l.stage) + '</label>'}${role > 0 && !fresh ? pick('owner', 'Assign employee', people, l.owner, 'Open pool') : ''}</div><h3>Decision maker</h3><div class="grid">${field('contact', 'Name', l.contact) + field('title', 'Role', l.title) + field('phone', 'Phone', l.phone, 'tel') + field('email', 'Email', l.email, 'email')}</div>${field('link', 'LinkedIn profile', l.link, 'url')}<label class="row"><input type="checkbox" name="verified" ${l.verified ? 'checked' : ''}>Verified phone or LinkedIn profile</label><p>Verify the contact to advance. You can mark a lead Not interested at any time. ${role === 0 && l.owner < 0 && !fresh ? 'Verifying claims this lead for you.' : ''}</p>${fresh ? '' : field('due', 'Callback or re-contact time', l.due, 'datetime-local')}`,
     (d) => {
       let next = {
           ...l,
           ...d,
+          stage: l.stage,
           verified: !!d.verified,
           owner: +(d.owner ?? l.owner),
           plan: +d.plan,
@@ -4651,11 +5285,11 @@ function detail(id, destination) {
           ))
       )
         return error('Add a name and a 10-digit phone or LinkedIn profile.')
-      if (l.stage === 6 && next.owner !== l.owner && s === 6)
+      if (isWonStage(l.stage) && next.owner !== l.owner && isWonStage(s))
         return error('A won deal stays with its current owner.')
-      if (s && !next.verified)
+      if (s && s !== 7 && !next.verified)
         return error('Verify a decision maker before advancing.')
-      if (s && role === 1 && next.owner < 0)
+      if (s && s !== 7 && role && next.owner < 0)
         return error('Assign an employee first.')
       if (!fresh) move(next, s)
       next.lastTouch = now()
@@ -4676,36 +5310,6 @@ function detail(id, destination) {
     fresh ? 'Add to open pool' : 'Save changes',
   )
 }
-function callForm(id) {
-  let l = db.list[id]
-  openForm(
-    'Log call · ' + l.name,
-    `${field('person', 'Spoken with', l.contact)}${field('time', 'Call happened at', now(), 'datetime-local', 'required max="' + now() + '"')}${pick('out', 'Outcome', outcomes(), -1, 'Choose outcome')}${pick('stage', 'Target stage', stages, l.stage)}<label>Call notes<textarea name="note" rows="3" placeholder="What happened? What comes next?"></textarea></label><div class="row">${[1, 24, 72].map((x) => '<button type="button" onclick="editor.elements.due.value=day(new Date(Date.now()+' + x + '*3600000))">+' + x + 'h</button>').join('')}</div>${field('due', 'Next callback / snooze', l.due, 'datetime-local')}<p>${l.owner < 0 ? 'A connected call requires a verified contact. Open the account to verify first.' : 'Logging replaces the previous reminder.'}</p>`,
-    (d) => {
-      let out = +d.out,
-        s = +d.stage
-      if (out < 0) return error('Choose an outcome.')
-      if ((s || connectedOut(out)) && !l.verified)
-        return error('Open account details and verify a contact first.')
-      if (role === 1 && l.owner < 0)
-        return error('Assign an employee in account details first.')
-      if (l.owner < 0 && connectedOut(out)) l.owner = profileId
-      l.due = d.due
-      move(l, s)
-      db.logs.push({ ...d, out, id, rep: l.owner < 0 ? profileId : l.owner })
-      commit('Call saved')
-      if (out === 4 && s === 3) offerMeeting(id)
-    },
-    'Save call',
-  )
-  let f = $('editor').elements
-  f.out.onchange = () => {
-    f.stage.value =
-      [l.stage, l.stage, 1, 2, 3, 7, l.stage, Math.max(1, l.stage)][
-        +f.out.value
-      ] ?? l.stage
-  }
-}
 
 const pct = (v, t) => (t ? Math.round((v / t) * 100) + '%' : '—')
 const kpis = (...a) => '<div class="grid metrics">' + a.join('') + '</div>'
@@ -4713,20 +5317,23 @@ const stat = (label, value, caption, fn, extra = '') =>
   `<button class="box kpi ${extra}" onclick="${fn}"><p>${label} ${svg('arrow-up-right', 15)}</p><div class="num">${value}</div><small>${caption}</small></button>`
 const repName = (i) => people[i] || 'Open pool'
 const monthWins = (m, ls = snapshot()) =>
-  ls.filter((l) => l.stage === 6 && l.won?.startsWith(key(m)))
+  ls.filter((l) => isWonStage(l.stage) && l.won?.startsWith(key(m)))
 const dayCalls = (d = activeDay) => {
   const start = shift(today(), d === 2 ? -6 : -d),
     end = d === 2 ? today() : start
   return db.logs.filter(
     (c) =>
       inScope(c.rep) &&
+      matchesLocation(c) &&
       c.time.slice(0, 10) >= start &&
       c.time.slice(0, 10) <= end,
   )
 }
 const monthCalls = () => {
   const m = key(month)
-  return db.logs.filter((c) => inScope(c.rep) && c.time.startsWith(m))
+  return db.logs.filter(
+    (c) => inScope(c.rep) && c.time.startsWith(m) && matchesLocation(c),
+  )
 }
 const connected = (c) => c.filter((x) => connectedOut(x.out)).length
 const booked = (c) => c.filter((x) => x.out === 4).length
@@ -4752,7 +5359,7 @@ function showList(kind, s = -1) {
       ls
         .map(
           (l) =>
-            `<div class="row line"><button type="button" class="plain grow" onclick="detail(${l.id})">${esc(l.name)}<small>${repName(l.owner)} · ${stages[l.stage]} ${l.stage === 6 ? dayOf(l.won) : l.due ? ' · ' + niceDate(l.due) : ''}</small></button><strong>${money(plans[l.plan])}</strong></div>`,
+            `<div class="row line"><button type="button" class="plain grow" onclick="detail(${l.id})">${esc(l.name)}<small>${repName(l.owner)} · ${stages[l.stage]} ${isWonStage(l.stage) ? dayOf(l.won) : l.due ? ' · ' + niceDate(l.due) : ''}</small></button><strong>${money(plans[l.plan])}</strong></div>`,
         )
         .join(''),
   )
@@ -4768,17 +5375,17 @@ function matchesGroup(l, kind, s) {
     case 'Open pipeline':
       return active(l)
     case 'This month':
-      return l.stage === 6 && l.won?.startsWith(key(0))
+      return isWonStage(l.stage) && l.won?.startsWith(key(0))
     case 'Overdue':
       return late(l)
     case 'Callbacks due':
       return dueNow(l)
     case 'Wins':
-      return l.stage === 6 && l.won?.startsWith(key(month))
+      return isWonStage(l.stage) && l.won?.startsWith(key(month))
     case 'Previous wins':
-      return l.stage === 6 && l.won?.startsWith(key(month + 1))
+      return isWonStage(l.stage) && l.won?.startsWith(key(month + 1))
     case 'Closing opportunities':
-      return [4, 5].includes(l.stage)
+      return closing(l)
     default:
       return true
   }
@@ -4786,23 +5393,23 @@ function matchesGroup(l, kind, s) {
 function liveMetrics(ls) {
   let open = ls.filter(active),
     due = ls.filter(dueNow),
-    near = open.filter((l) => l.stage >= 4)
+    near = open.filter(closing)
   return kpis(
     stat(
       'Open pipeline',
       money(sum(open)),
-      open.length + ' active leads · Stages 1–6',
+      open.length + ' active leads',
       "showList('Open pipeline')",
     ),
     role === 2
       ? stat(
           'Closing opportunities',
           money(sum(near)),
-          near.length + ' leads in stages 5–6',
+          near.length + ' leads close to a decision',
           "showList('Closing opportunities')",
         )
       : stat(
-          'Signed this month',
+          'Booked this month',
           money(sum(monthWins(0, ls))),
           monthWins(0, ls).length + ' wins · ' + mon(0),
           "showList('This month')",
@@ -4825,17 +5432,15 @@ function liveMetrics(ls) {
   )
 }
 function byStage(ls) {
-  let count = stages
-      .slice(0, 6)
-      .map((_, i) => ls.filter((l) => l.stage === i).length),
-    peak = Math.max(...count, 1)
+  const ids = stageOrder().filter(isOpenStage)
+  const count = stages.map((_, i) => ls.filter((l) => l.stage === i).length)
+  const peak = Math.max(1, ...ids.map((i) => count[i]))
   return panel(
     'Open leads by stage',
-    stages
-      .slice(0, 6)
+    ids
       .map(
-        (x, i) =>
-          `<button class="stageRow" onclick="showList('stage',${i})"><span>${x}</span><span class="track"><i style="width:${(100 * count[i]) / peak}%;background:${colors[i]}"></i></span><b>${count[i]}</b></button>`,
+        (i) =>
+          `<button class="stageRow" onclick="showList('stage',${i})"><span>${stages[i]}</span><span class="track"><i style="width:${(100 * count[i]) / peak}%;background:${colors[i]}"></i></span><b>${count[i]}</b></button>`,
       )
       .join(''),
     '<small>' + ls.filter(active).length + ' active</small>',
@@ -4876,7 +5481,10 @@ function dailyRows(c = dayCalls(), ls = visible()) {
       let x = c.filter((r) => r.rep === i),
         o = ls.filter((l) => l.owner === i && late(l)).length
       return tr(
-        linkTo(avatar(i), 'repFilter(' + i + ',2)'),
+        linkTo(
+          avatar(i),
+          'trendRange=' + [3, 4, 5][activeDay] + ';repFilter(' + i + ',2)',
+        ),
         x.length +
           ' / ' +
           target() * (activeDay === 2 ? 7 : 1) +
@@ -4950,7 +5558,7 @@ function urgent(ls) {
   return panel(
     'Urgent callbacks',
     table(
-      'Account|Stage|Employee|Due|Value|',
+      (h ? 'Company' : 'College') + '|Stage|Employee|Due|Value|',
       l
         .slice(0, 6)
         .map((x) =>
@@ -4974,13 +5582,17 @@ function urgent(ls) {
 }
 function health(ls) {
   let open = ls.filter(active),
-    won = ls.filter((l) => l.stage === 6),
+    won = ls.filter((l) => isWonStage(l.stage)),
     lost = ls.filter((l) => l.stage === 7)
   return [
     ['Verified contact', open.filter((l) => l.verified).length, open.length],
     ['Next callback set', open.filter((l) => l.due).length, open.length],
-    ['In closing stages', open.filter((l) => l.stage >= 4).length, open.length],
-    ['Win rate · won vs won + parked', won.length, won.length + lost.length],
+    ['In closing stages', open.filter(closing).length, open.length],
+    [
+      'Win rate · won vs won + not interested',
+      won.length,
+      won.length + lost.length,
+    ],
   ]
     .map(
       ([label, v, t]) =>
@@ -4989,15 +5601,9 @@ function health(ls) {
     .join('')
 }
 function activity() {
-  const c = (role === 2 ? monthCalls() : dayCalls()).sort((a, b) =>
-    b.time.localeCompare(a.time),
-  )
+  const c = rangeCalls()
   return (
-    heading(
-      'Activity',
-      'Call history',
-      scope() + (role === 2 ? monthSelector() : periodControl()),
-    ) +
+    heading('Call log', 'Call history', scope() + rangeSelect() + logButton()) +
     kpis(
       metric('Calls logged', c.length, 'Selected period'),
       metric(
@@ -5010,9 +5616,13 @@ function activity() {
         c.filter((x) => x.out < 2).length,
         'Call attempts',
       ),
-      metric('Demos booked', booked(c), 'Call outcomes'),
+      metric(
+        h ? 'Walkthroughs booked' : 'Demos booked',
+        booked(c),
+        'Call outcomes',
+      ),
     ) +
-    logRows(c)
+    callSearch(c)
   )
 }
 const logAction = (id) =>
@@ -5070,12 +5680,12 @@ function todayPage() {
   let focus = l
     ? panel(
         esc(l.name),
-        `<p>${esc(l.area)} · ${repName(l.owner)}</p><div class="inset grid"><div><small>Primary contact</small><h3>${esc(l.contact) || '—'}</h3><p>${esc(displayPhone(l))}</p></div><div><small>${planNames()[l.plan]}</small><h3>${money(plans[l.plan])}</h3></div></div><small>Last call</small><p>${esc(noteText(lastCalls.get(l.id)))}</p><div class="row line">${role === 2 ? '' : meetLink(l.id)}${btn('View account', 'detail(' + l.id + ')')}</div>`,
+        `<p>${esc(l.area)} · ${repName(l.owner)}</p><div class="inset grid"><div><small>Primary contact</small><h3>${esc(l.contact) || '—'}</h3><p>${esc(displayPhone(l))}</p></div><div><small>${planNames()[l.plan]}</small><h3>${money(plans[l.plan])}</h3></div></div><small>Last call</small><p>${esc(noteText(lastCalls.get(l.id)))}</p><div class="row line">${role === 2 ? '' : meetLink(l.id)}${btn('View details', 'detail(' + l.id + ')')}</div>`,
         badge(l.stage),
       )
     : ''
   return (
-    heading(name, 'Daily call queue', scope()) +
+    heading(name, 'Daily call queue', scope() + checkShortcut()) +
     kpis(
       metric(
         'Daily call target',
@@ -5091,7 +5701,7 @@ function todayPage() {
   )
 }
 const searchField = (fn) =>
-  `<input aria-label="Search accounts" type="search" class="grow" value="${esc(query)}" placeholder="Search accounts, contacts, cities…" oninput="query=this.value;${fn}">`
+  `<input aria-label="Search leads" type="search" class="grow" value="${esc(query)}" placeholder="Search leads, contacts, cities…" oninput="query=this.value;${fn}">`
 const results = () =>
   snapshot().filter(
     (l) =>
@@ -5102,7 +5712,7 @@ const results = () =>
       (page !== 5 ||
         ((filter < 0 || l.stage === filter) &&
           (planFilter < 0 || l.plan === planFilter))) &&
-      (page !== 1 || boardMode !== 2 || l.stage >= 6),
+      (page !== 1 || boardMode !== 2 || !active(l)),
   )
 function dropCard(e, i) {
   e.preventDefault()
@@ -5110,7 +5720,6 @@ function dropCard(e, i) {
   let id = e.dataTransfer.getData('text/aivi')
   if (
     id &&
-    role !== 2 &&
     visible().some((l) => String(l.id) === id) &&
     db.list[id].stage !== i
   )
@@ -5119,14 +5728,15 @@ function dropCard(e, i) {
 function directoryTable() {
   let ls = sortAccounts()
   return panel(
-    ls.length + ' accounts',
+    ls.length + ' leads',
     table(
-      (role === 1 ? 'Select|' : '') +
-        'Account|Contact|Stage|Plan|Employee|Callback|Action',
+      (role ? 'Select|' : '') +
+        (h ? 'Company' : 'College') +
+        '|Contact|Stage|Plan|Employee|Callback|Action',
       ls
         .map((l) =>
           tr(
-            ...(role === 1
+            ...(role
               ? [
                   '<input type="checkbox" aria-label="Select ' +
                     esc(l.name) +
@@ -5149,7 +5759,7 @@ function directoryTable() {
         )
         .join(''),
     ),
-    role === 1 ? action('users', 'Assign selected', 'assignSelected()') : '',
+    role ? action('users', 'Assign selected', 'assignSelected()') : '',
   )
 }
 function assignSelected() {
@@ -5157,11 +5767,11 @@ function assignSelected() {
     document.querySelectorAll('#content input:checked'),
     (x) => +x.value,
   )
-  if (!ids.length) return toast('Select at least one account first.')
-  if (ids.some((id) => db.list[id].stage === 6))
-    return toast('Exclude won accounts to keep revenue attribution.')
+  if (!ids.length) return toast('Select at least one lead first.')
+  if (ids.some((id) => isWonStage(db.list[id].stage)))
+    return toast('Exclude won leads to keep revenue attribution.')
   openForm(
-    'Assign ' + ids.length + ' accounts',
+    'Assign ' + ids.length + ' leads',
     pick('rep', 'New owner', people, -1, 'Choose an employee') +
       '<small>Existing calendar events stay with the original host.</small>',
     (d) => {
@@ -5173,25 +5783,39 @@ function assignSelected() {
   )
 }
 function deals() {
-  let ls = visible().filter((l) => l.stage === 5 || l.stage === 6)
+  let ls = visible().filter(
+    (l) =>
+      isWonStage(l.stage) ||
+      l.stage === 5 ||
+      (!h && [9, 4, 10].includes(l.stage)),
+  )
+  const pending = ls.filter(active),
+    signed = ls.filter((l) => isWonStage(l.stage))
   return (
-    heading(h ? 'Deals & proposals' : 'Deals & MOU', 'Stages 6–7', scope()) +
+    heading(
+      h ? 'Deals & proposals' : 'Deals & MOU',
+      'Agreements and closed sales',
+      scope(),
+    ) +
     kpis(
-      metric('Combined value', money(sum(ls)), ls.length + ' opportunities'),
-      metric(stages[5], ls.filter((l) => l.stage === 5).length, 'Pending'),
-      metric(stages[6], ls.filter((l) => l.stage === 6).length, 'All wins'),
+      metric('Combined value', short(sum(ls)), ls.length + ' opportunities'),
+      metric('In progress', pending.length, short(sum(pending)) + ' potential'),
+      metric('Won', signed.length, short(sum(signed)) + ' booked'),
     ) +
     segment(
-      ['All deals', stages[5], stages[6]],
+      ['All deals', 'In progress', 'Won'],
       dealTab,
       (i) => 'dealTab=' + i + ';draw()',
     ) +
     panel(
       'Agreements',
       table(
-        'Account|Stage|Plan|Employee|Close date|Value',
+        (h ? 'Company' : 'College') + '|Stage|Plan|Employee|Close date|Value',
         ls
-          .filter((l) => !dealTab || l.stage === dealTab + 4)
+          .filter(
+            (l) =>
+              !dealTab || (dealTab === 1 ? active(l) : isWonStage(l.stage)),
+          )
           .map((l) =>
             tr(
               linkTo(esc(l.name), 'detail(' + l.id + ')'),
@@ -5217,66 +5841,12 @@ function teamDirectory() {
           calls = c.filter((x) => x.rep === i).length
         return panel(
           avatar(i),
-          `<p>${depts[teamOf(i)]} · ${roster()[1][teamOf(i)]} · ${ls.length} accounts</p><div class="line">Calls today · ${calls} / ${target()}${meter(calls, target())}</div><h3>${money(sum(ls.filter(active)))} open</h3><div class="row line">${btn('Performance', 'repFilter(' + i + ')')}${action('calendar-days', 'Calendar', 'who=' + i + ';mode="week";navigate(3)')}</div>`,
+          `<p>${depts[teamOf(i)]} · ${roster()[1][teamOf(i)]} · ${ls.length} leads</p><div class="line">Calls today · ${calls} / ${target()}${meter(calls, target())}</div><h3>${money(sum(ls.filter(active)))} open</h3><div class="row line">${btn('Performance', 'repFilter(' + i + ')')}${action('calendar-days', 'Calendar', 'who=' + i + ';mode="week";navigate(3)')}</div>`,
         )
       })
       .join('') +
     '</div>'
   )
-}
-function attendance() {
-  let status = ['Present', 'Late', 'Absent', 'Signed out'],
-    signins = [
-      '09:10',
-      '09:45',
-      '10:48',
-      '—',
-      '09:55',
-      '09:30',
-      '09:18',
-      '10:22',
-      '09:34',
-      '09:42',
-    ],
-    a =
-      db.attendance?.day === today() ? db.attendance.data : [...baseAttendance]
-  return (
-    heading('Attendance', 'Sample roster · ' + dayOf(today()), scope()) +
-    kpis(
-      ...status.map((s, i) =>
-        metric(s, names().filter((n) => a[n] === i).length, 'Today'),
-      ),
-    ) +
-    panel(
-      'Today’s roster',
-      table(
-        'Employee|Department|Sample sign-in|Status',
-        names()
-          .map((i) =>
-            tr(
-              avatar(i),
-              depts[teamOf(i)],
-              signins[i],
-              role === 1
-                ? select(
-                    'Status for ' + people[i],
-                    status,
-                    a[i],
-                    'updateStatus(' + i + ',+this.value)',
-                  )
-                : status[a[i]],
-            ),
-          )
-          .join(''),
-      ),
-    )
-  )
-}
-function updateStatus(i, v) {
-  if (db.attendance?.day !== today())
-    db.attendance = { day: today(), data: [...baseAttendance] }
-  db.attendance.data[i] = v
-  commit('Attendance updated')
 }
 function playbook() {
   return (
@@ -5306,7 +5876,7 @@ function playbook() {
       .join('') +
     panel(
       'Working a lead',
-      '<p>Add a verified phone or personal LinkedIn profile before moving a lead out of Start. Use Log call to set a callback, or schedule a demo in Meetings. Time blocks reserve availability without a meeting link.</p>',
+      '<p>Add a verified phone or personal LinkedIn profile before advancing a lead. Drag left to mark it Not interested. Use Log call to set a callback, or schedule a demo in Meetings. Time blocks reserve availability without a meeting link.</p>',
     )
   )
 }
@@ -5314,20 +5884,12 @@ function settings() {
   return (
     heading('Settings', 'Workspace preferences') +
     panel(
-      'Appearance',
-      segment(
-        ['Light', 'Dark'],
-        db.dark ? 1 : 0,
-        (i) => 'db.dark=' + !!i + ';commit("Theme saved")',
-      ),
-    ) +
-    panel(
       'Workspace targets',
       `<div class="grid">${field('calls', 'Daily calls per person', target(), 'number', 'id="dailyTarget" min="1" max="999" required' + (role ? '' : ' disabled'))}${field('revenue', 'Monthly bookings per person (₹)', goalPerRep(), 'number', 'id="monthlyTarget" min="1" max="999999999" required' + (role ? '' : ' disabled'))}</div>${role ? action('check', 'Save targets', 'setGoals()', 'primary') : '<small>Team leads and executives manage targets.</small>'}`,
     ) +
     panel(
       'Demo data',
-      '<p>Only this browser stores changes. Resetting replaces the sample records and calendar for ' +
+      '<p>Only this browser stores changes. Resetting replaces the records, calendar, attendance and draft payslips for ' +
         product +
         '.</p>',
       btn('Reset demo', 'resetDemo()', 'danger'),
@@ -5395,28 +5957,37 @@ function logRows(c) {
     icon(
       'chevron-left',
       'Earlier page',
-      'logPage=Math.max(0,logPage-1);draw()',
+      'logPage=Math.max(0,logPage-1);refreshLogs()',
     ) +
     '<small>Page ' +
     (logPage + 1) +
     ' of ' +
     pages +
     '</small>' +
-    icon('chevron-right', 'Next page', 'logPage++;draw()') +
+    icon('chevron-right', 'Next page', 'logPage++;refreshLogs()') +
     '</div>'
   return panel(
-    'Timestamped call log',
+    'Call history · ' + c.length,
     table(
-      'Date and time|Employee|Account|Outcome|Notes',
+      'Date and time|Employee|' +
+        (h ? 'Company' : 'College') +
+        ' / contact|Outcome|Discussion|Stage after call|Next step|',
       c
         .slice(logPage * 40, logPage * 40 + 40)
         .map((x) =>
           tr(
             niceDate(x.time),
-            repName(x.rep),
-            linkTo(esc(db.list[x.id].name), 'detail(' + x.id + ')'),
+            esc(x.by || repName(x.rep)),
+            linkTo(esc(db.list[x.id].name), 'detail(' + x.id + ')') +
+              '<small>' +
+              esc(x.person || db.list[x.id].contact) +
+              '</small>',
             outcomes()[x.out],
             '<div class="notes">' + esc(noteText(x)) + '</div>',
+            x.stage != null ? badge(+x.stage) : '—',
+            esc(x.next || '') +
+              (x.due ? '<small>' + niceDate(x.due) + '</small>' : ''),
+            btn('History', 'thread(' + x.id + ')'),
           ),
         )
         .join(''),
@@ -5425,6 +5996,7 @@ function logRows(c) {
   )
 }
 
+const beforeDemo = (s) => [0, 1, 2, 8].includes(s)
 let viewDay, miniMonth, mode
 const pad = (n) => String(n).padStart(2, '0')
 const hhmm = (m) => pad(Math.floor(m / 60)) + ':' + pad(m % 60)
@@ -5545,6 +6117,7 @@ function chooseDate(date) {
   miniMonth = date.slice(0, 7)
 }
 function goDay(date) {
+  if ($('mini')) $('modal').close()
   chooseDate(date)
   draw()
 }
@@ -5554,6 +6127,10 @@ function slideMonth(n) {
   miniMonth = day(d).slice(0, 7)
   $('mini').innerHTML = miniCalendar()
 }
+function pickDate() {
+  miniMonth = viewDay.slice(0, 7)
+  openForm('Choose a date', '<div id="mini">' + miniCalendar() + '</div>')
+}
 function miniCalendar() {
   let start = monday(miniMonth + '-01'),
     dates = new Set(events().map((e) => e.date))
@@ -5562,7 +6139,7 @@ function miniCalendar() {
     .map((x) => '<small>' + x + '</small>')
     .join('')}${seq(42, (i) => {
     let d = shift(start, i)
-    return `<button aria-label="${d}" onclick="goDay('${d}')" class="${d === viewDay ? 'chosen' : d === today() ? 'todayDate' : d.slice(0, 7) !== miniMonth ? 'faint' : ''} ${dates.has(d) ? 'booked' : ''}">${+d.slice(-2)}</button>`
+    return `<button type="button" aria-label="${d}" onclick="goDay('${d}')" class="${d === viewDay ? 'chosen' : d === today() ? 'todayDate' : d.slice(0, 7) !== miniMonth ? 'faint' : ''} ${dates.has(d) ? 'booked' : ''}">${+d.slice(-2)}</button>`
   })}</div>`
 }
 function agendaEntry(e) {
@@ -5602,7 +6179,7 @@ function calendar() {
     ...(names().length === 1 ? ['week'] : []),
     'agenda',
   ]
-  let toolbar = `<div class="row toolbar">${btn('Today', 'goDay(today())')}${icon('chevron-left', 'Previous period', 'goDay(shift(viewDay,-' + steps + '))')}${icon('chevron-right', 'Next period', 'goDay(shift(viewDay,' + steps + '))')}<strong>${range}</strong><div class="push">${segment(
+  let toolbar = `<div class="row toolbar">${btn('Today', 'goDay(today())')}${icon('chevron-left', 'Previous period', 'goDay(shift(viewDay,-' + steps + '))')}${icon('chevron-right', 'Next period', 'goDay(shift(viewDay,' + steps + '))')}<button class="dateLauncher" onclick="pickDate()" aria-label="Choose a date">${svg('calendar-days', 17)}${range}${svg('chevron-down', 15)}</button><div class="push">${segment(
     options.map((x) =>
       x === 'team' ? 'Team day' : x === 'week' ? 'Week' : 'Agenda',
     ),
@@ -5644,7 +6221,7 @@ function calendar() {
           : action('lock', 'Block time', 'eventForm(2)') +
             action('plus', 'New meeting', 'eventForm()', 'primary')),
     ) +
-    `<div class="calLayout"><section class="box calendar">${toolbar}${mode === 'agenda' ? '<div class="agendaList">' + (dayList.map(agendaEntry).join('') || empty('Nothing scheduled for this day.')) + '</div>' : cal}<div class="row legend">${eventTypes.map((s, i) => '<span class="badge" style="--tone:' + eventColor[i] + '"><i></i>' + s + '</span>').join('')}<small>${mode === 'agenda' || role === 2 ? '' : 'Select a free slot to book.'}</small></div></section><div class="stack calSide">${nextCard()}<div class="box" id="mini">${miniCalendar()}</div>${panel(dayOf(viewDay, { weekday: 'long', day: 'numeric', month: 'short' }), dayList.map(agendaEntry).join('') || empty('No bookings'), '<small>' + dayList.length + ' events</small>')}</div></div>`
+    `${nextCard()}<section class="box calendar wideCalendar">${toolbar}${mode === 'agenda' ? '<div class="agendaList">' + (dayList.map(agendaEntry).join('') || empty('Nothing scheduled for this day.')) + '</div>' : cal}<div class="row legend">${eventTypes.map((s, i) => '<span class="badge" style="--tone:' + eventColor[i] + '"><i></i>' + s + '</span>').join('')}<small>${mode === 'agenda' || role === 2 ? '' : 'Select a free slot to book.'}</small></div></section>${mode === 'agenda' ? '' : panel(dayOf(viewDay, { weekday: 'long', day: 'numeric', month: 'short' }), dayList.map(agendaEntry).join('') || empty('No bookings'), '<small>' + dayList.length + ' events</small>')}`
   )
 }
 function focusCalendar() {
@@ -5780,9 +6357,9 @@ function eventForm(
           'Choose a lead assigned to this employee. Assign open leads in the pipeline first.',
         )
       let l = db.list[value.lead]
-      if (value.type === 1 && l?.stage < 3 && !l.verified)
+      if (value.type === 1 && l && beforeDemo(l.stage) && !l.verified)
         return error('Verify the lead’s contact before moving it to a demo.')
-      if (value.type === 1 && l?.stage < 3) move(l, 3)
+      if (value.type === 1 && l && beforeDemo(l.stage)) move(l, 3)
       if (l && value.type === 1) l.lastTouch = now()
       if (old) Object.assign(old, value)
       else db.events.push(value)
@@ -5914,7 +6491,9 @@ function demos() {
   const upcoming = events().filter((e) => e.type === 1 && !ended(e)),
     ids = new Set(upcoming.map((e) => e.lead))
   const need = visible().filter(
-    (l) => [1, 2, 3].includes(l.stage) && !ids.has(l.id),
+    (l) =>
+      (l.stage === 3 || (l.stage !== 0 && beforeDemo(l.stage))) &&
+      !ids.has(l.id),
   )
   return (
     heading(
@@ -5939,7 +6518,7 @@ function demos() {
     panel(
       'To be scheduled',
       table(
-        'Account|Stage|Employee|Next step',
+        (h ? 'Company' : 'College') + '|Stage|Employee|Next step',
         need
           .map((l) =>
             tr(
@@ -6020,8 +6599,33 @@ let trendRange = 1,
   accountSort = 0,
   planFilter = -1,
   rankOrder = 0
-const rangeLabels = ['30 days', '13 weeks', '12 months']
-const reportEnd = () => (month ? shift(key(month - 1) + '-01', -1) : today())
+const rangeLabels = [
+  'Last 30 days',
+  'Last 13 weeks',
+  'Last 12 months',
+  'Today',
+  'Yesterday',
+  'Last 7 days',
+  'Last 6 months',
+]
+const rangeSelect = () =>
+  select(
+    'Date range',
+    rangeLabels,
+    trendRange,
+    'trendRange=+this.value;logPage=0;draw()',
+  )
+const rangeMonths = () => trendRange === 2 || trendRange === 6
+const reportEnd = () => (trendRange === 4 ? shift(today(), -1) : today())
+const rangeSize = () => [30, 13, 12, 1, 1, 7, 6][trendRange]
+const rangeSpan = () => (trendRange === 1 ? 7 : 1)
+const dateRange = () => [
+  rangeMonths()
+    ? key(rangeSize() - 1) + '-01'
+    : shift(reportEnd(), 1 - rangeSpan() * rangeSize()),
+  reportEnd(),
+]
+const monthEnd = () => (month ? shift(key(month - 1) + '-01', -1) : today())
 const summaryMoney = (n) =>
   n >= 100000
     ? short(n)
@@ -6035,29 +6639,27 @@ const planLabels = () =>
     : ['Starter', 'Growth', 'Pro', 'University']
 const trendData = (ls) => {
   const end = reportEnd(),
-    qty = [30, 13, 12][trendRange],
-    span = trendRange === 0 ? 1 : 7
-  const won = ls.filter((l) => l.stage === 6 && l.won)
+    qty = rangeSize(),
+    span = rangeSpan()
+  const won = ls.filter((l) => isWonStage(l.stage) && l.won)
   function collection(offset) {
     return Array.from({ length: qty }, (_, i) => {
       const back = qty - 1 - i + offset
-      let first =
-        trendRange === 2
-          ? key(month + back) + '-01'
-          : shift(end, 1 - (back + 1) * span)
-      let last =
-        trendRange === 2
-          ? back === 0
-            ? end
-            : shift(key(month + back - 1) + '-01', -1)
-          : shift(end, -back * span)
+      let first = rangeMonths()
+        ? key(back) + '-01'
+        : shift(end, 1 - (back + 1) * span)
+      let last = rangeMonths()
+        ? back === 0
+          ? end
+          : shift(key(back - 1) + '-01', -1)
+        : shift(end, -back * span)
       let accounts = won.filter((l) => l.won >= first && l.won <= last)
       return {
         first,
         last,
         accounts,
         v: sum(accounts),
-        label: trendRange === 2 ? monthShort(first) : dayOf(first),
+        label: rangeMonths() ? monthShort(first) : dayOf(first),
       }
     })
   }
@@ -6132,10 +6734,10 @@ function mixBar(accounts) {
   return `<div class="mix"><div class="mixHead">Revenue by plan</div><div class="strip">${values.map((v, i) => (v ? `<i style="flex:${v};background:${colors[i]}"></i>` : '')).join('')}</div><div class="mixLabels" style="--columns:${plans.length}">${values.map((v, i) => `<button onclick="openWon(trend.accounts.filter(l=>l.plan===${i}),planNames()[${i}])" title="${planNames()[i]} · ${money(v)}"><i style="background:${colors[i]}"></i>${planLabels()[i]}<b>${shares[i]}%</b></button>`).join('')}</div></div>`
 }
 const bucketLabel = (p) =>
-  trendRange === 2
+  rangeMonths()
     ? dayOf(p.first, { month: 'long', year: 'numeric' })
     : dayOf(p.first) +
-      (trendRange === 0 ? '' : ' – ' + dayOf(p.last)) +
+      (p.first === p.last ? '' : ' – ' + dayOf(p.last)) +
       ' ' +
       p.last.slice(0, 4)
 function bookedChart() {
@@ -6147,6 +6749,12 @@ function bookedChart() {
       : !previous
         ? 'New revenue'
         : pct(Math.abs(diff), previous)
+  if (data.length === 1) {
+    return `<section class="box booked"><div class="row bookedTop"><h2>Booked revenue</h2><small class="push">${rangeLabels[trendRange]}</small></div>
+    <div class="row chartTotal"><button class="plain countUp" onclick="openWon(trend.accounts,'Booked revenue')">${money(current)}</button></div>
+    <p>${accounts.length} deals · ${display} ${diff > 0 ? 'higher' : diff < 0 ? 'lower' : ''} vs the day before</p>
+    <div class="oneDay">${[data[0], prior[0]].map((p, i) => `<button class="plain" onclick="openWon(trend.${i ? 'prior' : 'data'}[0].accounts,'${dayOf(p.first)}')"><span class="row">${dayOf(p.first)} · ${p.accounts.length} deals<b class="push">${money(p.v)}</b></span>${meter(p.v, Math.max(current, previous))}</button>`).join('')}</div>${mixBar(accounts)}</section>`
+  }
   const coords = (items) =>
     items.map((p, i) => [
       (1000 * i) / (items.length - 1),
@@ -6165,8 +6773,8 @@ function bookedChart() {
   return `<section class="box booked">
  <div class="row bookedTop"><h2>Booked revenue</h2><div class="chartLegend push"><span><i></i>Selected period</span><span title="${rangeText(prior)}"><i></i>Previous period</span></div></div>
  <div class="row chartTotal"><button class="plain countUp" onclick="openWon(trend.accounts,'Booked revenue')">${money(current)}</button>
- <button class="delta ${diff < 0 ? 'behind' : ''}" onclick="openWon(trend.prior.flatMap(x=>x.accounts),'Previous period')" title="${rangeText(prior)} · ${money(previous)}">${diff ? svg(diff > 0 ? 'trending-up' : 'trending-down', 14) : ''}${display} <span>vs prior ${rangeLabels[trendRange]}</span></button></div>
- <p>${rangeText(data)} · ${['Daily', 'Weekly', 'Monthly'][trendRange]} bookings</p>
+ <button class="delta ${diff < 0 ? 'behind' : ''}" onclick="openWon(trend.prior.flatMap(x=>x.accounts),'Previous period')" title="${rangeText(prior)} · ${money(previous)}">${diff ? svg(diff > 0 ? 'trending-up' : 'trending-down', 14) : ''}${display} <span>vs previous period</span></button></div>
+ <p>${rangeText(data)} · ${rangeMonths() ? 'Monthly' : trendRange === 1 ? 'Weekly' : 'Daily'} bookings</p>
  <div class="plot"><div class="yLabels">${seq(5, (i) => `<span style="top:${25 * i}%">${summaryMoney(((4 - i) * high) / 4)}</span>`)}</div>
  <div id="curveArea">
  <svg class="curve" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
@@ -6218,6 +6826,7 @@ function pointAt(i) {
 }
 function initTrend() {
   const area = $('curveArea')
+  if (!area) return
   const points = Array.from(area.querySelectorAll('button'))
   function hide() {
     $('pointTip').hidden = $('cursor').hidden = true
@@ -6243,9 +6852,9 @@ function initTrend() {
 }
 function monthPace(wins, goal) {
   const revenue = sum(wins),
-    label = monthShort(reportEnd()),
+    label = monthShort(monthEnd()),
     days = Number(shift(key(month - 1) + '-01', -1).slice(-2)),
-    elapsed = Number(reportEnd().slice(-2))
+    elapsed = Number(monthEnd().slice(-2))
   const progress = revenue / goal
   const amount = Math.abs(goal - revenue)
   const count = Math.ceil(days / 2),
@@ -6260,7 +6869,7 @@ function monthPace(wins, goal) {
           : 'Behind pace'
   return `<section class="box pace">
  <div class="row"><h2>Monthly target</h2><span class="delta push ${['Goal met', 'On pace'].includes(status) ? '' : 'behind'}"><i></i>${status}</span></div>
- <p>${mon(month)} · ${amount ? summaryMoney(amount) + (progress >= 1 ? ' above goal' : ' to go') : 'Target reached'}</p>
+ <div class="row pacePeriod">${monthSelector()}<small>${amount ? summaryMoney(amount) + (progress >= 1 ? ' above goal' : ' to go') : 'Target reached'}</small></div>
  <div class="paceValue"><b class="countUp">${pct(revenue, goal)}</b> <span>${short(revenue)} of ${short(goal)}</span></div>
  <div class="paceGraph"><i style="bottom:${(100 * goal) / scale}%"><span>Goal ${short(goal)}</span></i>
  ${seq(count, (i) => {
@@ -6314,7 +6923,7 @@ function chooseFilters() {
         pick('employee', 'Employee', people, who, 'All employees')
       : '') +
       `<label>${h ? 'Segment' : 'State'}${filterSelect('region', area, region)}</label><label>Partner${filterSelect('channel', (l) => l.partner, channel)}</label>` +
-      '<p>Location and partner filters apply to accounts and bookings. Calls, calendar and targets use the selected employees.</p>' +
+      '<p>Location and partner filters apply to leads, bookings and their calls. Calendar and targets use the selected employees.</p>' +
       btn('Reset filters', 'resetFilters();modal.close();draw()', 'ghost'),
     (d) => {
       dept = Number(d.department ?? -1)
@@ -6374,19 +6983,20 @@ function dashboard() {
   const filterText = activeFilters.length
     ? 'Filters · ' + activeFilters.length
     : 'Filters'
-  const label = monthShort(reportEnd())
+  const label = monthShort(monthEnd())
+  trend = trendData(ls)
   const overall =
     role === 2
-      ? `${wins.length} deals booked in ${label} for ${money(revenue)}. ${revenue >= goal ? 'Monthly target met.' : short(goal - revenue) + ' below the monthly target.'}`
+      ? `${money(trend.current)} booked across ${trend.accounts.length} deals · ${ls.filter(late).length} callbacks overdue.`
       : role
         ? `${met} of ${reps.length} employees reached today's call target. ${ls.filter(late).length} callbacks are overdue.`
         : `${calls.length} of ${target()} calls logged today. ${ls.filter(late).length} overdue callbacks and ${ls.filter(dueNow).length} due by tonight.`
-  trend = trendData(ls)
-  const top = `<div class="heroTitle"><div class="intro"><div class="datePill"><i></i>${dayOf(today(), { weekday: 'long', month: 'long', day: 'numeric' })} · ${roles[role]}</div>
+  const selectedCalls = rangeCalls()
+  const top = `<div class="heroTitle"><div class="intro"><div class="row introLine"><div class="datePill"><i></i>${dayOf(today(), { weekday: 'long', month: 'long', day: 'numeric' })} · ${roles[role]}</div>${presenceSummary()}</div>
  <h1>Good ${greeting}, ${profileName().split(' ')[0]}</h1><p>${overall}</p></div>
- <div class="heroControls">${segment(rangeLabels, trendRange, (i) => 'trendRange=' + i + ';draw()')}${monthSelector()}${action('sliders-horizontal', filterText, 'chooseFilters()', 'primary')}</div></div>
- ${activeFilters.length ? `<div class="row filters"><b>${esc(activeFilters.join(' · '))}</b>${linkTo('Clear filters', 'resetFilters();draw()')}${region || channel ? '<small>Account filters apply only to leads and bookings.</small>' : ''}</div>` : ''}
- <div class="heroPanels">${bookedChart()}${monthPace(wins, goal)}${nextAgenda()}</div>`
+ <div class="heroControls">${scope()}${rangeSelect()}${action('sliders-horizontal', filterText, 'chooseFilters()')}${logButton()}</div></div>
+ ${activeFilters.length ? `<div class="row filters"><b>${esc(activeFilters.join(' · '))}</b>${linkTo('Clear filters', 'resetFilters();draw()')}${region || channel ? '<small>Location and partner filters include related calls.</small>' : ''}</div>` : ''}
+ ${periodSummary(selectedCalls)}<div class="heroPanels">${bookedChart()}${monthPace(wins, goal)}${nextAgenda()}</div>`
   const changeText =
     (change === 0
       ? 'No change'
@@ -6406,7 +7016,7 @@ function dashboard() {
       'Calls in ' + label,
       c.length.toLocaleString('en-IN'),
       connected(c) + ' connected · ' + booked(c) + ' demos',
-      role === 2 ? 'navigate(2)' : 'monthlyActivity()',
+      'monthlyActivity()',
     ),
     stat(
       'Target reached',
@@ -6429,7 +7039,8 @@ function dashboard() {
     panel(
       'Won deals · ' + mon(month),
       table(
-        'Account|Employee|Plan|Close date|Booked revenue',
+        (h ? 'Company' : 'College') +
+          '|Employee|Plan|Close date|Booked revenue',
         wins
           .sort((a, b) => b.won.localeCompare(a.won))
           .map((l) =>
@@ -6444,13 +7055,14 @@ function dashboard() {
           .join(''),
       ),
     ) +
-    `<details class="explain box"><summary>How these numbers are calculated</summary><p>Booked revenue is the plan value of won deals, grouped by close date and current owner. The line chart ends on ${dayOf(reportEnd())} and compares consecutive periods of the selected length. Each target bar shows cumulative bookings for two more days. The monthly goal is ${money(goalPerRep())} per employee. Demos count calls marked as booked. The monthly change uses the full previous month. Payments are separate from bookings. ₹1L = ₹1,00,000. ₹1Cr = ₹1,00,00,000.</p></details>`
+    `<details class="explain box"><summary>How these numbers are calculated</summary><p>Booked revenue is the plan value of won deals, grouped by close date and current owner. The selected range ends on ${dayOf(reportEnd())} and compares consecutive periods. Six and twelve months include this month to date. Each target bar shows cumulative bookings for two more days. The monthly goal is ${money(goalPerRep())} per employee. Demos count calls marked as booked. The monthly change uses the full previous month. Payments are separate from bookings. ₹1L = ₹1,00,000. ₹1Cr = ₹1,00,00,000.</p></details>`
   const liveSection =
     `<div class="row sectionTitle"><h2>Live pipeline</h2><small>Current stages and callbacks</small></div>` +
     liveMetrics(ls) +
-    `<div class="grid">${byStage(ls)}${byPlan(ls)}</div><div class="grid">${byArea(ls.filter(active))}${panel('Pipeline health', health(ls), '<small>Current accounts</small>')}</div>`
+    `<div class="grid">${byStage(ls)}${byPlan(ls)}</div><div class="grid">${byArea(ls.filter(active))}${panel('Pipeline health', health(ls), '<small>Current leads</small>')}</div>`
   return (
     top +
+    recentPanel(selectedCalls) +
     (role === 2
       ? report + liveSection + urgent(ls)
       : (role ? dailyRows(dayCalls(), ls) : '') +
@@ -6475,6 +7087,79 @@ function monthlyActivity() {
   )
 }
 
+function periodSummary(calls) {
+  const reached = connected(calls)
+  const items = [
+    [
+      'phone-call',
+      'Calls logged',
+      calls.length.toLocaleString('en-IN'),
+      'navigate(2)',
+    ],
+    [
+      'user-round-check',
+      'Connected',
+      reached.toLocaleString('en-IN'),
+      'viewCalls(1)',
+    ],
+    [
+      'presentation',
+      h ? 'Walkthroughs booked' : 'Demos booked',
+      booked(calls),
+      'viewCalls(2)',
+    ],
+    [
+      'file-pen-line',
+      'Deals won',
+      trend.accounts.length,
+      "openWon(trend.accounts,'Deals won')",
+    ],
+  ]
+  return `<section class="box periodSummary"><div><b>${rangeLabels[trendRange]}</b><small>${names().length === 1 ? people[names()[0]] : names().length + ' employees'}</small></div>${items.map(([glyph, title, value, fn]) => `<button class="plain" onclick="${fn}"><span>${svg(glyph, 17)}</span><div><small>${title}</small><strong class="countUp">${value}</strong></div></button>`).join('')}${action('chevron-right', 'Call log', 'navigate(2)', 'ghost')}</section>`
+}
+function recentPanel(calls) {
+  const latest = new Map()
+  for (const c of calls) {
+    if (!latest.has(c.id)) latest.set(c.id, c)
+    if (latest.size === 3) break
+  }
+  const cards = [...latest.values()]
+    .map((c) => {
+      const l = db.list[c.id]
+      return `<button class="plain recentNote" onclick="thread(${l.id})"><small>${svg('phone', 13)} ${esc(c.by || repName(c.rep))} · ${niceDate(c.time)}</small><b>${esc(l.name)}</b><p>${esc(c.person || l.contact)} · ${outcomes()[c.out]}</p><span>${esc(noteText(c))}</span><small>${c.due ? 'Callback · ' + niceDate(c.due) : esc(c.next) || 'View call history'} ${svg('arrow-right', 13)}</small></button>`
+    })
+    .join('')
+  const peopleReport =
+    role && names().length > 1
+      ? `<details class="periodDetails"><summary>Compare employees · ${rangeLabels[trendRange]}</summary>${table(
+          'Employee|Calls|Connected|Demos|Deals won|Booked revenue',
+          names()
+            .map((i) => {
+              const rows = calls.filter((c) => c.rep === i),
+                won = trend.accounts.filter((l) => l.owner === i)
+              return tr(
+                linkTo(avatar(i), 'repFilter(' + i + ')'),
+                rows.length,
+                connected(rows),
+                booked(rows),
+                won.length,
+                money(sum(won)),
+              )
+            })
+            .join(''),
+        )}</details>`
+      : ''
+  const shortcut =
+    role === 2 ? action('wallet', 'Payroll & targets', 'openPayroll()') : ''
+  return panel(
+    'Recent calls · ' + rangeLabels[trendRange],
+    (cards
+      ? '<div class="recentGrid">' + cards + '</div>'
+      : empty('No calls for this period')) + peopleReport,
+    `<div class="row">${shortcut}${btn('All calls', 'navigate(2)')}</div>`,
+  )
+}
+
 // Local, offline entry points. The optional dashboard shortcut opens a sample executive profile.
 function boot(preview = false) {
   login(preview ? 0 : -1)
@@ -6493,12 +7178,10 @@ const initials = (name) =>
     .toUpperCase()
 function renderFrame() {
   const overdue = visible().filter(dueNow).length
-  const main = [0, 1, 5, 4, 3, 2, ...(role ? [9] : [])]
-  const extra = [6, 7, ...(role ? [8] : []), 10, 11]
+  const main = [0, 1, 5, 4, 2, 3, 8]
+  const extra = [...(role ? [9] : []), 6, 7, 10, 11]
   const activeExtra = extra.includes(page)
-  const label = (i) =>
-    ['Overview', 'Pipeline', 'Activity', 'Meetings', 'Today', 'Accounts'][i] ||
-    pages[i]
+  const label = (i) => pages[i]
   const navItem = (i) =>
     `<button class="tab ${i === page ? 'active' : ''}" ${i === page ? 'aria-current="page"' : ''} aria-label="${label(i)}" title="${pages[i]}" onclick="navigate(${i})">${label(i)}</button>`
   const dropdown = (ids, cl) =>
@@ -6509,7 +7192,6 @@ function renderFrame() {
   <nav class="pills" aria-label="Main"><i class="slider"></i>${main.map(navItem).join('')}<div class="menuBox"><button class="tab ${activeExtra ? 'active' : ''}" aria-expanded="false" onclick="toggleMenu('moreMenu',this)">${activeExtra ? label(page) : 'More'} ${svg('chevron-down', 12)}</button>${dropdown(extra, 'moreMenu')}</div></nav>
   <div class="tools"><button class="find" aria-label="Search pages and leads" onclick="searchAll()">${svg('search', 16)}<span>Search</span><kbd>⌘K</kbd></button>
   ${role === 2 ? action('printer', '<span>Print</span>', 'window.print()', 'primary printBtn') : `<button class="primary newBtn" aria-label="Add ${h ? 'Lead' : 'College'}" title="Add ${h ? 'lead' : 'college'}" onclick="detail(-1)">${svg('plus', 16)}<span>New</span></button>`}
-  ${icon(db.dark ? 'sun' : 'moon', db.dark ? 'Light mode' : 'Dark mode', 'db.dark=!db.dark;save();draw()')}
   <button class="icon notify" title="Notifications" aria-label="Notifications" onclick="notifications()">${svg('bell', 17)}${overdue ? '<b>' + overdue + '</b>' : ''}</button>
   <button class="profileButton" title="${profileName()} · Switch profile" aria-label="Workspace and profile" onclick="profileMenu()">${initials(profileName())}<i></i></button></div>
   </header>
@@ -6747,7 +7429,15 @@ function pipeline() {
     heading(
       'Pipeline',
       open.length + ' active leads · ' + short(sum(open)) + ' open value',
-      scope(),
+      scope() +
+        (role === 2
+          ? action(
+              'plus',
+              h ? 'Add lead' : 'Add college',
+              'detail(-1)',
+              'primary',
+            )
+          : ''),
     ) +
     `<div class="row leadTools">${segment(['Board', 'All deals', 'Won & lost'], boardMode, (i) => 'boardMode=' + i + ';draw()')}${values('All sources', ['Open pool', 'Assigned'], subset, 'subset=this.value;board()')}${geography()}${searchField('board()')}</div><div id="steps"></div><div id="board" class="board"></div>`
   )
@@ -6759,15 +7449,15 @@ function board(limit = 18) {
     $('board').innerHTML = directoryTable()
     return
   }
-  const columns = stages.map((name, i) => ({
-    name,
+  const columns = stageOrder().map((i) => ({
+    name: stages[i],
     i,
     items: ls.filter((l) => l.stage === i),
   }))
   $('steps').innerHTML = columns
     .map(
       ({ name, i, items }) =>
-        `<button class="summaryStage" title="${name} · ${money(sum(items))}" style="--tone:${colors[i]}" onclick="document.getElementById('stage${i}').scrollIntoView({inline:'start',block:'nearest',behavior:reduced()?'instant':'smooth'})"><span>${name}</span><b class="countUp">${short(sum(items))}</b>${meter(items.length, ls.length)}</button>`,
+        `<button class="summaryStage" aria-label="${name}, ${items.length} leads" title="${name} · ${money(sum(items))}" style="--tone:${colors[i]}" onclick="document.getElementById('stage${i}').scrollIntoView({inline:'start',block:'nearest',behavior:reduced()?'instant':'smooth'})"><span>${name} · ${items.length}</span><b class="countUp">${short(sum(items))}</b>${meter(items.length, ls.length)}</button>`,
     )
     .join('')
   $('board').innerHTML = columns
@@ -6781,9 +7471,10 @@ function board(limit = 18) {
        (
          l,
          n,
-       ) => `<div class="card" data-n="${n}" draggable="${role !== 2}" ondragstart="event.dataTransfer.setData('text/aivi','${l.id}')">
- <div class="row"><button class="plain grow" onclick="detail(${l.id})"><small>${esc(l.area) || 'New account'} · ${planLabels()[l.plan]}</small><b>${esc(l.name)}</b></button>${icon(role === 2 ? 'chevron-right' : 'pencil', 'View details', 'detail(' + l.id + ')')}</div>
- <div class="row dealValue">${money(plans[l.plan])}${role === 2 ? '' : `<label class="stagePick">Move ${svg('chevron-down', 12)}${select('Move stage', stages, l.stage, 'let n=+this.value;this.value=' + i + ';detail(' + l.id + ',n)')}</label>`}</div>
+       ) => `<div class="card" data-n="${n}" draggable="true" ondragstart="event.dataTransfer.setData('text/aivi','${l.id}')">
+ <div class="row"><button class="plain grow" onclick="detail(${l.id})"><small>${esc(l.area) || 'New lead'} · ${planLabels()[l.plan]}</small><b>${esc(l.name)}</b></button>${icon('pencil', 'View details', 'detail(' + l.id + ')')}</div>
+ <div class="row dealValue">${money(plans[l.plan])}<label class="stagePick">Move ${svg('chevron-down', 12)}${stageMenu('Move stage', l.stage, 'let n=+this.value;this.value=' + i + ';detail(' + l.id + ',n)')}</label></div>
+ ${callPreview(l)}
  <div class="row ownerLine"><span class="avatar" title="${repName(l.owner)}">${l.owner < 0 ? '—' : initials(people[l.owner])}</span><small class="${late(l) ? 'danger' : ''}">${l.due ? niceDate(l.due) : l.won ? 'Won ' + niceDate(l.won) : repName(l.owner)}</small><div class="push">${role === 2 ? '' : icon('phone', 'Log call', 'callForm(' + l.id + ')') + icon('calendar-plus', 'Schedule', 'eventForm(0,-1,' + l.id + ')')}</div></div>
  </div>`,
      )
@@ -6799,19 +7490,19 @@ function expandLanes(limit) {
   )
   board(limit)
   $('board').scrollLeft = offset
-  lanes.forEach((top, i) => ($('stage' + i).scrollTop = top))
+  lanes.forEach((top, n) => ($('stage' + stageOrder()[n]).scrollTop = top))
 }
 function directory() {
   const ls = snapshot()
   const cards = planNames()
     .map((p, i) => {
       const a = ls.filter((l) => l.plan === i)
-      return `<button class="box accountMetric ${planFilter === i ? 'chosen' : ''}" onclick="planFilter=planFilter===${i}?-1:${i};draw()"><span style="background:${colors[i]}">${svg(['layers', 'chart-no-axes-combined', 'building', 'globe'][i], 18)}</span><div><p>${planLabels()[i]}</p><b class="countUp">${short(sum(a))}</b><small>${a.length} accounts · plan value</small></div></button>`
+      return `<button class="box accountMetric ${planFilter === i ? 'chosen' : ''}" onclick="planFilter=planFilter===${i}?-1:${i};draw()"><span style="background:${colors[i]}">${svg(['layers', 'chart-no-axes-combined', 'building', 'globe'][i], 18)}</span><div><p>${planLabels()[i]}</p><b class="countUp">${short(sum(a))}</b><small>${a.length} ${directoryName().toLowerCase()} · plan value</small></div></button>`
     })
     .join('')
   return (
     heading(
-      'Accounts',
+      directoryName(),
       ls.length +
         (h ? ' companies' : ' colleges') +
         ' · ' +
@@ -6820,7 +7511,7 @@ function directory() {
       scope(),
     ) +
     `<div class="grid accountMetrics">${cards}</div><div class="row leadTools">${segment(['Cards', 'List'], directoryMode, (i) => 'directoryMode=' + i + ';draw()')}
- ${select('Stage', stages, filter, 'filter=+this.value;directoryRows()', 'All stages')}${geography()}${searchField('directoryRows()')}${segment(['Open first', 'Value', 'Recent', 'A–Z'], accountSort, (i) => 'accountSort=' + i + ';draw()')}</div><div id="directory"></div>`
+ ${stageMenu('Stage', filter, 'filter=+this.value;directoryRows()', 'All stages')}${geography()}${searchField('directoryRows()')}${segment(['Open first', 'Value', 'Recent', 'A–Z'], accountSort, (i) => 'accountSort=' + i + ';draw()')}</div><div id="directory"></div>`
   )
 }
 function sortAccounts() {
@@ -6867,14 +7558,14 @@ function directoryRows(limit = 30) {
       return `<div class="box accountCard"><div class="row">
   <span class="avatar" style="background:${['#f3dec5', '#dbdccc', '#d7e5f4', '#d3e9df', '#f8d8c9'][l.id % 5]}">${esc(initials(l.name))}</span>
   <button class="plain grow" onclick="detail(${l.id})">${esc(l.name)}<small>${esc(l.area) || 'No location'} · ${planLabels()[l.plan]}</small></button>
-  ${role === 1 && l.stage !== 6 ? `<input type="checkbox" aria-label="Select ${esc(l.name)}" value="${l.id}">` : ''}</div>
+  ${role && !isWonStage(l.stage) ? `<input type="checkbox" aria-label="Select ${esc(l.name)}" value="${l.id}">` : ''}</div>
   <div class="row planPrice"><div><small>Plan value</small><b>${money(amount)}</b></div>${spark ? `<svg class="spark push" role="img" aria-label="Weekly calls over 12 weeks" viewBox="0 0 100 32"><title>Weekly calls · ${values.join(', ')}</title><path d="${spark}L99 31H0Z" fill="currentColor" opacity=".11"/><path class="trace" d="${spark}" pathLength="1" stroke="currentColor" stroke-width="1.35" fill="none"/></svg>` : '<small class="push">No recent calls</small>'}</div>
-  <div class="row">${badge(l.stage)}<button class="plain push" title="${repName(l.owner)}" onclick="detail(${l.id})">${l.owner >= 0 ? people[l.owner].split(' ')[0] : 'Pool'}</button></div></div>`
+  ${callPreview(l)}<div class="row">${badge(l.stage)}<button class="plain push" title="${repName(l.owner)}" onclick="detail(${l.id})">${l.owner >= 0 ? people[l.owner].split(' ')[0] : 'Pool'}</button></div></div>`
     })
     .join('')
   $('directory').innerHTML =
-    `<div class="row accountsHead"><small>${ls.length} accounts · Lines show weekly calls over 12 weeks</small>${role === 1 ? action('users', 'Assign selected', 'assignSelected()', 'push') : ''}</div><div class="accountsGrid">${cards}</div>${ls.length > limit ? btn('Show more · ' + (ls.length - limit) + ' left', 'expandAccounts(' + (limit + 30) + ')', 'moreRows') : ''}` +
-    (ls.length ? '' : empty('No matching accounts'))
+    `<div class="row accountsHead"><small>${ls.length} ${directoryName().toLowerCase()} · Lines show weekly calls over 12 weeks</small>${role ? action('users', 'Assign selected', 'assignSelected()', 'push') : ''}</div><div class="accountsGrid">${cards}</div>${ls.length > limit ? btn('Show more · ' + (ls.length - limit) + ' left', 'expandAccounts(' + (limit + 30) + ')', 'moreRows') : ''}` +
+    (ls.length ? '' : empty('No matching leads'))
 }
 
 function team() {
@@ -6946,6 +7637,776 @@ function expandAccounts(limit) {
   document
     .querySelectorAll('#directory input')
     .forEach((el) => (el.checked = selected.includes(el.value)))
+}
+
+// Call reports follow the employee credited at the time of the call.
+// Current ownership controls who can edit the lead.
+let callIndex
+function indexCalls() {
+  if (callIndex?.logs === db.logs && callIndex.length === db.logs.length) return
+  callIndex = { logs: db.logs, length: db.logs.length }
+  lastCalls = new Map()
+  for (const c of db.logs) {
+    const last = lastCalls.get(c.id)
+    if (
+      !last ||
+      last.time < c.time ||
+      (last.time === c.time && c.note !== 'Sample outreach')
+    )
+      lastCalls.set(c.id, c)
+  }
+}
+let callFilter = 0
+function viewCalls(filter) {
+  navigate(2)
+  callFilter = filter
+  $('callFilter').value = filter
+  refreshLogs()
+}
+function matchingCalls(c) {
+  if (callFilter === 1) return c.filter((x) => connectedOut(x.out))
+  if (callFilter === 2) return c.filter((x) => x.out === 4)
+  if (callFilter === 3) return c.filter((x) => x.out < 2)
+  return c
+}
+const logButton = () =>
+  role === 2 ? '' : action('phone-call', 'Log call', 'pickCall()', 'primary')
+const matchesLocation = (c) => {
+  const l = db.list[c.id]
+  return (
+    l && (!region || region === area(l)) && (!channel || channel === l.partner)
+  )
+}
+const rangeCalls = () => {
+  const [start, end] = dateRange()
+  return db.logs
+    .filter((c) => {
+      return (
+        inScope(c.rep) &&
+        c.time >= start &&
+        c.time.slice(0, 10) <= end &&
+        matchesLocation(c)
+      )
+    })
+    .reverse()
+    .sort((a, b) => b.time.localeCompare(a.time))
+}
+function callPreview(l, full = false) {
+  const c = lastCalls.get(l.id)
+  if (!c) return full ? '<p>No calls recorded yet.</p>' : ''
+  return `<button type="button" class="plain callPreview" onclick="thread(${l.id})"><small>${svg('phone', 12)} ${outcomes()[c.out]} · ${dayOf(c.time)} ${svg('chevron-right', 13)}</small><span>${esc(noteText(c))}</span>${full ? '<small>View call history</small>' : ''}</button>`
+}
+function thread(id) {
+  const l = db.list[id]
+  const accessible = visible().includes(l)
+  const calls = db.logs
+    .filter((c) => c.id === id && (accessible || inScope(c.rep)))
+    .reverse()
+    .sort((a, b) => b.time.localeCompare(a.time))
+  openForm(
+    'Call history · ' + l.name,
+    `<div class="row line">${badge(l.stage)} ${esc(l.contact)} ${repName(l.owner)}</div><div class="row">${visible().includes(l) ? btn('Lead details', 'detail(' + id + ')') + (role === 2 ? '' : logAction(id)) : ''}</div><div id="callThread"></div>`,
+  )
+  let offset = 0
+  function more() {
+    const rows = calls.slice(offset, offset + 20)
+    offset += rows.length
+    $('callThread').querySelector('button')?.remove()
+    $('callThread').insertAdjacentHTML(
+      'beforeend',
+      rows
+        .map(
+          (c) =>
+            `<article class="line callEntry"><small>${niceDate(c.time)} · ${c.time.slice(0, 4)} · ${esc(c.by || repName(c.rep))}</small><h3>${outcomes()[c.out]} ${c.stage != null ? badge(+c.stage) : ''}</h3><small>${esc(c.person || l.contact)}</small><p>${esc(noteText(c))}</p>${c.next ? 'Next · ' + esc(c.next) : ''}${c.due ? '<small>Callback set for ' + niceDate(c.due) + '</small>' : ''}</article>`,
+        )
+        .join('') || empty('No calls yet'),
+    )
+    if (offset < calls.length) {
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.onclick = more
+      button.textContent = 'Older calls'
+      $('callThread').append(button)
+    }
+  }
+  more()
+}
+function pickCall() {
+  openForm(
+    'Log call',
+    `<input id="callLookup" aria-label="Find a lead" type="search" placeholder="Search by ${h ? 'company' : 'college'}, name or phone"><div id="callChoices" class="stack"></div>`,
+  )
+  const input = $('callLookup')
+  const list = snapshot().sort(
+    (a, b) =>
+      Number(active(b)) - Number(active(a)) ||
+      Number(b.owner >= 0) - Number(a.owner >= 0) ||
+      (a.due || 'z').localeCompare(b.due || 'z'),
+  )
+  input.oninput = () => {
+    $('callChoices').innerHTML =
+      list
+        .filter((l) =>
+          [l.name, l.contact, displayPhone(l)]
+            .join(' ')
+            .toLowerCase()
+            .includes(input.value.trim().toLowerCase()),
+        )
+        .slice(0, 25)
+        .map(
+          (l) =>
+            `<button type="button" onclick="callForm(${l.id})"><span class="grow">${esc(l.name)}<small>${esc(l.contact) || 'No contact'} · ${repName(l.owner)}</small></span>${badge(l.stage)}</button>`,
+        )
+        .join('') || empty('No matching leads in this view')
+  }
+  input.oninput()
+  input.focus()
+}
+function callForm(id) {
+  const l = db.list[id],
+    last = lastCalls.get(id)
+  if (role === 2 || !visible().includes(l)) return thread(id)
+  openForm(
+    'Log call · ' + l.name,
+    `<div class="row line">${badge(l.stage)} ${esc(l.title)} · ${esc(displayPhone(l)) || 'No number'} ${btn('Edit contact', 'detail(' + id + ')', 'push')}</div>
+ ${last ? '<div class="lastNote"><small>Last call · ' + niceDate(last.time) + '</small>' + esc(noteText(last)) + '</div>' : ''}
+ ${role && l.owner < 0 ? pick('owner', 'Assign employee', people, -1, 'Choose employee') : ''}
+ <div class="grid">${field('person', h ? 'Spoken with' : 'TPO or contact', l.contact, 'text', 'maxlength="120"')}${field('time', 'Call happened at', now(), 'datetime-local', 'required max="' + now() + '"')}
+ ${pick('out', 'Outcome', outcomes(), -1, 'Choose outcome')}
+ <label>Stage after call${stageMenu('stage', l.stage)}</label></div>
+ ${l.verified ? '' : field('phone', 'Contact phone', l.phone, 'tel') + '<label class="row"><input type="checkbox" name="verify">I verified this contact and phone number</label>'}
+ <label>Discussion<textarea name="note" maxlength="2000" rows="3" placeholder="What did they say? What did you agree on?"></textarea></label>
+ ${field('next', 'Next step', '', 'text', 'maxlength="240" placeholder="e.g. Share pricing by Friday"')}
+ <div id="callbackFields">${field('due', 'Next callback', l.due, 'datetime-local')}<div class="row">${[1, 24, 72].map((n, i) => btn(['In 1 hour', 'Tomorrow', 'In 3 days'][i], 'setReminder(' + n + ')')).join('')}${btn('Clear', 'setReminder(0)')}</div></div>
+ <div id="callSummary" class="line" aria-live="polite"></div>`,
+    (d) => {
+      const out = +d.out,
+        s = +d.stage
+      if (out < 0) return error('Choose an outcome.')
+      const owner = +(d.owner ?? (l.owner < 0 ? profileId : l.owner))
+      if (owner < 0) return error('Choose an employee to receive this lead.')
+      const verify = !!d.verify
+      if (
+        verify &&
+        (!d.person.trim() || d.phone.replace(/\D/g, '').length < 10)
+      )
+        return error(
+          'Add the contact name and a phone number with at least 10 digits.',
+        )
+      if (
+        ((s && s !== 7) || (connectedOut(out) && out !== 5)) &&
+        !l.verified &&
+        !verify
+      )
+        return error(
+          'Verify the contact above before advancing. You can also use a LinkedIn profile in Edit contact.',
+        )
+      if (d.time > now()) return error('Choose a time that has already passed.')
+      const backdated = last && last.time > d.time
+      if (
+        !backdated &&
+        isOpenStage(s) &&
+        d.due &&
+        d.due <= d.time &&
+        d.due !== l.due
+      )
+        return error('Set the callback after the call took place.')
+      if (!backdated) {
+        if (verify)
+          Object.assign(l, {
+            contact: d.person.trim(),
+            phone: d.phone.trim(),
+            verified: true,
+          })
+        l.owner = owner
+        l.due = d.due
+        move(l, s)
+        l.lastTouch = d.time
+      }
+      db.logs.push({
+        id,
+        rep: owner,
+        by: profileName(),
+        person: d.person.trim(),
+        out,
+        stage: s,
+        note: d.note.trim(),
+        time: d.time,
+        next: d.next.trim(),
+        due: backdated ? '' : l.due,
+      })
+      commit(
+        backdated
+          ? 'Earlier call added to history'
+          : 'Call saved · ' + stages[s],
+      )
+      if (!backdated && out === 4 && s === 3) offerMeeting(id)
+    },
+    'Save call',
+  )
+  const f = $('editor').elements
+  f.out.onchange = () => {
+    let stage =
+      [
+        l.stage,
+        l.stage,
+        1,
+        2,
+        3,
+        7,
+        l.stage,
+        l.stage === 0 ? 1 : l.stage,
+        8,
+        5,
+        9,
+        4,
+        10,
+        11,
+        6,
+      ][+f.out.value] ?? l.stage
+    if (
+      [2, 3].includes(+f.out.value) &&
+      stageOrder().indexOf(l.stage) > stageOrder().indexOf(stage)
+    )
+      stage = l.stage
+    if (h && +f.out.value === 7 && beforeDemo(l.stage)) stage = 3
+    f.stage.value = stage
+    summarize()
+  }
+  function summarize() {
+    const s = +f.stage.value,
+      older = last && last.time > f.time.value
+    $('callbackFields').hidden = older || !isOpenStage(s)
+    $('callSummary').innerHTML =
+      `<div class="row">${outcomes()[+f.out.value] || 'Current stage'} ${svg('arrow-right', 14)} ${badge(s)}</div><small>${older ? 'Earlier call · this entry will only update call history.' : !isOpenStage(s) ? 'The callback reminder will be cleared.' : f.due.value ? 'Callback · ' + niceDate(f.due.value) : 'No callback scheduled'}</small>`
+  }
+  $('editor').oninput = summarize
+  summarize()
+}
+function setReminder(n) {
+  $('editor').elements.due.value = n
+    ? day(new Date(Date.now() + n * 3600000))
+    : ''
+  $('editor').oninput()
+}
+let callRows = []
+function callSearch(c) {
+  callRows = c
+  return `<div class="row logSearch"><input id="logQuery" type="search" aria-label="Search calls" placeholder="Find a lead, contact or discussion" oninput="logPage=0;refreshLogs()"><select id="callFilter" aria-label="Call result" onchange="callFilter=+this.value;logPage=0;refreshLogs()">${opts(['All calls', 'Connected', h ? 'Walkthroughs booked' : 'Demos booked', 'No answer or busy'], callFilter)}</select>${region || channel ? btn('Clear location and partner filters', "region=channel='';draw()") : ''}</div><div id="logResults">${logRows(matchingCalls(c))}</div>`
+}
+function refreshLogs() {
+  const q = $('logQuery').value.trim().toLowerCase()
+  $('logResults').innerHTML = logRows(
+    matchingCalls(callRows).filter(
+      (c) =>
+        !q ||
+        [
+          db.list[c.id].name,
+          c.person || db.list[c.id].contact,
+          repName(c.rep),
+          c.by,
+          noteText(c),
+          c.next,
+          outcomes()[c.out],
+        ]
+          .join(' ')
+          .toLowerCase()
+          .includes(q),
+    ),
+  )
+}
+
+// Attendance belongs to the workspace, independent of sales filters.
+// Employee keys 0–9 and lead keys 10–11 are stable across profile changes.
+let ledger,
+  staffDepartment = -1,
+  staffMonth = 0,
+  staffFilter = -1,
+  attendanceTab = 0,
+  staffDate = ''
+const staffKey = () =>
+  role === 2 ? -1 : profileId + (role === 1 ? people.length : 0)
+const staffNames = () => [...people, ...roster()[1]]
+const isManager = (i) => i >= people.length
+const staffTeam = (i) => (isManager(i) ? i - people.length : teamOf(i))
+const staffTitle = (i) => (isManager(i) ? 'Team lead' : 'Employee')
+const teamReps = (i) =>
+  isManager(i)
+    ? people.map((_, j) => j).filter((j) => teamOf(j) === staffTeam(i))
+    : [i]
+const ledgerKey = () => 'revenueStaffV1-' + h
+const workday = (date) => ![0, 6].includes(new Date(date + 'T12:00').getDay())
+function readLedger() {
+  try {
+    return JSON.parse(localStorage.getItem(ledgerKey()))
+  } catch {
+    return null
+  }
+}
+function saveLedger() {
+  ledgerCache[h] = ledger
+  try {
+    localStorage.setItem(ledgerKey(), JSON.stringify(ledger))
+    return true
+  } catch {
+    toast('Storage unavailable. Attendance changes only last in this session.')
+    return false
+  }
+}
+const ledgerCache = {}
+function enterAttendance() {
+  staffDepartment = -1
+  staffMonth = 0
+  staffDate = today()
+  staffFilter = -1
+  attendanceTab = 0
+  ledger = readLedger() ||
+    ledgerCache[h] || { days: {}, pay: {}, start: today() }
+  ledgerCache[h] = ledger
+  if (!ledger.migrated) {
+    if (db.attendance?.day) {
+      const old = (ledger.days[db.attendance.day] ??= {})
+      db.attendance.data.forEach(
+        (v, i) =>
+          (old[i] = {
+            status: ['Present', 'Late', 'Absent', 'Checked out'][v],
+            note: 'Imported status',
+          }),
+      )
+    }
+    ledger.migrated = true
+  }
+  if (role !== 2) {
+    const id = staffKey(),
+      row = (ledger.days[today()] ??= {})
+    if (!row[id]?.start && row[id]?.status !== 'Checked out' && !row[id]?.by) {
+      row[id] = {
+        start: now().slice(11),
+        status: 'Present',
+        note: 'Automatic check-in',
+      }
+      toast('Checked in · ' + profileName() + ' · ' + clock(row[id].start))
+    }
+  }
+  saveLedger()
+}
+function checkOut() {
+  if (role === 2) return
+  const date = today(),
+    id = staffKey()
+  ledger = readLedger() || ledger
+  const row = (ledger.days[date] ??= {})
+  if (row[id]?.end) return toast('Already checked out today.')
+  if (!row[id]?.start && row[id]?.by)
+    return toast('Ask your manager to correct today’s attendance.')
+  if (!row[id]?.start)
+    row[id] = {
+      start: now().slice(11),
+      status: 'Present',
+      note: 'Manual check-in',
+    }
+  else row[id].end = now().slice(11)
+  saveLedger()
+  draw()
+}
+function staffRecord(i, date) {
+  const saved = ledger.days[date]?.[i]
+  if (saved) return saved
+  if (date >= ledger.start || !workday(date))
+    return { status: workday(date) ? 'Not checked in' : 'Day off' }
+  const n = +date.slice(-2) + i * 11 + Number(date.slice(5, 7))
+  if (n % 29 === 0) return { status: 'Leave', sample: true }
+  if (n % 37 === 0) return { status: 'Absent', sample: true }
+  return {
+    start: hhmm(535 + (n % 38)),
+    end: hhmm(1080 + (n % 52)),
+    status: n % 38 > 30 ? 'Late' : 'Present',
+    sample: true,
+  }
+}
+const attended = (r) => ['Present', 'Late', 'Checked out'].includes(r.status)
+function attendanceBadge(r) {
+  const text = r.end && r.status === 'Present' ? 'Checked out' : r.status
+  return `<span class="badge" style="--tone:${text === 'Absent' ? '#ffa38a' : text === 'Late' ? '#f5bd65' : attended(r) ? '#7edaae' : '#c7c1b7'}"><i></i>${text}</span>`
+}
+const staffHours = (r) =>
+  r.start && r.end ? Math.max(0, minutes(r.end) - minutes(r.start)) : 0
+const durationText = (n) => Math.floor(n / 60) + 'h ' + (n % 60) + 'm'
+function staffDates(m) {
+  const first = key(m) + '-01',
+    end = m ? shift(key(m - 1) + '-01', -1) : today()
+  let dates = []
+  for (let d = first; d <= end; d = shift(d, 1)) dates.push(d)
+  return dates
+}
+function staffStats(i, m, ls = monthWins(m, db.list)) {
+  const ids = teamReps(i)
+  const rows = staffDates(m).map((d) => staffRecord(i, d))
+  const pay = ledger.pay[key(m)]?.[i] || {}
+  const base =
+    pay.base ??
+    (isManager(i) ? 65000 + 2500 * (i - 10) : 30000 + 1500 * (i % 6))
+  const bonus = pay.bonus || 0,
+    deduction = pay.deduction || 0
+  return {
+    i,
+    present: rows.filter(attended).length,
+    leave: rows.filter((r) => r.status === 'Leave').length,
+    absent: rows.filter((r) => r.status === 'Absent').length,
+    hours: rows.reduce((a, r) => a + staffHours(r), 0),
+    v: sum(ls.filter((l) => ids.includes(l.owner))),
+    goal: goalPerRep() * ids.length,
+    base,
+    bonus,
+    deduction,
+    net: base + bonus - deduction,
+  }
+}
+function staffLabel(i) {
+  const n = staffNames()[i]
+  return `<button type="button" class="plain staffLabel" onclick="staffHistory(${i})"><span class="avatar">${initials(n)}</span><span>${n}<small>${staffTitle(i)} · ${depts[staffTeam(i)]}</small></span></button>`
+}
+function staffHistory(i) {
+  const rows = staffDates(staffMonth)
+    .reverse()
+    .map((d) => {
+      const r = staffRecord(i, d)
+      return tr(
+        dayOf(d),
+        attendanceBadge(r),
+        r.start ? clock(r.start) : '—',
+        r.end ? clock(r.end) : '—',
+        r.end ? durationText(staffHours(r)) : '—',
+        r.sample ? 'Sample' : esc(r.note) || '—',
+        mayCorrect(i) ? btn('Edit', 'correctTime(' + i + ",'" + d + "')") : '',
+      )
+    })
+    .join('')
+  openForm(
+    staffNames()[i] + ' · ' + mon(staffMonth),
+    table('Day|Status|In|Out|Hours|Note|', rows),
+  )
+  $('modal').classList.add('wideModal')
+  labelStaffTables($('modal'))
+}
+const mayCorrect = (i) =>
+  role === 2 || (role === 1 && !isManager(i) && teamOf(i) === profileId)
+function correctTime(i, date) {
+  if (!mayCorrect(i)) return
+  const r = staffRecord(i, date),
+    choices = [
+      'Present',
+      'Late',
+      'Leave',
+      'Absent',
+      'Day off',
+      'Not checked in',
+    ]
+  openForm(
+    staffNames()[i] + ' · ' + dayOf(date),
+    pick('status', 'Status', choices, Math.max(0, choices.indexOf(r.status))) +
+      '<div class="grid">' +
+      field('start', 'Check-in', r.start, 'time') +
+      field('end', 'Check-out', r.end, 'time') +
+      '</div>' +
+      field('note', 'Correction note', r.note || '', 'text', 'maxlength="160"'),
+    (d) => {
+      const status = choices[+d.status]
+      if (attended({ status })) {
+        if (!d.start) return error('Enter a check-in time.')
+        if (d.end && d.end < d.start)
+          return error('Check-out must follow check-in.')
+        if (
+          date === today() &&
+          [d.start, d.end].some((t) => t > now().slice(11))
+        )
+          return error('Choose a time that has already passed.')
+      } else d.start = d.end = ''
+      ledger = readLedger() || ledger
+      ;(ledger.days[date] ??= {})[i] = { ...d, status, by: profileName() }
+      saveLedger()
+      $('modal').close()
+      draw()
+    },
+    'Save attendance',
+  )
+}
+function payslip(i) {
+  if (role !== 2) return
+  const s = staffStats(i, staffMonth),
+    n = staffNames()[i]
+  openForm(
+    'Draft payslip',
+    `<div class="slipHead"><p>${product} · ${mon(staffMonth)} · Sample data</p><h2>${n}</h2>${staffTitle(i)} · ${depts[staffTeam(i)]}</div>
+ <div class="line">${s.present} days attended · ${s.leave} leave · ${s.absent} absent · ${durationText(s.hours)} logged</div>
+ <div class="line">${isManager(i) ? 'Team' : 'Individual'} revenue · ${money(s.v)} of ${money(s.goal)} (${pct(s.v, s.goal)})${meter(s.v, s.goal)}</div>
+ ${field('base', 'Monthly salary (₹)', s.base, 'number', 'min="0" max="99999999" required')}
+ <div class="grid">${field('bonus', 'Incentive (₹)', s.bonus, 'number', 'min="0" max="99999999" required') + field('deduction', 'Deductions (₹)', s.deduction, 'number', 'min="0" max="99999999" required')}</div>
+ <div class="row line"><b>Estimated net pay</b><h2 id="netPay" class="push">${money(s.net)}</h2></div>
+ <p>Full monthly salary. Attendance and targets are shown for review. Enter any adjustments manually. No tax calculations or payments.</p>
+ <div class="line">${action('printer', 'Print / Save PDF', 'printSlip(' + i + ')')}</div>`,
+    (d) => {
+      if (+d.deduction > +d.base + +d.bonus)
+        return error('Deductions exceed earnings.')
+      ledger = readLedger() || ledger
+      ;(ledger.pay[key(staffMonth)] ??= {})[i] = {
+        base: +d.base,
+        bonus: +d.bonus,
+        deduction: +d.deduction,
+      }
+      const persisted = saveLedger()
+      $('modal').close()
+      draw()
+      if (persisted) toast('Payslip draft saved')
+    },
+    'Save draft',
+  )
+  const f = $('editor').elements
+  $('editor').oninput = () => {
+    $('netPay').textContent = money(
+      +f.base.value + +f.bonus.value - +f.deduction.value,
+    )
+  }
+}
+function printSlip(i) {
+  if (role !== 2 || !$('editor').reportValidity()) return
+  const d = Object.fromEntries(new FormData($('editor')))
+  if (+d.deduction > +d.base + +d.bonus)
+    return error('Deductions exceed earnings.')
+  const paper = document.createElement('section')
+  paper.id = 'payPrint'
+  paper.innerHTML = '<h1>Draft payslip</h1>' + $('editor').innerHTML
+  for (const input of paper.querySelectorAll('input'))
+    input.replaceWith(money(+d[input.name]))
+  paper.querySelector('button')?.remove()
+  document.body.append(paper)
+  try {
+    window.print()
+  } finally {
+    paper.remove()
+  }
+}
+function attendance() {
+  ledger = readLedger() || ledger
+  const ids = staffNames()
+    .map((n, i) => i)
+    .filter((i) =>
+      role === 2
+        ? staffDepartment < 0 || staffTeam(i) === staffDepartment
+        : role === 1
+          ? staffTeam(i) === profileId
+          : i === staffKey(),
+    )
+  const payroll = role === 2 && attendanceTab === 1
+  const chosen = ids.filter((i) => staffFilter === -1 || i === staffFilter)
+  const filters = role
+    ? `<select aria-label="Staff member" onchange="staffFilter=+this.value;draw()"><option value="-1">All staff</option>${ids.map((i) => `<option value="${i}" ${staffFilter === i ? 'selected' : ''}>${staffNames()[i]}</option>`).join('')}</select>`
+    : ''
+  const months = select(
+    'Attendance month',
+    Array.from({ length: 12 }, (_, i) => mon(i)),
+    staffMonth,
+    'staffMonth=+this.value;staffDate=staffMonth?shift(key(staffMonth-1)+"-01",-1):today();draw()'.replaceAll(
+      '"',
+      "'",
+    ),
+  )
+  const teamControl =
+    role === 2
+      ? select(
+          'Staff department',
+          depts,
+          staffDepartment,
+          'staffDepartment=+this.value;staffFilter=-1;draw()',
+          'All departments',
+        )
+      : ''
+  let header = heading(
+    'Attendance',
+    role === 2
+      ? staffDepartment < 0
+        ? '10 employees and 2 team leads'
+        : '5 employees and 1 team lead'
+      : role
+        ? 'My team · ' + depts[profileId]
+        : 'My working hours',
+    teamControl + filters + months,
+  )
+  if (role === 2)
+    header += segment(
+      ['Attendance', 'Payroll & targets'],
+      attendanceTab,
+      (i) => 'attendanceTab=' + i + ';draw()',
+    )
+  else {
+    const mine = staffRecord(staffKey(), today())
+    header += `<section class="box row checkStrip"><div class="marker">${svg('clock')}</div><div class="grow"><h3>${profileName()} · Today</h3><p>${mine.start ? 'Checked in at ' + clock(mine.start) : 'No check-in recorded'}${mine.end ? ' · Checked out at ' + clock(mine.end) : ''} · ${zone()}</p></div>${mine.end || (!mine.start && mine.by) ? attendanceBadge(mine) : action('clock', mine.start ? 'Check out' : 'Check in', 'checkOut()', 'primary')}</section>`
+  }
+  const won = monthWins(staffMonth, db.list)
+  const stats = chosen.map((i) => staffStats(i, staffMonth, won))
+  const tally = (k) => stats.reduce((a, s) => a + s[k], 0)
+  if (payroll) {
+    const selected = new Set(chosen.flatMap(teamReps))
+    const total = sum(won.filter((l) => selected.has(l.owner))),
+      goal = goalPerRep() * selected.size
+    return (
+      header +
+      kpis(
+        metric(
+          'Monthly salaries',
+          short(tally('base')),
+          chosen.length + ' people',
+        ),
+        metric(
+          'Estimated net pay',
+          short(tally('net')),
+          'Includes manual adjustments',
+        ),
+        metric('Revenue booked', short(total), short(goal) + ' target'),
+        metric('Target reached', pct(total, goal), 'Team sales counted once'),
+      ) +
+      panel(
+        'Payroll review · ' + mon(staffMonth),
+        `<p>Sample salaries in INR. Each team lead’s target covers their five employees. Select a name for attendance or Payslip to review pay.</p>` +
+          table(
+            'Staff member|Present|Leave|Absent|Booked / target|Reached|Monthly salary|Net pay|',
+            stats
+              .map((s) =>
+                tr(
+                  staffLabel(s.i),
+                  s.present,
+                  s.leave,
+                  s.absent,
+                  short(s.v) + ' / ' + short(s.goal),
+                  pct(s.v, s.goal) + meter(s.v, s.goal),
+                  money(s.base),
+                  money(s.net),
+                  btn('Payslip', 'payslip(' + s.i + ')'),
+                ),
+              )
+              .join(''),
+          ),
+      )
+    )
+  }
+  const rows = chosen.map((i) => staffRecord(i, staffDate))
+  const dateControl = `<input aria-label="Attendance date" type="date" value="${staffDate}" min="${key(11)}-01" max="${today()}" onchange="if(this.value&&this.checkValidity()){staffDate=this.value;staffMonth=Array.from({length:12},(_,i)=>key(i)).indexOf(staffDate.slice(0,7));draw()}">`
+  const present = rows.filter(attended).length
+  return (
+    header +
+    (role
+      ? kpis(
+          metric('Attended', present, 'Of ' + rows.length + ' people'),
+          metric(
+            staffDate === today() ? 'Still working' : 'Missing check-out',
+            rows.filter((r) => r.start && !r.end).length,
+            'Checked in without check-out',
+          ),
+          metric(
+            'On leave',
+            rows.filter((r) => r.status === 'Leave').length,
+            'Approved leave',
+          ),
+          metric(
+            'Absent',
+            rows.filter((r) => r.status === 'Absent').length,
+            'Recorded absences',
+          ),
+        )
+      : '') +
+    panel(
+      'Daily register · ' + dayOf(staffDate),
+      table(
+        'Staff member|Status|Check-in|Check-out|Hours|',
+        rows
+          .map((r, n) =>
+            tr(
+              staffLabel(chosen[n]),
+              attendanceBadge(r),
+              r.start ? clock(r.start) : '—',
+              r.end ? clock(r.end) : '—',
+              r.end ? durationText(staffHours(r)) : '—',
+              mayCorrect(chosen[n])
+                ? btn(
+                    'Edit',
+                    'correctTime(' + chosen[n] + ",'" + staffDate + "')",
+                  )
+                : btn('History', 'staffHistory(' + chosen[n] + ')'),
+            ),
+          )
+          .join(''),
+      ),
+      dateControl,
+    ) +
+    panel(
+      'Monthly attendance · ' + mon(staffMonth),
+      table(
+        'Staff member|Days attended|Hours logged|Leave|Absent|Revenue target reached|',
+        stats
+          .map((s) =>
+            tr(
+              staffLabel(s.i),
+              s.present,
+              durationText(s.hours),
+              s.leave,
+              s.absent,
+              pct(s.v, s.goal) + meter(s.v, s.goal),
+              btn('History', 'staffHistory(' + s.i + ')'),
+            ),
+          )
+          .join(''),
+      ),
+    ) +
+    '<p>Check-in is automatic on first entry each day. Check out here when finished. Hours include completed shifts only. Earlier sample weekdays are for practice.</p>'
+  )
+}
+
+function openPayroll() {
+  if (role !== 2) return
+  staffFilter = who
+  staffDepartment = dept
+  staffMonth = month
+  staffDate = monthEnd()
+  attendanceTab = 1
+  navigate(8)
+}
+function presenceSummary() {
+  if (role !== 2) return checkShortcut()
+  ledger = readLedger() || ledger
+  const present = staffNames().filter((_, i) =>
+    attended(staffRecord(i, today())),
+  ).length
+  return action(
+    'calendar-check',
+    present + ' of 12 checked in today',
+    'attendanceTab=0;staffMonth=0;staffDate=today();staffDepartment=staffFilter=-1;navigate(8)',
+  )
+}
+function checkShortcut() {
+  if (role === 2) return ''
+  const r = staffRecord(staffKey(), today())
+  return action(
+    'calendar-check',
+    r.end
+      ? 'Checked out · ' + clock(r.end)
+      : r.start
+        ? 'Checked in · ' + clock(r.start)
+        : 'Attendance',
+    'navigate(8)',
+  )
+}
+
+// The same register reads as labelled cards on a phone and a comparison table on desktop.
+function labelStaffTables(root) {
+  for (const t of root.querySelectorAll('table')) {
+    t.classList.add('staffTable')
+    const headers = Array.from(t.tHead.rows[0].cells, (th) => th.textContent)
+    for (const row of t.tBodies[0].rows) {
+      Array.from(row.cells).forEach(
+        (cell, i) => (cell.dataset.label = headers[i]),
+      )
+    }
+  }
 }
 
 boot(true)

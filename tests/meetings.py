@@ -1,10 +1,11 @@
+import os
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--disable-gpu'])
  t=b.new_page(viewport={'width':1280,'height':820},reduced_motion='reduce')
  t.set_default_timeout(12000); errors=[]
  t.on('pageerror',lambda e: errors.append(str(e)))
- t.goto('http://localhost:4173')
+ t.goto(os.environ.get('CRM_URL','http://localhost:4173/').rstrip('/')+'/')
  def hit(s):t.get_by_role('button',name=s,exact=True).first.click()
  def shot(s):t.screenshot(path='/tmp/'+s+'.png')
  def val(n,x):t.locator('#editor [name='+n+']').fill(x)

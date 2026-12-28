@@ -1,3 +1,4 @@
+const beforeDemo = (s) => [0, 1, 2, 8].includes(s)
 let viewDay, miniMonth, mode
 const pad = (n) => String(n).padStart(2, '0')
 const hhmm = (m) => pad(Math.floor(m / 60)) + ':' + pad(m % 60)
@@ -118,6 +119,7 @@ function chooseDate(date) {
   miniMonth = date.slice(0, 7)
 }
 function goDay(date) {
+  if ($('mini')) $('modal').close()
   chooseDate(date)
   draw()
 }
@@ -127,6 +129,10 @@ function slideMonth(n) {
   miniMonth = day(d).slice(0, 7)
   $('mini').innerHTML = miniCalendar()
 }
+function pickDate() {
+  miniMonth = viewDay.slice(0, 7)
+  openForm('Choose a date', '<div id="mini">' + miniCalendar() + '</div>')
+}
 function miniCalendar() {
   let start = monday(miniMonth + '-01'),
     dates = new Set(events().map((e) => e.date))
@@ -135,7 +141,7 @@ function miniCalendar() {
     .map((x) => '<small>' + x + '</small>')
     .join('')}${seq(42, (i) => {
     let d = shift(start, i)
-    return `<button aria-label="${d}" onclick="goDay('${d}')" class="${d === viewDay ? 'chosen' : d === today() ? 'todayDate' : d.slice(0, 7) !== miniMonth ? 'faint' : ''} ${dates.has(d) ? 'booked' : ''}">${+d.slice(-2)}</button>`
+    return `<button type="button" aria-label="${d}" onclick="goDay('${d}')" class="${d === viewDay ? 'chosen' : d === today() ? 'todayDate' : d.slice(0, 7) !== miniMonth ? 'faint' : ''} ${dates.has(d) ? 'booked' : ''}">${+d.slice(-2)}</button>`
   })}</div>`
 }
 function agendaEntry(e) {
@@ -175,7 +181,7 @@ function calendar() {
     ...(names().length === 1 ? ['week'] : []),
     'agenda',
   ]
-  let toolbar = `<div class="row toolbar">${btn('Today', 'goDay(today())')}${icon('chevron-left', 'Previous period', 'goDay(shift(viewDay,-' + steps + '))')}${icon('chevron-right', 'Next period', 'goDay(shift(viewDay,' + steps + '))')}<strong>${range}</strong><div class="push">${segment(
+  let toolbar = `<div class="row toolbar">${btn('Today', 'goDay(today())')}${icon('chevron-left', 'Previous period', 'goDay(shift(viewDay,-' + steps + '))')}${icon('chevron-right', 'Next period', 'goDay(shift(viewDay,' + steps + '))')}<button class="dateLauncher" onclick="pickDate()" aria-label="Choose a date">${svg('calendar-days', 17)}${range}${svg('chevron-down', 15)}</button><div class="push">${segment(
     options.map((x) =>
       x === 'team' ? 'Team day' : x === 'week' ? 'Week' : 'Agenda',
     ),
@@ -217,7 +223,7 @@ function calendar() {
           : action('lock', 'Block time', 'eventForm(2)') +
             action('plus', 'New meeting', 'eventForm()', 'primary')),
     ) +
-    `<div class="calLayout"><section class="box calendar">${toolbar}${mode === 'agenda' ? '<div class="agendaList">' + (dayList.map(agendaEntry).join('') || empty('Nothing scheduled for this day.')) + '</div>' : cal}<div class="row legend">${eventTypes.map((s, i) => '<span class="badge" style="--tone:' + eventColor[i] + '"><i></i>' + s + '</span>').join('')}<small>${mode === 'agenda' || role === 2 ? '' : 'Select a free slot to book.'}</small></div></section><div class="stack calSide">${nextCard()}<div class="box" id="mini">${miniCalendar()}</div>${panel(dayOf(viewDay, { weekday: 'long', day: 'numeric', month: 'short' }), dayList.map(agendaEntry).join('') || empty('No bookings'), '<small>' + dayList.length + ' events</small>')}</div></div>`
+    `${nextCard()}<section class="box calendar wideCalendar">${toolbar}${mode === 'agenda' ? '<div class="agendaList">' + (dayList.map(agendaEntry).join('') || empty('Nothing scheduled for this day.')) + '</div>' : cal}<div class="row legend">${eventTypes.map((s, i) => '<span class="badge" style="--tone:' + eventColor[i] + '"><i></i>' + s + '</span>').join('')}<small>${mode === 'agenda' || role === 2 ? '' : 'Select a free slot to book.'}</small></div></section>${mode === 'agenda' ? '' : panel(dayOf(viewDay, { weekday: 'long', day: 'numeric', month: 'short' }), dayList.map(agendaEntry).join('') || empty('No bookings'), '<small>' + dayList.length + ' events</small>')}`
   )
 }
 function focusCalendar() {
@@ -353,9 +359,9 @@ function eventForm(
           'Choose a lead assigned to this employee. Assign open leads in the pipeline first.',
         )
       let l = db.list[value.lead]
-      if (value.type === 1 && l?.stage < 3 && !l.verified)
+      if (value.type === 1 && l && beforeDemo(l.stage) && !l.verified)
         return error('Verify the lead’s contact before moving it to a demo.')
-      if (value.type === 1 && l?.stage < 3) move(l, 3)
+      if (value.type === 1 && l && beforeDemo(l.stage)) move(l, 3)
       if (l && value.type === 1) l.lastTouch = now()
       if (old) Object.assign(old, value)
       else db.events.push(value)
@@ -487,7 +493,9 @@ function demos() {
   const upcoming = events().filter((e) => e.type === 1 && !ended(e)),
     ids = new Set(upcoming.map((e) => e.lead))
   const need = visible().filter(
-    (l) => [1, 2, 3].includes(l.stage) && !ids.has(l.id),
+    (l) =>
+      (l.stage === 3 || (l.stage !== 0 && beforeDemo(l.stage))) &&
+      !ids.has(l.id),
   )
   return (
     heading(
@@ -512,7 +520,7 @@ function demos() {
     panel(
       'To be scheduled',
       table(
-        'Account|Stage|Employee|Next step',
+        (h ? 'Company' : 'College') + '|Stage|Employee|Next step',
         need
           .map((l) =>
             tr(

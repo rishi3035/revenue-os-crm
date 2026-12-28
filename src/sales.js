@@ -4,20 +4,23 @@ const stat = (label, value, caption, fn, extra = '') =>
   `<button class="box kpi ${extra}" onclick="${fn}"><p>${label} ${svg('arrow-up-right', 15)}</p><div class="num">${value}</div><small>${caption}</small></button>`
 const repName = (i) => people[i] || 'Open pool'
 const monthWins = (m, ls = snapshot()) =>
-  ls.filter((l) => l.stage === 6 && l.won?.startsWith(key(m)))
+  ls.filter((l) => isWonStage(l.stage) && l.won?.startsWith(key(m)))
 const dayCalls = (d = activeDay) => {
   const start = shift(today(), d === 2 ? -6 : -d),
     end = d === 2 ? today() : start
   return db.logs.filter(
     (c) =>
       inScope(c.rep) &&
+      matchesLocation(c) &&
       c.time.slice(0, 10) >= start &&
       c.time.slice(0, 10) <= end,
   )
 }
 const monthCalls = () => {
   const m = key(month)
-  return db.logs.filter((c) => inScope(c.rep) && c.time.startsWith(m))
+  return db.logs.filter(
+    (c) => inScope(c.rep) && c.time.startsWith(m) && matchesLocation(c),
+  )
 }
 const connected = (c) => c.filter((x) => connectedOut(x.out)).length
 const booked = (c) => c.filter((x) => x.out === 4).length
@@ -43,7 +46,7 @@ function showList(kind, s = -1) {
       ls
         .map(
           (l) =>
-            `<div class="row line"><button type="button" class="plain grow" onclick="detail(${l.id})">${esc(l.name)}<small>${repName(l.owner)} · ${stages[l.stage]} ${l.stage === 6 ? dayOf(l.won) : l.due ? ' · ' + niceDate(l.due) : ''}</small></button><strong>${money(plans[l.plan])}</strong></div>`,
+            `<div class="row line"><button type="button" class="plain grow" onclick="detail(${l.id})">${esc(l.name)}<small>${repName(l.owner)} · ${stages[l.stage]} ${isWonStage(l.stage) ? dayOf(l.won) : l.due ? ' · ' + niceDate(l.due) : ''}</small></button><strong>${money(plans[l.plan])}</strong></div>`,
         )
         .join(''),
   )
@@ -59,17 +62,17 @@ function matchesGroup(l, kind, s) {
     case 'Open pipeline':
       return active(l)
     case 'This month':
-      return l.stage === 6 && l.won?.startsWith(key(0))
+      return isWonStage(l.stage) && l.won?.startsWith(key(0))
     case 'Overdue':
       return late(l)
     case 'Callbacks due':
       return dueNow(l)
     case 'Wins':
-      return l.stage === 6 && l.won?.startsWith(key(month))
+      return isWonStage(l.stage) && l.won?.startsWith(key(month))
     case 'Previous wins':
-      return l.stage === 6 && l.won?.startsWith(key(month + 1))
+      return isWonStage(l.stage) && l.won?.startsWith(key(month + 1))
     case 'Closing opportunities':
-      return [4, 5].includes(l.stage)
+      return closing(l)
     default:
       return true
   }
@@ -77,23 +80,23 @@ function matchesGroup(l, kind, s) {
 function liveMetrics(ls) {
   let open = ls.filter(active),
     due = ls.filter(dueNow),
-    near = open.filter((l) => l.stage >= 4)
+    near = open.filter(closing)
   return kpis(
     stat(
       'Open pipeline',
       money(sum(open)),
-      open.length + ' active leads · Stages 1–6',
+      open.length + ' active leads',
       "showList('Open pipeline')",
     ),
     role === 2
       ? stat(
           'Closing opportunities',
           money(sum(near)),
-          near.length + ' leads in stages 5–6',
+          near.length + ' leads close to a decision',
           "showList('Closing opportunities')",
         )
       : stat(
-          'Signed this month',
+          'Booked this month',
           money(sum(monthWins(0, ls))),
           monthWins(0, ls).length + ' wins · ' + mon(0),
           "showList('This month')",
@@ -116,17 +119,15 @@ function liveMetrics(ls) {
   )
 }
 function byStage(ls) {
-  let count = stages
-      .slice(0, 6)
-      .map((_, i) => ls.filter((l) => l.stage === i).length),
-    peak = Math.max(...count, 1)
+  const ids = stageOrder().filter(isOpenStage)
+  const count = stages.map((_, i) => ls.filter((l) => l.stage === i).length)
+  const peak = Math.max(1, ...ids.map((i) => count[i]))
   return panel(
     'Open leads by stage',
-    stages
-      .slice(0, 6)
+    ids
       .map(
-        (x, i) =>
-          `<button class="stageRow" onclick="showList('stage',${i})"><span>${x}</span><span class="track"><i style="width:${(100 * count[i]) / peak}%;background:${colors[i]}"></i></span><b>${count[i]}</b></button>`,
+        (i) =>
+          `<button class="stageRow" onclick="showList('stage',${i})"><span>${stages[i]}</span><span class="track"><i style="width:${(100 * count[i]) / peak}%;background:${colors[i]}"></i></span><b>${count[i]}</b></button>`,
       )
       .join(''),
     '<small>' + ls.filter(active).length + ' active</small>',
@@ -167,7 +168,10 @@ function dailyRows(c = dayCalls(), ls = visible()) {
       let x = c.filter((r) => r.rep === i),
         o = ls.filter((l) => l.owner === i && late(l)).length
       return tr(
-        linkTo(avatar(i), 'repFilter(' + i + ',2)'),
+        linkTo(
+          avatar(i),
+          'trendRange=' + [3, 4, 5][activeDay] + ';repFilter(' + i + ',2)',
+        ),
         x.length +
           ' / ' +
           target() * (activeDay === 2 ? 7 : 1) +
@@ -241,7 +245,7 @@ function urgent(ls) {
   return panel(
     'Urgent callbacks',
     table(
-      'Account|Stage|Employee|Due|Value|',
+      (h ? 'Company' : 'College') + '|Stage|Employee|Due|Value|',
       l
         .slice(0, 6)
         .map((x) =>
@@ -265,13 +269,17 @@ function urgent(ls) {
 }
 function health(ls) {
   let open = ls.filter(active),
-    won = ls.filter((l) => l.stage === 6),
+    won = ls.filter((l) => isWonStage(l.stage)),
     lost = ls.filter((l) => l.stage === 7)
   return [
     ['Verified contact', open.filter((l) => l.verified).length, open.length],
     ['Next callback set', open.filter((l) => l.due).length, open.length],
-    ['In closing stages', open.filter((l) => l.stage >= 4).length, open.length],
-    ['Win rate · won vs won + parked', won.length, won.length + lost.length],
+    ['In closing stages', open.filter(closing).length, open.length],
+    [
+      'Win rate · won vs won + not interested',
+      won.length,
+      won.length + lost.length,
+    ],
   ]
     .map(
       ([label, v, t]) =>
@@ -280,15 +288,9 @@ function health(ls) {
     .join('')
 }
 function activity() {
-  const c = (role === 2 ? monthCalls() : dayCalls()).sort((a, b) =>
-    b.time.localeCompare(a.time),
-  )
+  const c = rangeCalls()
   return (
-    heading(
-      'Activity',
-      'Call history',
-      scope() + (role === 2 ? monthSelector() : periodControl()),
-    ) +
+    heading('Call log', 'Call history', scope() + rangeSelect() + logButton()) +
     kpis(
       metric('Calls logged', c.length, 'Selected period'),
       metric(
@@ -301,9 +303,13 @@ function activity() {
         c.filter((x) => x.out < 2).length,
         'Call attempts',
       ),
-      metric('Demos booked', booked(c), 'Call outcomes'),
+      metric(
+        h ? 'Walkthroughs booked' : 'Demos booked',
+        booked(c),
+        'Call outcomes',
+      ),
     ) +
-    logRows(c)
+    callSearch(c)
   )
 }
 const logAction = (id) =>
@@ -361,12 +367,12 @@ function todayPage() {
   let focus = l
     ? panel(
         esc(l.name),
-        `<p>${esc(l.area)} · ${repName(l.owner)}</p><div class="inset grid"><div><small>Primary contact</small><h3>${esc(l.contact) || '—'}</h3><p>${esc(displayPhone(l))}</p></div><div><small>${planNames()[l.plan]}</small><h3>${money(plans[l.plan])}</h3></div></div><small>Last call</small><p>${esc(noteText(lastCalls.get(l.id)))}</p><div class="row line">${role === 2 ? '' : meetLink(l.id)}${btn('View account', 'detail(' + l.id + ')')}</div>`,
+        `<p>${esc(l.area)} · ${repName(l.owner)}</p><div class="inset grid"><div><small>Primary contact</small><h3>${esc(l.contact) || '—'}</h3><p>${esc(displayPhone(l))}</p></div><div><small>${planNames()[l.plan]}</small><h3>${money(plans[l.plan])}</h3></div></div><small>Last call</small><p>${esc(noteText(lastCalls.get(l.id)))}</p><div class="row line">${role === 2 ? '' : meetLink(l.id)}${btn('View details', 'detail(' + l.id + ')')}</div>`,
         badge(l.stage),
       )
     : ''
   return (
-    heading(name, 'Daily call queue', scope()) +
+    heading(name, 'Daily call queue', scope() + checkShortcut()) +
     kpis(
       metric(
         'Daily call target',
@@ -382,7 +388,7 @@ function todayPage() {
   )
 }
 const searchField = (fn) =>
-  `<input aria-label="Search accounts" type="search" class="grow" value="${esc(query)}" placeholder="Search accounts, contacts, cities…" oninput="query=this.value;${fn}">`
+  `<input aria-label="Search leads" type="search" class="grow" value="${esc(query)}" placeholder="Search leads, contacts, cities…" oninput="query=this.value;${fn}">`
 const results = () =>
   snapshot().filter(
     (l) =>
@@ -393,7 +399,7 @@ const results = () =>
       (page !== 5 ||
         ((filter < 0 || l.stage === filter) &&
           (planFilter < 0 || l.plan === planFilter))) &&
-      (page !== 1 || boardMode !== 2 || l.stage >= 6),
+      (page !== 1 || boardMode !== 2 || !active(l)),
   )
 function dropCard(e, i) {
   e.preventDefault()
@@ -401,7 +407,6 @@ function dropCard(e, i) {
   let id = e.dataTransfer.getData('text/aivi')
   if (
     id &&
-    role !== 2 &&
     visible().some((l) => String(l.id) === id) &&
     db.list[id].stage !== i
   )
@@ -410,14 +415,15 @@ function dropCard(e, i) {
 function directoryTable() {
   let ls = sortAccounts()
   return panel(
-    ls.length + ' accounts',
+    ls.length + ' leads',
     table(
-      (role === 1 ? 'Select|' : '') +
-        'Account|Contact|Stage|Plan|Employee|Callback|Action',
+      (role ? 'Select|' : '') +
+        (h ? 'Company' : 'College') +
+        '|Contact|Stage|Plan|Employee|Callback|Action',
       ls
         .map((l) =>
           tr(
-            ...(role === 1
+            ...(role
               ? [
                   '<input type="checkbox" aria-label="Select ' +
                     esc(l.name) +
@@ -440,7 +446,7 @@ function directoryTable() {
         )
         .join(''),
     ),
-    role === 1 ? action('users', 'Assign selected', 'assignSelected()') : '',
+    role ? action('users', 'Assign selected', 'assignSelected()') : '',
   )
 }
 function assignSelected() {
@@ -448,11 +454,11 @@ function assignSelected() {
     document.querySelectorAll('#content input:checked'),
     (x) => +x.value,
   )
-  if (!ids.length) return toast('Select at least one account first.')
-  if (ids.some((id) => db.list[id].stage === 6))
-    return toast('Exclude won accounts to keep revenue attribution.')
+  if (!ids.length) return toast('Select at least one lead first.')
+  if (ids.some((id) => isWonStage(db.list[id].stage)))
+    return toast('Exclude won leads to keep revenue attribution.')
   openForm(
-    'Assign ' + ids.length + ' accounts',
+    'Assign ' + ids.length + ' leads',
     pick('rep', 'New owner', people, -1, 'Choose an employee') +
       '<small>Existing calendar events stay with the original host.</small>',
     (d) => {
@@ -464,25 +470,39 @@ function assignSelected() {
   )
 }
 function deals() {
-  let ls = visible().filter((l) => l.stage === 5 || l.stage === 6)
+  let ls = visible().filter(
+    (l) =>
+      isWonStage(l.stage) ||
+      l.stage === 5 ||
+      (!h && [9, 4, 10].includes(l.stage)),
+  )
+  const pending = ls.filter(active),
+    signed = ls.filter((l) => isWonStage(l.stage))
   return (
-    heading(h ? 'Deals & proposals' : 'Deals & MOU', 'Stages 6–7', scope()) +
+    heading(
+      h ? 'Deals & proposals' : 'Deals & MOU',
+      'Agreements and closed sales',
+      scope(),
+    ) +
     kpis(
-      metric('Combined value', money(sum(ls)), ls.length + ' opportunities'),
-      metric(stages[5], ls.filter((l) => l.stage === 5).length, 'Pending'),
-      metric(stages[6], ls.filter((l) => l.stage === 6).length, 'All wins'),
+      metric('Combined value', short(sum(ls)), ls.length + ' opportunities'),
+      metric('In progress', pending.length, short(sum(pending)) + ' potential'),
+      metric('Won', signed.length, short(sum(signed)) + ' booked'),
     ) +
     segment(
-      ['All deals', stages[5], stages[6]],
+      ['All deals', 'In progress', 'Won'],
       dealTab,
       (i) => 'dealTab=' + i + ';draw()',
     ) +
     panel(
       'Agreements',
       table(
-        'Account|Stage|Plan|Employee|Close date|Value',
+        (h ? 'Company' : 'College') + '|Stage|Plan|Employee|Close date|Value',
         ls
-          .filter((l) => !dealTab || l.stage === dealTab + 4)
+          .filter(
+            (l) =>
+              !dealTab || (dealTab === 1 ? active(l) : isWonStage(l.stage)),
+          )
           .map((l) =>
             tr(
               linkTo(esc(l.name), 'detail(' + l.id + ')'),
@@ -508,66 +528,12 @@ function teamDirectory() {
           calls = c.filter((x) => x.rep === i).length
         return panel(
           avatar(i),
-          `<p>${depts[teamOf(i)]} · ${roster()[1][teamOf(i)]} · ${ls.length} accounts</p><div class="line">Calls today · ${calls} / ${target()}${meter(calls, target())}</div><h3>${money(sum(ls.filter(active)))} open</h3><div class="row line">${btn('Performance', 'repFilter(' + i + ')')}${action('calendar-days', 'Calendar', 'who=' + i + ';mode="week";navigate(3)')}</div>`,
+          `<p>${depts[teamOf(i)]} · ${roster()[1][teamOf(i)]} · ${ls.length} leads</p><div class="line">Calls today · ${calls} / ${target()}${meter(calls, target())}</div><h3>${money(sum(ls.filter(active)))} open</h3><div class="row line">${btn('Performance', 'repFilter(' + i + ')')}${action('calendar-days', 'Calendar', 'who=' + i + ';mode="week";navigate(3)')}</div>`,
         )
       })
       .join('') +
     '</div>'
   )
-}
-function attendance() {
-  let status = ['Present', 'Late', 'Absent', 'Signed out'],
-    signins = [
-      '09:10',
-      '09:45',
-      '10:48',
-      '—',
-      '09:55',
-      '09:30',
-      '09:18',
-      '10:22',
-      '09:34',
-      '09:42',
-    ],
-    a =
-      db.attendance?.day === today() ? db.attendance.data : [...baseAttendance]
-  return (
-    heading('Attendance', 'Sample roster · ' + dayOf(today()), scope()) +
-    kpis(
-      ...status.map((s, i) =>
-        metric(s, names().filter((n) => a[n] === i).length, 'Today'),
-      ),
-    ) +
-    panel(
-      'Today’s roster',
-      table(
-        'Employee|Department|Sample sign-in|Status',
-        names()
-          .map((i) =>
-            tr(
-              avatar(i),
-              depts[teamOf(i)],
-              signins[i],
-              role === 1
-                ? select(
-                    'Status for ' + people[i],
-                    status,
-                    a[i],
-                    'updateStatus(' + i + ',+this.value)',
-                  )
-                : status[a[i]],
-            ),
-          )
-          .join(''),
-      ),
-    )
-  )
-}
-function updateStatus(i, v) {
-  if (db.attendance?.day !== today())
-    db.attendance = { day: today(), data: [...baseAttendance] }
-  db.attendance.data[i] = v
-  commit('Attendance updated')
 }
 function playbook() {
   return (
@@ -597,7 +563,7 @@ function playbook() {
       .join('') +
     panel(
       'Working a lead',
-      '<p>Add a verified phone or personal LinkedIn profile before moving a lead out of Start. Use Log call to set a callback, or schedule a demo in Meetings. Time blocks reserve availability without a meeting link.</p>',
+      '<p>Add a verified phone or personal LinkedIn profile before advancing a lead. Drag left to mark it Not interested. Use Log call to set a callback, or schedule a demo in Meetings. Time blocks reserve availability without a meeting link.</p>',
     )
   )
 }
@@ -605,20 +571,12 @@ function settings() {
   return (
     heading('Settings', 'Workspace preferences') +
     panel(
-      'Appearance',
-      segment(
-        ['Light', 'Dark'],
-        db.dark ? 1 : 0,
-        (i) => 'db.dark=' + !!i + ';commit("Theme saved")',
-      ),
-    ) +
-    panel(
       'Workspace targets',
       `<div class="grid">${field('calls', 'Daily calls per person', target(), 'number', 'id="dailyTarget" min="1" max="999" required' + (role ? '' : ' disabled'))}${field('revenue', 'Monthly bookings per person (₹)', goalPerRep(), 'number', 'id="monthlyTarget" min="1" max="999999999" required' + (role ? '' : ' disabled'))}</div>${role ? action('check', 'Save targets', 'setGoals()', 'primary') : '<small>Team leads and executives manage targets.</small>'}`,
     ) +
     panel(
       'Demo data',
-      '<p>Only this browser stores changes. Resetting replaces the sample records and calendar for ' +
+      '<p>Only this browser stores changes. Resetting replaces the records, calendar, attendance and draft payslips for ' +
         product +
         '.</p>',
       btn('Reset demo', 'resetDemo()', 'danger'),
@@ -686,28 +644,37 @@ function logRows(c) {
     icon(
       'chevron-left',
       'Earlier page',
-      'logPage=Math.max(0,logPage-1);draw()',
+      'logPage=Math.max(0,logPage-1);refreshLogs()',
     ) +
     '<small>Page ' +
     (logPage + 1) +
     ' of ' +
     pages +
     '</small>' +
-    icon('chevron-right', 'Next page', 'logPage++;draw()') +
+    icon('chevron-right', 'Next page', 'logPage++;refreshLogs()') +
     '</div>'
   return panel(
-    'Timestamped call log',
+    'Call history · ' + c.length,
     table(
-      'Date and time|Employee|Account|Outcome|Notes',
+      'Date and time|Employee|' +
+        (h ? 'Company' : 'College') +
+        ' / contact|Outcome|Discussion|Stage after call|Next step|',
       c
         .slice(logPage * 40, logPage * 40 + 40)
         .map((x) =>
           tr(
             niceDate(x.time),
-            repName(x.rep),
-            linkTo(esc(db.list[x.id].name), 'detail(' + x.id + ')'),
+            esc(x.by || repName(x.rep)),
+            linkTo(esc(db.list[x.id].name), 'detail(' + x.id + ')') +
+              '<small>' +
+              esc(x.person || db.list[x.id].contact) +
+              '</small>',
             outcomes()[x.out],
             '<div class="notes">' + esc(noteText(x)) + '</div>',
+            x.stage != null ? badge(+x.stage) : '—',
+            esc(x.next || '') +
+              (x.due ? '<small>' + niceDate(x.due) + '</small>' : ''),
+            btn('History', 'thread(' + x.id + ')'),
           ),
         )
         .join(''),

@@ -1,4 +1,5 @@
 """Check the interactive reporting paths against the underlying sales records."""
+import os
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--disable-gpu'])
@@ -6,7 +7,7 @@ with sync_playwright() as p:
     errors=[]
     t.set_default_timeout(25000)
     t.on('pageerror',lambda e:errors.append(str(e)))
-    t.goto('http://localhost:4173/')
+    t.goto(os.environ.get('CRM_URL','http://localhost:4173/').rstrip('/')+'/')
     t.evaluate('login(0);enter(2)')
     t.locator('nav .tab').nth(1).evaluate('el => el.click()')
     assert t.evaluate("document.querySelector('.slider').getAnimations().length === 1")
@@ -20,7 +21,7 @@ with sync_playwright() as p:
                 test=t.evaluate("""([monthIndex,r])=>{
                     month=monthIndex;trendRange=r;draw()
                     const {data,prior,accounts,current,previous}=trend
-                    const actual=snapshot().filter(l=>l.stage===6&&l.won)
+                    const actual=snapshot().filter(l=>[6,11].includes(l.stage)&&l.won)
                     const byDate=(from,to)=>sum(actual.filter(l=>l.won>=from&&l.won<=to))
                     return [
                       current===byDate(data[0].first,reportEnd()),

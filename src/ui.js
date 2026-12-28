@@ -18,14 +18,18 @@ const colors = [
   '#c5acf8',
   '#f2a7b6',
   '#78d69f',
-  '#b7b4ac',
+  '#fa9088',
+  '#b39cee',
+  '#83d7de',
+  '#d5d996',
+  '#82d5a1',
 ]
 const badge = (s) =>
   `<span class="badge" style="--tone:${colors[s]}"><i></i>${stages[s]}</span>`
 const pages = [
-  'Dashboard',
+  'Overview',
   'Pipeline',
-  'Activity',
+  'Call log',
   'Meetings',
   'Today',
   'Leads',
@@ -39,7 +43,7 @@ const pages = [
 const symbols = [
   'chart-column',
   'columns-3',
-  'activity',
+  'phone-call',
   'calendar-days',
   'sun',
   'users',
@@ -79,7 +83,7 @@ const dayOf = (date, o = { day: 'numeric', month: 'short' }) =>
   new Date(date.slice(0, 10) + 'T12:00').toLocaleDateString('en-GB', o)
 const niceDate = (s) =>
   s ? dayOf(s) + (s.length > 10 ? ' · ' + clock(s.slice(11)) : '') : '—'
-const active = (l) => l.stage < 6
+const active = (l) => isOpenStage(l.stage)
 const dueNow = (l) => active(l) && l.due && l.due.slice(0, 10) <= today()
 const stale = (l) =>
   active(l) &&
@@ -132,7 +136,7 @@ const heading = (t, sub, controls = '') =>
 const monthSelector = () =>
   select(
     'Reporting month',
-    Array.from({ length: 5 }, (_, i) => mon(i) + (i === 0 ? ' to date' : '')),
+    Array.from({ length: 12 }, (_, i) => mon(i) + (i === 0 ? ' to date' : '')),
     month,
     'month=+this.value;logPage=0;draw()',
   )
@@ -171,11 +175,9 @@ const profileMenu = () =>
 let lastCalls = new Map()
 function draw() {
   const previous = motionStart()
-  document.body.className = 'work' + (db.dark ? ' dark' : '')
-  lastCalls = new Map()
-  for (const c of db.logs)
-    if (!lastCalls.has(c.id) || lastCalls.get(c.id).time < c.time)
-      lastCalls.set(c.id, c)
+  document.body.className = 'work dark'
+  pages[5] = directoryName()
+  indexCalls()
   pages[7] = h ? 'Deals & proposals' : 'Deals & MOU'
   $('root').innerHTML = renderFrame()
   const renderers = [
@@ -197,6 +199,7 @@ function draw() {
   if (page === 5) directoryRows()
   if (page === 3) focusCalendar()
   if (page === 0) initTrend()
+  if (page === 8) labelStaffTables($('content'))
   motionEnd(previous)
 }
 function searchAll() {
@@ -212,7 +215,7 @@ function matches(q) {
   $('matches').innerHTML =
     pages
       .map((s, i) =>
-        (role || ![8, 9].includes(i)) && match(s)
+        (role || i !== 9) && match(s)
           ? action(symbols[i], s, 'modal.close();navigate(' + i + ')', 'ghost')
           : '',
       )

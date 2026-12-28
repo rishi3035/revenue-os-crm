@@ -16,12 +16,10 @@ const initials = (name) =>
     .toUpperCase()
 function renderFrame() {
   const overdue = visible().filter(dueNow).length
-  const main = [0, 1, 5, 4, 3, 2, ...(role ? [9] : [])]
-  const extra = [6, 7, ...(role ? [8] : []), 10, 11]
+  const main = [0, 1, 5, 4, 2, 3, 8]
+  const extra = [...(role ? [9] : []), 6, 7, 10, 11]
   const activeExtra = extra.includes(page)
-  const label = (i) =>
-    ['Overview', 'Pipeline', 'Activity', 'Meetings', 'Today', 'Accounts'][i] ||
-    pages[i]
+  const label = (i) => pages[i]
   const navItem = (i) =>
     `<button class="tab ${i === page ? 'active' : ''}" ${i === page ? 'aria-current="page"' : ''} aria-label="${label(i)}" title="${pages[i]}" onclick="navigate(${i})">${label(i)}</button>`
   const dropdown = (ids, cl) =>
@@ -32,7 +30,6 @@ function renderFrame() {
   <nav class="pills" aria-label="Main"><i class="slider"></i>${main.map(navItem).join('')}<div class="menuBox"><button class="tab ${activeExtra ? 'active' : ''}" aria-expanded="false" onclick="toggleMenu('moreMenu',this)">${activeExtra ? label(page) : 'More'} ${svg('chevron-down', 12)}</button>${dropdown(extra, 'moreMenu')}</div></nav>
   <div class="tools"><button class="find" aria-label="Search pages and leads" onclick="searchAll()">${svg('search', 16)}<span>Search</span><kbd>⌘K</kbd></button>
   ${role === 2 ? action('printer', '<span>Print</span>', 'window.print()', 'primary printBtn') : `<button class="primary newBtn" aria-label="Add ${h ? 'Lead' : 'College'}" title="Add ${h ? 'lead' : 'college'}" onclick="detail(-1)">${svg('plus', 16)}<span>New</span></button>`}
-  ${icon(db.dark ? 'sun' : 'moon', db.dark ? 'Light mode' : 'Dark mode', 'db.dark=!db.dark;save();draw()')}
   <button class="icon notify" title="Notifications" aria-label="Notifications" onclick="notifications()">${svg('bell', 17)}${overdue ? '<b>' + overdue + '</b>' : ''}</button>
   <button class="profileButton" title="${profileName()} · Switch profile" aria-label="Workspace and profile" onclick="profileMenu()">${initials(profileName())}<i></i></button></div>
   </header>
@@ -270,7 +267,15 @@ function pipeline() {
     heading(
       'Pipeline',
       open.length + ' active leads · ' + short(sum(open)) + ' open value',
-      scope(),
+      scope() +
+        (role === 2
+          ? action(
+              'plus',
+              h ? 'Add lead' : 'Add college',
+              'detail(-1)',
+              'primary',
+            )
+          : ''),
     ) +
     `<div class="row leadTools">${segment(['Board', 'All deals', 'Won & lost'], boardMode, (i) => 'boardMode=' + i + ';draw()')}${values('All sources', ['Open pool', 'Assigned'], subset, 'subset=this.value;board()')}${geography()}${searchField('board()')}</div><div id="steps"></div><div id="board" class="board"></div>`
   )
@@ -282,15 +287,15 @@ function board(limit = 18) {
     $('board').innerHTML = directoryTable()
     return
   }
-  const columns = stages.map((name, i) => ({
-    name,
+  const columns = stageOrder().map((i) => ({
+    name: stages[i],
     i,
     items: ls.filter((l) => l.stage === i),
   }))
   $('steps').innerHTML = columns
     .map(
       ({ name, i, items }) =>
-        `<button class="summaryStage" title="${name} · ${money(sum(items))}" style="--tone:${colors[i]}" onclick="document.getElementById('stage${i}').scrollIntoView({inline:'start',block:'nearest',behavior:reduced()?'instant':'smooth'})"><span>${name}</span><b class="countUp">${short(sum(items))}</b>${meter(items.length, ls.length)}</button>`,
+        `<button class="summaryStage" aria-label="${name}, ${items.length} leads" title="${name} · ${money(sum(items))}" style="--tone:${colors[i]}" onclick="document.getElementById('stage${i}').scrollIntoView({inline:'start',block:'nearest',behavior:reduced()?'instant':'smooth'})"><span>${name} · ${items.length}</span><b class="countUp">${short(sum(items))}</b>${meter(items.length, ls.length)}</button>`,
     )
     .join('')
   $('board').innerHTML = columns
@@ -304,9 +309,10 @@ function board(limit = 18) {
        (
          l,
          n,
-       ) => `<div class="card" data-n="${n}" draggable="${role !== 2}" ondragstart="event.dataTransfer.setData('text/aivi','${l.id}')">
- <div class="row"><button class="plain grow" onclick="detail(${l.id})"><small>${esc(l.area) || 'New account'} · ${planLabels()[l.plan]}</small><b>${esc(l.name)}</b></button>${icon(role === 2 ? 'chevron-right' : 'pencil', 'View details', 'detail(' + l.id + ')')}</div>
- <div class="row dealValue">${money(plans[l.plan])}${role === 2 ? '' : `<label class="stagePick">Move ${svg('chevron-down', 12)}${select('Move stage', stages, l.stage, 'let n=+this.value;this.value=' + i + ';detail(' + l.id + ',n)')}</label>`}</div>
+       ) => `<div class="card" data-n="${n}" draggable="true" ondragstart="event.dataTransfer.setData('text/aivi','${l.id}')">
+ <div class="row"><button class="plain grow" onclick="detail(${l.id})"><small>${esc(l.area) || 'New lead'} · ${planLabels()[l.plan]}</small><b>${esc(l.name)}</b></button>${icon('pencil', 'View details', 'detail(' + l.id + ')')}</div>
+ <div class="row dealValue">${money(plans[l.plan])}<label class="stagePick">Move ${svg('chevron-down', 12)}${stageMenu('Move stage', l.stage, 'let n=+this.value;this.value=' + i + ';detail(' + l.id + ',n)')}</label></div>
+ ${callPreview(l)}
  <div class="row ownerLine"><span class="avatar" title="${repName(l.owner)}">${l.owner < 0 ? '—' : initials(people[l.owner])}</span><small class="${late(l) ? 'danger' : ''}">${l.due ? niceDate(l.due) : l.won ? 'Won ' + niceDate(l.won) : repName(l.owner)}</small><div class="push">${role === 2 ? '' : icon('phone', 'Log call', 'callForm(' + l.id + ')') + icon('calendar-plus', 'Schedule', 'eventForm(0,-1,' + l.id + ')')}</div></div>
  </div>`,
      )
@@ -322,19 +328,19 @@ function expandLanes(limit) {
   )
   board(limit)
   $('board').scrollLeft = offset
-  lanes.forEach((top, i) => ($('stage' + i).scrollTop = top))
+  lanes.forEach((top, n) => ($('stage' + stageOrder()[n]).scrollTop = top))
 }
 function directory() {
   const ls = snapshot()
   const cards = planNames()
     .map((p, i) => {
       const a = ls.filter((l) => l.plan === i)
-      return `<button class="box accountMetric ${planFilter === i ? 'chosen' : ''}" onclick="planFilter=planFilter===${i}?-1:${i};draw()"><span style="background:${colors[i]}">${svg(['layers', 'chart-no-axes-combined', 'building', 'globe'][i], 18)}</span><div><p>${planLabels()[i]}</p><b class="countUp">${short(sum(a))}</b><small>${a.length} accounts · plan value</small></div></button>`
+      return `<button class="box accountMetric ${planFilter === i ? 'chosen' : ''}" onclick="planFilter=planFilter===${i}?-1:${i};draw()"><span style="background:${colors[i]}">${svg(['layers', 'chart-no-axes-combined', 'building', 'globe'][i], 18)}</span><div><p>${planLabels()[i]}</p><b class="countUp">${short(sum(a))}</b><small>${a.length} ${directoryName().toLowerCase()} · plan value</small></div></button>`
     })
     .join('')
   return (
     heading(
-      'Accounts',
+      directoryName(),
       ls.length +
         (h ? ' companies' : ' colleges') +
         ' · ' +
@@ -343,7 +349,7 @@ function directory() {
       scope(),
     ) +
     `<div class="grid accountMetrics">${cards}</div><div class="row leadTools">${segment(['Cards', 'List'], directoryMode, (i) => 'directoryMode=' + i + ';draw()')}
- ${select('Stage', stages, filter, 'filter=+this.value;directoryRows()', 'All stages')}${geography()}${searchField('directoryRows()')}${segment(['Open first', 'Value', 'Recent', 'A–Z'], accountSort, (i) => 'accountSort=' + i + ';draw()')}</div><div id="directory"></div>`
+ ${stageMenu('Stage', filter, 'filter=+this.value;directoryRows()', 'All stages')}${geography()}${searchField('directoryRows()')}${segment(['Open first', 'Value', 'Recent', 'A–Z'], accountSort, (i) => 'accountSort=' + i + ';draw()')}</div><div id="directory"></div>`
   )
 }
 function sortAccounts() {
@@ -390,14 +396,14 @@ function directoryRows(limit = 30) {
       return `<div class="box accountCard"><div class="row">
   <span class="avatar" style="background:${['#f3dec5', '#dbdccc', '#d7e5f4', '#d3e9df', '#f8d8c9'][l.id % 5]}">${esc(initials(l.name))}</span>
   <button class="plain grow" onclick="detail(${l.id})">${esc(l.name)}<small>${esc(l.area) || 'No location'} · ${planLabels()[l.plan]}</small></button>
-  ${role === 1 && l.stage !== 6 ? `<input type="checkbox" aria-label="Select ${esc(l.name)}" value="${l.id}">` : ''}</div>
+  ${role && !isWonStage(l.stage) ? `<input type="checkbox" aria-label="Select ${esc(l.name)}" value="${l.id}">` : ''}</div>
   <div class="row planPrice"><div><small>Plan value</small><b>${money(amount)}</b></div>${spark ? `<svg class="spark push" role="img" aria-label="Weekly calls over 12 weeks" viewBox="0 0 100 32"><title>Weekly calls · ${values.join(', ')}</title><path d="${spark}L99 31H0Z" fill="currentColor" opacity=".11"/><path class="trace" d="${spark}" pathLength="1" stroke="currentColor" stroke-width="1.35" fill="none"/></svg>` : '<small class="push">No recent calls</small>'}</div>
-  <div class="row">${badge(l.stage)}<button class="plain push" title="${repName(l.owner)}" onclick="detail(${l.id})">${l.owner >= 0 ? people[l.owner].split(' ')[0] : 'Pool'}</button></div></div>`
+  ${callPreview(l)}<div class="row">${badge(l.stage)}<button class="plain push" title="${repName(l.owner)}" onclick="detail(${l.id})">${l.owner >= 0 ? people[l.owner].split(' ')[0] : 'Pool'}</button></div></div>`
     })
     .join('')
   $('directory').innerHTML =
-    `<div class="row accountsHead"><small>${ls.length} accounts · Lines show weekly calls over 12 weeks</small>${role === 1 ? action('users', 'Assign selected', 'assignSelected()', 'push') : ''}</div><div class="accountsGrid">${cards}</div>${ls.length > limit ? btn('Show more · ' + (ls.length - limit) + ' left', 'expandAccounts(' + (limit + 30) + ')', 'moreRows') : ''}` +
-    (ls.length ? '' : empty('No matching accounts'))
+    `<div class="row accountsHead"><small>${ls.length} ${directoryName().toLowerCase()} · Lines show weekly calls over 12 weeks</small>${role ? action('users', 'Assign selected', 'assignSelected()', 'push') : ''}</div><div class="accountsGrid">${cards}</div>${ls.length > limit ? btn('Show more · ' + (ls.length - limit) + ' left', 'expandAccounts(' + (limit + 30) + ')', 'moreRows') : ''}` +
+    (ls.length ? '' : empty('No matching leads'))
 }
 
 function team() {

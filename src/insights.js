@@ -6,8 +6,33 @@ let trendRange = 1,
   accountSort = 0,
   planFilter = -1,
   rankOrder = 0
-const rangeLabels = ['30 days', '13 weeks', '12 months']
-const reportEnd = () => (month ? shift(key(month - 1) + '-01', -1) : today())
+const rangeLabels = [
+  'Last 30 days',
+  'Last 13 weeks',
+  'Last 12 months',
+  'Today',
+  'Yesterday',
+  'Last 7 days',
+  'Last 6 months',
+]
+const rangeSelect = () =>
+  select(
+    'Date range',
+    rangeLabels,
+    trendRange,
+    'trendRange=+this.value;logPage=0;draw()',
+  )
+const rangeMonths = () => trendRange === 2 || trendRange === 6
+const reportEnd = () => (trendRange === 4 ? shift(today(), -1) : today())
+const rangeSize = () => [30, 13, 12, 1, 1, 7, 6][trendRange]
+const rangeSpan = () => (trendRange === 1 ? 7 : 1)
+const dateRange = () => [
+  rangeMonths()
+    ? key(rangeSize() - 1) + '-01'
+    : shift(reportEnd(), 1 - rangeSpan() * rangeSize()),
+  reportEnd(),
+]
+const monthEnd = () => (month ? shift(key(month - 1) + '-01', -1) : today())
 const summaryMoney = (n) =>
   n >= 100000
     ? short(n)
@@ -21,29 +46,27 @@ const planLabels = () =>
     : ['Starter', 'Growth', 'Pro', 'University']
 const trendData = (ls) => {
   const end = reportEnd(),
-    qty = [30, 13, 12][trendRange],
-    span = trendRange === 0 ? 1 : 7
-  const won = ls.filter((l) => l.stage === 6 && l.won)
+    qty = rangeSize(),
+    span = rangeSpan()
+  const won = ls.filter((l) => isWonStage(l.stage) && l.won)
   function collection(offset) {
     return Array.from({ length: qty }, (_, i) => {
       const back = qty - 1 - i + offset
-      let first =
-        trendRange === 2
-          ? key(month + back) + '-01'
-          : shift(end, 1 - (back + 1) * span)
-      let last =
-        trendRange === 2
-          ? back === 0
-            ? end
-            : shift(key(month + back - 1) + '-01', -1)
-          : shift(end, -back * span)
+      let first = rangeMonths()
+        ? key(back) + '-01'
+        : shift(end, 1 - (back + 1) * span)
+      let last = rangeMonths()
+        ? back === 0
+          ? end
+          : shift(key(back - 1) + '-01', -1)
+        : shift(end, -back * span)
       let accounts = won.filter((l) => l.won >= first && l.won <= last)
       return {
         first,
         last,
         accounts,
         v: sum(accounts),
-        label: trendRange === 2 ? monthShort(first) : dayOf(first),
+        label: rangeMonths() ? monthShort(first) : dayOf(first),
       }
     })
   }
@@ -118,10 +141,10 @@ function mixBar(accounts) {
   return `<div class="mix"><div class="mixHead">Revenue by plan</div><div class="strip">${values.map((v, i) => (v ? `<i style="flex:${v};background:${colors[i]}"></i>` : '')).join('')}</div><div class="mixLabels" style="--columns:${plans.length}">${values.map((v, i) => `<button onclick="openWon(trend.accounts.filter(l=>l.plan===${i}),planNames()[${i}])" title="${planNames()[i]} · ${money(v)}"><i style="background:${colors[i]}"></i>${planLabels()[i]}<b>${shares[i]}%</b></button>`).join('')}</div></div>`
 }
 const bucketLabel = (p) =>
-  trendRange === 2
+  rangeMonths()
     ? dayOf(p.first, { month: 'long', year: 'numeric' })
     : dayOf(p.first) +
-      (trendRange === 0 ? '' : ' – ' + dayOf(p.last)) +
+      (p.first === p.last ? '' : ' – ' + dayOf(p.last)) +
       ' ' +
       p.last.slice(0, 4)
 function bookedChart() {
@@ -133,6 +156,12 @@ function bookedChart() {
       : !previous
         ? 'New revenue'
         : pct(Math.abs(diff), previous)
+  if (data.length === 1) {
+    return `<section class="box booked"><div class="row bookedTop"><h2>Booked revenue</h2><small class="push">${rangeLabels[trendRange]}</small></div>
+    <div class="row chartTotal"><button class="plain countUp" onclick="openWon(trend.accounts,'Booked revenue')">${money(current)}</button></div>
+    <p>${accounts.length} deals · ${display} ${diff > 0 ? 'higher' : diff < 0 ? 'lower' : ''} vs the day before</p>
+    <div class="oneDay">${[data[0], prior[0]].map((p, i) => `<button class="plain" onclick="openWon(trend.${i ? 'prior' : 'data'}[0].accounts,'${dayOf(p.first)}')"><span class="row">${dayOf(p.first)} · ${p.accounts.length} deals<b class="push">${money(p.v)}</b></span>${meter(p.v, Math.max(current, previous))}</button>`).join('')}</div>${mixBar(accounts)}</section>`
+  }
   const coords = (items) =>
     items.map((p, i) => [
       (1000 * i) / (items.length - 1),
@@ -151,8 +180,8 @@ function bookedChart() {
   return `<section class="box booked">
  <div class="row bookedTop"><h2>Booked revenue</h2><div class="chartLegend push"><span><i></i>Selected period</span><span title="${rangeText(prior)}"><i></i>Previous period</span></div></div>
  <div class="row chartTotal"><button class="plain countUp" onclick="openWon(trend.accounts,'Booked revenue')">${money(current)}</button>
- <button class="delta ${diff < 0 ? 'behind' : ''}" onclick="openWon(trend.prior.flatMap(x=>x.accounts),'Previous period')" title="${rangeText(prior)} · ${money(previous)}">${diff ? svg(diff > 0 ? 'trending-up' : 'trending-down', 14) : ''}${display} <span>vs prior ${rangeLabels[trendRange]}</span></button></div>
- <p>${rangeText(data)} · ${['Daily', 'Weekly', 'Monthly'][trendRange]} bookings</p>
+ <button class="delta ${diff < 0 ? 'behind' : ''}" onclick="openWon(trend.prior.flatMap(x=>x.accounts),'Previous period')" title="${rangeText(prior)} · ${money(previous)}">${diff ? svg(diff > 0 ? 'trending-up' : 'trending-down', 14) : ''}${display} <span>vs previous period</span></button></div>
+ <p>${rangeText(data)} · ${rangeMonths() ? 'Monthly' : trendRange === 1 ? 'Weekly' : 'Daily'} bookings</p>
  <div class="plot"><div class="yLabels">${seq(5, (i) => `<span style="top:${25 * i}%">${summaryMoney(((4 - i) * high) / 4)}</span>`)}</div>
  <div id="curveArea">
  <svg class="curve" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
@@ -204,6 +233,7 @@ function pointAt(i) {
 }
 function initTrend() {
   const area = $('curveArea')
+  if (!area) return
   const points = Array.from(area.querySelectorAll('button'))
   function hide() {
     $('pointTip').hidden = $('cursor').hidden = true
@@ -229,9 +259,9 @@ function initTrend() {
 }
 function monthPace(wins, goal) {
   const revenue = sum(wins),
-    label = monthShort(reportEnd()),
+    label = monthShort(monthEnd()),
     days = Number(shift(key(month - 1) + '-01', -1).slice(-2)),
-    elapsed = Number(reportEnd().slice(-2))
+    elapsed = Number(monthEnd().slice(-2))
   const progress = revenue / goal
   const amount = Math.abs(goal - revenue)
   const count = Math.ceil(days / 2),
@@ -246,7 +276,7 @@ function monthPace(wins, goal) {
           : 'Behind pace'
   return `<section class="box pace">
  <div class="row"><h2>Monthly target</h2><span class="delta push ${['Goal met', 'On pace'].includes(status) ? '' : 'behind'}"><i></i>${status}</span></div>
- <p>${mon(month)} · ${amount ? summaryMoney(amount) + (progress >= 1 ? ' above goal' : ' to go') : 'Target reached'}</p>
+ <div class="row pacePeriod">${monthSelector()}<small>${amount ? summaryMoney(amount) + (progress >= 1 ? ' above goal' : ' to go') : 'Target reached'}</small></div>
  <div class="paceValue"><b class="countUp">${pct(revenue, goal)}</b> <span>${short(revenue)} of ${short(goal)}</span></div>
  <div class="paceGraph"><i style="bottom:${(100 * goal) / scale}%"><span>Goal ${short(goal)}</span></i>
  ${seq(count, (i) => {
@@ -300,7 +330,7 @@ function chooseFilters() {
         pick('employee', 'Employee', people, who, 'All employees')
       : '') +
       `<label>${h ? 'Segment' : 'State'}${filterSelect('region', area, region)}</label><label>Partner${filterSelect('channel', (l) => l.partner, channel)}</label>` +
-      '<p>Location and partner filters apply to accounts and bookings. Calls, calendar and targets use the selected employees.</p>' +
+      '<p>Location and partner filters apply to leads, bookings and their calls. Calendar and targets use the selected employees.</p>' +
       btn('Reset filters', 'resetFilters();modal.close();draw()', 'ghost'),
     (d) => {
       dept = Number(d.department ?? -1)
@@ -360,19 +390,20 @@ function dashboard() {
   const filterText = activeFilters.length
     ? 'Filters · ' + activeFilters.length
     : 'Filters'
-  const label = monthShort(reportEnd())
+  const label = monthShort(monthEnd())
+  trend = trendData(ls)
   const overall =
     role === 2
-      ? `${wins.length} deals booked in ${label} for ${money(revenue)}. ${revenue >= goal ? 'Monthly target met.' : short(goal - revenue) + ' below the monthly target.'}`
+      ? `${money(trend.current)} booked across ${trend.accounts.length} deals · ${ls.filter(late).length} callbacks overdue.`
       : role
         ? `${met} of ${reps.length} employees reached today's call target. ${ls.filter(late).length} callbacks are overdue.`
         : `${calls.length} of ${target()} calls logged today. ${ls.filter(late).length} overdue callbacks and ${ls.filter(dueNow).length} due by tonight.`
-  trend = trendData(ls)
-  const top = `<div class="heroTitle"><div class="intro"><div class="datePill"><i></i>${dayOf(today(), { weekday: 'long', month: 'long', day: 'numeric' })} · ${roles[role]}</div>
+  const selectedCalls = rangeCalls()
+  const top = `<div class="heroTitle"><div class="intro"><div class="row introLine"><div class="datePill"><i></i>${dayOf(today(), { weekday: 'long', month: 'long', day: 'numeric' })} · ${roles[role]}</div>${presenceSummary()}</div>
  <h1>Good ${greeting}, ${profileName().split(' ')[0]}</h1><p>${overall}</p></div>
- <div class="heroControls">${segment(rangeLabels, trendRange, (i) => 'trendRange=' + i + ';draw()')}${monthSelector()}${action('sliders-horizontal', filterText, 'chooseFilters()', 'primary')}</div></div>
- ${activeFilters.length ? `<div class="row filters"><b>${esc(activeFilters.join(' · '))}</b>${linkTo('Clear filters', 'resetFilters();draw()')}${region || channel ? '<small>Account filters apply only to leads and bookings.</small>' : ''}</div>` : ''}
- <div class="heroPanels">${bookedChart()}${monthPace(wins, goal)}${nextAgenda()}</div>`
+ <div class="heroControls">${scope()}${rangeSelect()}${action('sliders-horizontal', filterText, 'chooseFilters()')}${logButton()}</div></div>
+ ${activeFilters.length ? `<div class="row filters"><b>${esc(activeFilters.join(' · '))}</b>${linkTo('Clear filters', 'resetFilters();draw()')}${region || channel ? '<small>Location and partner filters include related calls.</small>' : ''}</div>` : ''}
+ ${periodSummary(selectedCalls)}<div class="heroPanels">${bookedChart()}${monthPace(wins, goal)}${nextAgenda()}</div>`
   const changeText =
     (change === 0
       ? 'No change'
@@ -392,7 +423,7 @@ function dashboard() {
       'Calls in ' + label,
       c.length.toLocaleString('en-IN'),
       connected(c) + ' connected · ' + booked(c) + ' demos',
-      role === 2 ? 'navigate(2)' : 'monthlyActivity()',
+      'monthlyActivity()',
     ),
     stat(
       'Target reached',
@@ -415,7 +446,8 @@ function dashboard() {
     panel(
       'Won deals · ' + mon(month),
       table(
-        'Account|Employee|Plan|Close date|Booked revenue',
+        (h ? 'Company' : 'College') +
+          '|Employee|Plan|Close date|Booked revenue',
         wins
           .sort((a, b) => b.won.localeCompare(a.won))
           .map((l) =>
@@ -430,13 +462,14 @@ function dashboard() {
           .join(''),
       ),
     ) +
-    `<details class="explain box"><summary>How these numbers are calculated</summary><p>Booked revenue is the plan value of won deals, grouped by close date and current owner. The line chart ends on ${dayOf(reportEnd())} and compares consecutive periods of the selected length. Each target bar shows cumulative bookings for two more days. The monthly goal is ${money(goalPerRep())} per employee. Demos count calls marked as booked. The monthly change uses the full previous month. Payments are separate from bookings. ₹1L = ₹1,00,000. ₹1Cr = ₹1,00,00,000.</p></details>`
+    `<details class="explain box"><summary>How these numbers are calculated</summary><p>Booked revenue is the plan value of won deals, grouped by close date and current owner. The selected range ends on ${dayOf(reportEnd())} and compares consecutive periods. Six and twelve months include this month to date. Each target bar shows cumulative bookings for two more days. The monthly goal is ${money(goalPerRep())} per employee. Demos count calls marked as booked. The monthly change uses the full previous month. Payments are separate from bookings. ₹1L = ₹1,00,000. ₹1Cr = ₹1,00,00,000.</p></details>`
   const liveSection =
     `<div class="row sectionTitle"><h2>Live pipeline</h2><small>Current stages and callbacks</small></div>` +
     liveMetrics(ls) +
-    `<div class="grid">${byStage(ls)}${byPlan(ls)}</div><div class="grid">${byArea(ls.filter(active))}${panel('Pipeline health', health(ls), '<small>Current accounts</small>')}</div>`
+    `<div class="grid">${byStage(ls)}${byPlan(ls)}</div><div class="grid">${byArea(ls.filter(active))}${panel('Pipeline health', health(ls), '<small>Current leads</small>')}</div>`
   return (
     top +
+    recentPanel(selectedCalls) +
     (role === 2
       ? report + liveSection + urgent(ls)
       : (role ? dailyRows(dayCalls(), ls) : '') +
@@ -458,5 +491,78 @@ function monthlyActivity() {
         })
         .join(''),
     ),
+  )
+}
+
+function periodSummary(calls) {
+  const reached = connected(calls)
+  const items = [
+    [
+      'phone-call',
+      'Calls logged',
+      calls.length.toLocaleString('en-IN'),
+      'navigate(2)',
+    ],
+    [
+      'user-round-check',
+      'Connected',
+      reached.toLocaleString('en-IN'),
+      'viewCalls(1)',
+    ],
+    [
+      'presentation',
+      h ? 'Walkthroughs booked' : 'Demos booked',
+      booked(calls),
+      'viewCalls(2)',
+    ],
+    [
+      'file-pen-line',
+      'Deals won',
+      trend.accounts.length,
+      "openWon(trend.accounts,'Deals won')",
+    ],
+  ]
+  return `<section class="box periodSummary"><div><b>${rangeLabels[trendRange]}</b><small>${names().length === 1 ? people[names()[0]] : names().length + ' employees'}</small></div>${items.map(([glyph, title, value, fn]) => `<button class="plain" onclick="${fn}"><span>${svg(glyph, 17)}</span><div><small>${title}</small><strong class="countUp">${value}</strong></div></button>`).join('')}${action('chevron-right', 'Call log', 'navigate(2)', 'ghost')}</section>`
+}
+function recentPanel(calls) {
+  const latest = new Map()
+  for (const c of calls) {
+    if (!latest.has(c.id)) latest.set(c.id, c)
+    if (latest.size === 3) break
+  }
+  const cards = [...latest.values()]
+    .map((c) => {
+      const l = db.list[c.id]
+      return `<button class="plain recentNote" onclick="thread(${l.id})"><small>${svg('phone', 13)} ${esc(c.by || repName(c.rep))} · ${niceDate(c.time)}</small><b>${esc(l.name)}</b><p>${esc(c.person || l.contact)} · ${outcomes()[c.out]}</p><span>${esc(noteText(c))}</span><small>${c.due ? 'Callback · ' + niceDate(c.due) : esc(c.next) || 'View call history'} ${svg('arrow-right', 13)}</small></button>`
+    })
+    .join('')
+  const peopleReport =
+    role && names().length > 1
+      ? `<details class="periodDetails"><summary>Compare employees · ${rangeLabels[trendRange]}</summary>${table(
+          'Employee|Calls|Connected|Demos|Deals won|Booked revenue',
+          names()
+            .map((i) => {
+              const rows = calls.filter((c) => c.rep === i),
+                won = trend.accounts.filter((l) => l.owner === i)
+              return tr(
+                linkTo(avatar(i), 'repFilter(' + i + ')'),
+                rows.length,
+                connected(rows),
+                booked(rows),
+                won.length,
+                money(sum(won)),
+              )
+            })
+            .join(''),
+        )}</details>`
+      : ''
+  const shortcut =
+    role === 2 ? action('wallet', 'Payroll & targets', 'openPayroll()') : ''
+  return panel(
+    'Recent calls · ' + rangeLabels[trendRange],
+    (cards
+      ? '<div class="recentGrid">' + cards + '</div>'
+      : empty('No calls for this period')) + peopleReport,
+    `<div class="row">${shortcut}${btn('All calls', 'navigate(2)')}</div>`,
   )
 }
