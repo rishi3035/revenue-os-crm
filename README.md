@@ -1,8 +1,16 @@
-# Revenue OS · AIVI prototype
+# AIVI CRM · Revenue OS
+
+![AIVI CRM homepage](Homepage.jpg)
+
+[Sales tour](Tour.jpg) · [Desktop and phone preview](Workspace.jpg) · [Team dashboards](Teams.jpg) · [Product pipelines](Pipelines.jpg) · [Sign-in preview](Sign-in.jpg) · [Workspace sign-in](Workspace-login.jpg) · [Request access preview](Request-access.jpg)
+
+Scroll over a feature card to move one card per gesture. A horizontal trackpad gesture, Shift + wheel, arrow keys and swiping also work. Scrolling outside the cards or past the last card continues down the page.
+
+Independent project. Run `python3 src/build.py` after changing files under `src/`, then `python3 -m http.server 4173` and visit http://localhost:4173/. The public homepage and the private service share `src/landing.js` and `src/landing.css`. The device tour uses fictional leads and never writes to the CRM.
 
 [CRM homepage](https://rishi3035.github.io/revenue-os-crm/) · [Sign in](https://rishi3035.github.io/revenue-os-crm/#login) · [Request access](https://rishi3035.github.io/revenue-os-crm/#request) · [Executive dashboard](https://rishi3035.github.io/revenue-os-crm/Dashboard.html)
 
-**Come Inside** opens product selection. Choose CampusOS or HMW and sign in with an approved browser demo email or select **Explore sample dashboard** to use the sample profiles. Access requests require approval.
+**Get started** opens product selection. Choose CampusOS or HMW and sign in with an approved browser demo email or select **Explore sample dashboard** to use the sample profiles. Access requests require approval.
 
 **Employee sign-in** · The [sign-in page](https://revenue-os-crm.vercel.app/#login) has email and password fields, password visibility controls and a [reset page](https://revenue-os-crm.vercel.app/#reset). The public site previews these forms with fictional details only. See the [Firebase integration guide](FIREBASE.md) to connect your existing authentication and authorization flow.
 
@@ -11,8 +19,8 @@
 ## Try account management
 
 - Choose CampusOS or HMW, then **Explore sample dashboard** and a Team Lead or Executive profile. Select **Create account** on Overview, Team or Settings. **Team → Accounts** lists the accounts you can manage. Team leads can add employees within their own team. Executives can add employees and team leads across teams.
-- Choose **Come Inside → CampusOS or HMW → Request access** to submit a fictional request. Use **Open admin demo** to review requests or create any role. Only the admin can delete accounts. The sample profiles remain available.
-- Choose **Come Inside**, select your product and enter the approved fictional email in the same browser on the same site. Demo accounts are shared across products. The public demo sends no email and has no server authentication. **Draft email** opens the local mail app. Use the [private service](server/PRIVATE.md) for shared accounts, real email delivery and server-enforced permissions.
+- Choose **Get started → CampusOS or HMW → Request access** to submit a fictional request. Use **Open admin demo** to review requests or create any role. Only the admin can delete accounts. The sample profiles remain available.
+- Choose **Get started**, select your product and enter the approved fictional email in the same browser on the same site. Demo accounts are shared across products. The public demo sends no email and has no server authentication. **Draft email** opens the local mail app. Use the [private service](server/PRIVATE.md) for shared accounts, real email delivery and server-enforced permissions.
 
 ## Demo profiles
 
@@ -24,7 +32,7 @@ Choose CampusOS or HMW and a demo profile. Each workspace has ten employees, two
 
 ## Appearance and daily practice
 
-Use the sun or moon in the top bar to change mode. This preference applies to both products and the sign-in screens in this browser. All roles share the original office photo and warm palette. The workspace and profile pickers share a separate architectural background.
+Use the sun or moon in the top bar to change mode. This preference applies to both products and the sign-in screens in this browser. The homepage, access forms and all three dashboard roles use the same architectural scene, warm surfaces and peach accents.
 
 In **CampusOS → Playbook**, use **Overview** to practise a daily question and review selling points and buyer priorities. **Pitchbook** has the short pitch, acting scripts and a comparison table. **Q&A** supports bilingual search, category filters and copying a response. Switch the material between English and Hinglish. **Plans & scripts** retains the CRM examples. HMW keeps its own playbook.
 

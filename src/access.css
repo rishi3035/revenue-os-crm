@@ -100,13 +100,26 @@
 .passwordField .passwordInput input {
   padding-right: 76px;
 }
-.passwordField a,
+.entryPanel .forgotLink,
+.entryPanel .linkHelp summary,
 .passwordField .showPassword {
   color: var(--entryAccent);
   font-size: 14px;
   font-weight: 550;
 }
-.passwordField a:hover {
+.entryPanel form > .forgotLink,
+.entryPanel .linkHelp summary {
+  justify-self: end;
+  width: fit-content;
+  margin: -5px 0 -6px auto;
+  padding: 4px 0;
+  cursor: pointer;
+}
+.entryPanel .linkHelp p {
+  margin: 12px 0 0;
+}
+.entryPanel .forgotLink:hover,
+.entryPanel .linkHelp summary:hover {
   text-decoration: underline;
 }
 .passwordField .showPassword {
@@ -138,7 +151,10 @@
 }
 .crmEntry {
   --story-sheet: url(backgrounds/stories.webp);
-  --entryInk: #fff9ef;
+  --entryInk: #fffaf0;
+  --surface: var(--glass, rgba(24, 22, 16, 0.86));
+  --peach: linear-gradient(120deg, #ffbc8c, #f69f75);
+  --architecture: var(--scene, url(backgrounds/login.webp));
   --entryMuted: #cfc7c2;
   --entryAccent: #ffbd94;
   --entryLine: #fff3;
@@ -148,7 +164,7 @@
   color: var(--entryInk);
   background: #130e11;
   font:
-    400 16px/1.5 Geist,
+    400 16px/1.5 Outfit,
     Arial,
     sans-serif;
   letter-spacing: -0.025em;
@@ -181,47 +197,35 @@
   outline: 2px solid white;
   outline-offset: 4px;
 }
-.stage,
 .crmEntry:is(.gateway, .products) {
   background:
-    radial-gradient(ellipse 75% 50% at 62% 73%, #bc796756, transparent 85%),
-    radial-gradient(ellipse at 10% 70%, #562840, transparent 75%),
-    linear-gradient(
-      165deg,
-      #100d12,
-      #2e1821 53%,
-      #552f34 72%,
-      #22141b 85%,
-      #140f13
-    );
-  position: relative;
-  isolation: isolate;
+    linear-gradient(180deg, #241e15da, #241e158c 50%, #241e15ce),
+    var(--architecture) 64% center / cover fixed;
 }
-.stage {
-  height: max(710px, 100svh);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+.crmEntry .themeButton {
+  margin-left: auto;
+  margin-right: 22px;
 }
-.stage:before,
-.crmEntry:is(.gateway, .products):before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background: repeating-linear-gradient(
-    100deg,
-    #ffffff04 1px,
-    transparent 2px 5px
-  );
-  mask-image: linear-gradient(black, transparent);
+.crmEntry button.themeButton:not(.showPassword) {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--entryLine);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--entryFill);
+}
+.crmEntry .entryLogo svg,
+.front .aiviMark svg {
+  background: var(--peach);
+  color: #372219;
+  padding: 6px;
+  border-radius: 11px;
+  width: 35px;
+  height: 35px;
 }
 .entryHead,
-.entryFoot,
-.stageEnd,
-.endLine,
-.opening {
+.entryFoot {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -234,17 +238,11 @@
   flex: none;
 }
 .entryLogo,
-.entryHead nav,
 .inside,
 .backLink,
-.stageEnd button,
 .entryAction,
 .sample,
-.adminDemo,
-.rackTools,
-.indices,
-.openIcon,
-.rackTools > button {
+.adminDemo {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -257,15 +255,6 @@
 .entryLogo svg {
   margin-right: 9px;
 }
-.entryHead nav {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  gap: 34px;
-  font-size: 15px;
-  color: #f6eee9;
-}
-.entryHead nav > *:hover,
 .backLink:hover,
 .entryFoot a:hover {
   text-decoration: underline;
@@ -299,39 +288,11 @@
 .sample:hover svg {
   transform: translateX(4px);
 }
-.opening {
-  margin: clamp(32px, 6svh, 100px) max(10vw, (100vw - 1180px)/2) 0;
-  gap: 4vw;
-  align-items: flex-start;
-}
-.crmEntry h1,
-.crmEntry #workflow h2 {
+.crmEntry h1 {
   font:
-    400 clamp(46px, 4.55vw, 78px)/1.08 Line,
+    400 clamp(46px, 4.55vw, 78px)/1.08 Outfit,
     monospace;
   letter-spacing: -0.045em;
-}
-.opening p {
-  font-size: clamp(16px, 1.25vw, 21px);
-  width: 26em;
-  line-height: 1.5;
-  color: #f3e8e2;
-  text-wrap: pretty;
-}
-.gallery {
-  position: relative;
-  flex: 1;
-  touch-action: pan-y;
-  user-select: none;
-  min-height: 0;
-}
-.rack {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  perspective: 100vw;
-  transform-style: preserve-3d;
 }
 .photo0 {
   --x: 0%;
@@ -366,57 +327,6 @@
   --x: 66.667%;
   --y: 100%;
 }
-.crmEntry button.cover {
-  position: absolute;
-  width: min(20.4vw, 520px);
-  height: min(75%, 61svh);
-  max-height: min(39vw, 63svh);
-  container-type: size;
-  --offset: 0;
-  --angle: 0deg;
-  --scale: 1;
-  transform: translateX(calc(var(--offset) * 1vw)) rotateY(var(--angle))
-    scale(var(--scale));
-  transition:
-    transform 0.8s cubic-bezier(0.22, 0.72, 0.16, 1),
-    filter 0.6s;
-  z-index: 5;
-  text-align: left;
-  outline-offset: 7px;
-}
-.cover[data-slot='-1'] {
-  --direction: -1;
-}
-.cover[data-slot='-2'] {
-  --direction: -1;
-}
-.cover[data-slot='-3'] {
-  --direction: -1;
-}
-.crmEntry .cover:is([data-slot='1'], [data-slot='-1']) {
-  --offset: calc(19.9 * var(--direction, 1));
-  --angle: calc(-31deg * var(--direction, 1));
-  --scale: 0.91;
-  z-index: 4;
-}
-.crmEntry .cover:is([data-slot='2'], [data-slot='-2']) {
-  --offset: calc(36.5 * var(--direction, 1));
-  --angle: calc(-44deg * var(--direction, 1));
-  --scale: 0.83;
-  z-index: 3;
-}
-.crmEntry .cover:is([data-slot='3'], [data-slot='-3']) {
-  --offset: calc(51 * var(--direction, 1));
-  --angle: calc(-48deg * var(--direction, 1));
-  --scale: 0.77;
-  z-index: 2;
-}
-.crmEntry .cover:not([data-slot='0']) {
-  filter: brightness(0.8);
-}
-.crmEntry .cover:hover {
-  filter: brightness(1.14);
-}
 .face,
 .productLink,
 .gateArt,
@@ -436,143 +346,25 @@
   border-radius: 10px;
   overflow: hidden;
 }
-.face {
-  background-position:
-    center,
-    calc(1% + var(--x) * 0.98) calc(50% + var(--shift, 101.5cqw));
-  display: flex;
-  position: absolute;
-  inset: 0;
-  flex-direction: column;
-  padding: clamp(16px, 1.6vw, 30px);
-  -webkit-box-reflect: below 5px linear-gradient(transparent 73%, #0004);
-}
-.crmEntry .cover[data-slot='2'] .face {
-  padding-left: 23%;
-}
-.cover:is([data-slot='3'], [data-slot='-3']) .face b {
-  opacity: 0;
-}
-.face b,
 .options b {
   font-weight: 470;
   letter-spacing: -0.045em;
   font-size: clamp(23px, 2vw, 38px);
   line-height: 1.14;
 }
-.caption {
-  margin-top: 9px;
-  font-size: clamp(14px, 1.08vw, 19px);
-  max-width: 14em;
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-[data-slot='0'] .caption {
-  opacity: 1;
-}
-.openIcon {
-  position: absolute;
-  right: 18px;
-  bottom: 18px;
-  background: #1c141947;
-  backdrop-filter: blur(14px);
-  width: 38px;
-  height: 38px;
-  border: 1px solid #fff8;
-  border-radius: 50%;
-  transform: rotate(-45deg);
-}
-.face .openIcon {
-  opacity: 0;
-}
-[data-slot='0'] .openIcon,
-.cover:hover .openIcon {
-  opacity: 1;
-}
-.rackTools {
-  gap: 22px;
-  position: relative;
-  z-index: 3;
-}
-.crmEntry .rackTools > button,
-.crmEntry .storyDialog > button {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid #fff5;
-  transition: background 0.2s;
-}
-.rackTools > button:first-child,
 .backLink svg {
   transform: rotate(180deg);
 }
-.crmEntry .rackTools > button:hover,
-.crmEntry .storyDialog > button:hover {
-  background: #fff2;
-}
-.indices button {
-  height: 44px;
-  width: 19px;
-  display: grid;
-  place-items: center;
-}
-.indices button:after {
-  content: '';
-  height: 9px;
-  width: 2px;
-  background: #fff6;
-  transition: height 0.3s;
-}
-.indices button[aria-pressed='true']:after,
-.indices button:hover:after {
-  height: 21px;
-  background: white;
-}
-.stageEnd,
 .entryFoot {
   min-height: 80px;
   font-size: 14px;
   color: #e2d6d9;
 }
-.stageEnd button,
 .backLink,
 .adminDemo,
 .sample {
   gap: 10px;
 }
-.stageEnd svg {
-  transform: rotate(90deg);
-  width: 17px;
-}
-#workflow {
-  padding: 12vh max(9vw, (100vw - 1180px)/2);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 7vw;
-  background: #f2ede4;
-  color: #231b1c;
-}
-#workflow > div:first-child {
-  position: sticky;
-  top: 12vh;
-  align-self: start;
-}
-.crmEntry small {
-  font-size: 14px;
-}
-#workflow h2 {
-  font-size: clamp(38px, 4vw, 68px);
-  margin: 22px 0 35px;
-}
-.crmEntry #workflow .inside {
-  background: #241920;
-  color: #fff;
-}
-#workflow article {
-  border-top: 1px solid #33222240;
-  padding: 28px 0 64px;
-}
-#workflow h3,
 .storyDialog h2,
 .entryPanel h2 {
   font-size: clamp(30px, 2.6vw, 44px);
@@ -580,14 +372,10 @@
   line-height: 1.12;
   margin: 24px 0 12px;
 }
-#workflow p,
 .storyDialog p {
   font-size: 18px;
   line-height: 1.6;
   opacity: 0.8;
-}
-.endLine {
-  height: 160px;
 }
 .crmEntry .storyDialog {
   width: min(720px, 94vw);
@@ -669,7 +457,7 @@
   flex-direction: column;
   justify-content: flex-end;
   box-shadow: none;
-  border-radius: 14px 0 0 14px;
+  border-radius: 22px 0 0 22px;
   padding: 40px;
   background-image:
     linear-gradient(transparent 42%, #110810de), var(--story-sheet);
@@ -682,13 +470,14 @@
   font-size: 15px;
 }
 .entryPanel {
-  background: #1a1519;
+  background: var(--surface);
+  backdrop-filter: blur(25px);
   padding: 44px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   border: 1px solid #ffffff20;
-  border-radius: 0 14px 14px 0;
+  border-radius: 0 22px 22px 0;
   min-width: 0;
 }
 .entryPanel strong {
@@ -700,8 +489,8 @@
   margin-bottom: 24px;
 }
 .entryPanel :is(input, select) {
-  font-family: Geist, sans-serif;
-  border-radius: 7px;
+  font-family: Outfit, sans-serif;
+  border-radius: 13px;
 }
 .entryPanel [role='alert'] {
   font-size: 15px;
@@ -726,7 +515,7 @@
 }
 .accessTabs a[aria-current='true'] {
   color: white;
-  border-bottom: 2px solid;
+  border-bottom: 2px solid var(--entryAccent);
 }
 .sample,
 .adminDemo,
@@ -743,27 +532,11 @@
   text-decoration: underline;
 }
 @media (max-width: 1000px) {
-  .opening {
-    margin-inline: 5vw;
-  }
-  .opening p {
-    max-width: 44%;
-  }
-  .entryHead nav {
-    gap: 17px;
-  }
-  .crmEntry button.cover {
-    height: min(76%, 39vw);
-    width: 23vw;
-  }
   .entryPanel {
     padding: 30px;
   }
 }
 @media (max-width: 780px) {
-  .entryHead nav {
-    display: none;
-  }
   .entryHead {
     height: 74px;
   }
@@ -779,42 +552,9 @@
     gap: 10px;
     padding: 0 14px;
   }
-  .opening {
-    flex-direction: column;
-    gap: 14px;
-    margin-top: 28px;
-  }
-  .opening p {
-    max-width: 100%;
-    width: 27em;
-  }
   .crmEntry h1 {
     font-size: clamp(36px, 9.1vw, 51px);
   }
-  .crmEntry button.cover {
-    width: min(56vw, 30vh);
-    height: min(82%, 90vw, 50vh);
-    max-height: none;
-  }
-  .rack {
-    perspective: 200vw;
-  }
-  .crmEntry .cover:is([data-slot='1'], [data-slot='-1']) {
-    --offset: calc(49 * var(--direction, 1));
-  }
-  .crmEntry
-    .cover:is(
-      [data-slot='2'],
-      [data-slot='-2'],
-      [data-slot='3'],
-      [data-slot='-3']
-    ) {
-    --offset: calc(91 * var(--direction, 1));
-  }
-  .cover:not([data-slot='0']) .face b {
-    opacity: 0;
-  }
-  .stageEnd,
   .entryFoot {
     min-height: 70px;
     font-size: 13px;
@@ -848,14 +588,6 @@
     justify-content: center;
     gap: 8px;
     padding: 14px 0;
-  }
-  #workflow {
-    display: block;
-    padding: 60px 6vw;
-  }
-  #workflow > div:first-child {
-    position: static;
-    margin-bottom: 44px;
   }
   .productMain p {
     margin-bottom: 26px;
@@ -903,13 +635,9 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .opening,
   .gate,
   .productMain {
     animation: enterFrame 0.65s ease-out;
-  }
-  .rack {
-    animation: unfold 1s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   @keyframes enterFrame {
     from {
@@ -917,34 +645,65 @@
       transform: translateY(16px);
     }
   }
-  @keyframes unfold {
-    from {
-      opacity: 0;
-      transform: translateZ(-28vw) rotateX(15deg) translateY(8%);
-    }
-  }
-  @supports (animation-timeline: view()) {
-    #workflow article {
-      animation: enterFrame both linear;
-      animation-timeline: view();
-      animation-range: entry 0% entry 80%;
-    }
-    .gallery {
-      animation: depart linear both;
-      animation-timeline: view();
-      animation-range: exit 0% exit 95%;
-    }
-    @keyframes depart {
-      to {
-        opacity: 0;
-        transform: translateY(-8%) scale(0.89);
-      }
-    }
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .crmEntry * {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+.crmEntry .entryPanel .entryAction {
+  border-radius: 26px;
+  background: var(--peach);
+  color: #302018;
+}
+.crmEntry .entryPanel .entryAction:hover {
+  filter: brightness(1.07);
+}
+.gateArt,
+.options a {
+  color: #fffaf0;
+}
+.crmEntry .options a {
+  color: #fffaf0;
+  border-radius: 22px;
+}
+.light .crmEntry {
+  --entryInk: #292419;
+  --entryMuted: #574f42;
+  --entryAccent: #963912;
+  --entryLine: #4b30153d;
+  --entryFill: #fffaf2d9;
+  color-scheme: light;
+}
+.light .crmEntry:is(.gateway, .products) {
+  background:
+    linear-gradient(#fff7eccf, #fff7ec85, #fff7ecc7),
+    var(--architecture) center/cover fixed;
+}
+.light
+  .crmEntry
+  :is(
+    .accessTabs,
+    .entryFoot,
+    .productMain p,
+    .accessTabs a[aria-current='true']
+  ) {
+  color: var(--entryInk);
+}
+.light .crmEntry .accessTabs {
+  border-color: var(--entryLine);
+}
+.light .crmEntry :focus-visible {
+  outline-color: #904222;
+}
+.crmEntry .entryHead .entryLogo {
+  font-weight: 550;
+  letter-spacing: -0.05em;
+}
+@media (max-width: 580px) {
+  .crmEntry .themeButton {
+    margin-right: 12px;
   }
 }

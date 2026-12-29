@@ -11,7 +11,7 @@
     --wash: #08101c;
     font-size: 15px;
   }
-  body.work {
+  body:is(.work, .access) {
     --glow: #ffb48f;
     --accent: #9b3e1b;
     --base: #2a2720;
@@ -76,7 +76,7 @@
       color-mix(in srgb, var(--wash) 76%, transparent)
     );
   }
-  body.work.dark {
+  body:is(.work, .access).dark {
     --ink: #fffaf0;
     --text: #ded8cc;
     --glass: rgba(24, 22, 16, 0.78);
@@ -89,7 +89,7 @@
     --line: #ffab80;
     --gradient: linear-gradient(120deg, #ffbc8c, #f69f75);
   }
-  body.work.light {
+  body:is(.work, .access).light {
     --ink: #292419;
     --text: #574f42;
     --glass: #fffdf4e0;

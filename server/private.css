@@ -2,8 +2,8 @@
   box-sizing: border-box;
 }
 body {
-  background: #f7f5f0;
-  color: #252723;
+  background: #f9f5ed;
+  color: #292419;
   font:
     15px/1.45 system-ui,
     sans-serif;
@@ -18,7 +18,7 @@ nav,
   flex-wrap: wrap;
 }
 header {
-  background: #202f2c;
+  background: #241e15;
   color: white;
   padding: 18px 4%;
   justify-content: space-between;
@@ -65,7 +65,7 @@ button:hover {
   border-color: #a35424;
 }
 button.primary {
-  background: #ffb578;
+  background: linear-gradient(120deg,#ffbc8c,#f69f75);
   color: #331e0e;
   font-weight: 650;
   border-color: transparent;
@@ -74,10 +74,10 @@ button:disabled {
   opacity: 0.55;
 }
 nav button {
-  color: #20352f;
+  color: #352c20;
 }
 a {
-  color: #15594f;
+  color: #94450d;
 }
 form,
 label,
@@ -132,12 +132,12 @@ dialog::backdrop {
   padding-bottom: 24px;
 }
 .lane {
-  background: #e8e9e3;
+  background: #efe9de;
   border-radius: 16px;
   flex: 0 0 min(290px, 82vw);
   padding: 14px;
   min-height: 52vh;
-  border-top: 4px solid #91a9a0;
+  border-top: 4px solid #efad86;
 }
 .lane[data-stage='13'] {
   background: #dcece7;
@@ -177,7 +177,7 @@ article button,
   transform: translateX(-50%);
   border-radius: 12px;
   padding: 14px;
-  background: #202f2c;
+  background: #241e15;
   color: white;
   width: max-content;
   max-width: 95%;

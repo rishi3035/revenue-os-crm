@@ -54,6 +54,10 @@ with sync_playwright() as runner:
     page.get_by_text('No email was sent.', exact=False).wait_for()
     assert not sent, sent
 
+    page.goto(url+'#demo-login')
+    click('Forgot password?')
+    page.get_by_role('heading', name='Reset password', exact=True).wait_for()
+
     # In connected mode the provider must explicitly finish authentication.
     page.add_init_script("""
         window.revenueAuth = {
@@ -75,7 +79,7 @@ with sync_playwright() as runner:
     for route in ['#admin', '#demo-0', '#demo-login']:
         page.goto(url + route)
         page.wait_for_url('**/' + route)
-        page.get_by_text('Sales in motion').wait_for()
+        page.get_by_role('heading',name='AIVI for sales teams').wait_for()
         assert not page.locator('.topbar, .adminDemo, .choice, .roster').count()
     page.goto(url + '?product=HMW#login')
     assert page.locator('[name=workspace]').input_value() == '1'

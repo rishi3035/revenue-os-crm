@@ -9,11 +9,12 @@ const accessUI = (() => {
   const arrow =
     '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>'
   const logo =
-    '<svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path fill="currentColor" d="M0 27 12 3h7L7 27zM15 17l4-8 11 18h-8l-3-6-3 6h-6z"/></svg>Revenue<span>OS</span>'
+    '<svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path fill="currentColor" d="M0 27 12 3h7L7 27zM15 17l4-8 11 18h-8l-3-6-3 6h-6z"/></svg>AIVI'
   const emailField = (autocomplete = 'email') =>
     `<label>Email address<input type="email" name="email" required maxlength="254" autocomplete="${autocomplete}" placeholder="name@company.com"></label>`
+  const resetLink = '<a class="forgotLink" href="#reset">Forgot password?</a>'
   const password = `<div class="passwordField">
-      <div><label for="crmPassword">Password</label><a href="#reset">Forgot password?</a></div>
+      <div><label for="crmPassword">Password</label>${resetLink}</div>
       <div class="passwordInput"><input id="crmPassword" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password">
       <button type="button" class="showPassword" aria-controls="crmPassword" aria-label="Show password">Show</button></div>
     </div>`
@@ -64,7 +65,9 @@ const accessUI = (() => {
         'Reset password',
         'Send reset link',
         demo
-          ? 'Preview only. Password reset emails are disabled.'
+          ? product
+            ? 'Demo accounts use your approved email without a password. Return to sign in with that email. Reset emails are disabled in this preview.'
+            : 'Preview only. Password reset emails are disabled.'
           : 'Enter your account email to receive a password reset link.',
       ],
       link: [
@@ -83,70 +86,22 @@ const accessUI = (() => {
           : page
     const [title, label, description] = views[view]
     document.title = [title, product, 'AIVI'].filter(Boolean).join(' · ')
-    const cta = `<a class="inside" href="${choose}">Come Inside ${arrow}</a>`
-    const head = `<div class="entryHead"><a href="${home}" class="entryLogo">${logo}</a>
-      ${landing ? `<nav><button data-jump="gallery">Platform</button><a href="${choose}">Products</a><button data-jump="workflow">How it works</button></nav>${cta}` : `<a class="backLink" href="${picking ? home : choose}">${arrow} ${picking ? 'Home' : 'Change product'}</a>`}</div>`
-    const stories = [
-      [
-        'Pipeline',
-        'Know where every deal stands',
-        'Drag a lead to its next stage, from the first follow-up to a signed agreement.',
-      ],
-      [
-        'Meetings',
-        'Book the next conversation',
-        'Check your team’s calendar, schedule a demo and open the Meet link from the event.',
-      ],
-      [
-        'CampusOS',
-        'Follow every college partnership',
-        'Keep placement contacts, demo dates, MOUs and pilot decisions with each college.',
-      ],
-      [
-        'Revenue',
-        'See what the team closed',
-        'Compare booked revenue with targets by employee, team or department.',
-      ],
-      [
-        'Follow-ups',
-        'Start with the calls due today',
-        'Review overdue callbacks and open the last conversation before you dial.',
-      ],
-      [
-        'Call logs',
-        'Keep the details of each call',
-        'Record the response, update the lead’s status and set the next callback in one place.',
-      ],
-      [
-        'HMW',
-        'Manage business accounts',
-        'Follow startup and agency leads from the first conversation through to a paid deal.',
-      ],
-    ]
-    const photo = [3, 4, 5, 6, 0, 1, 2]
+    const appearance = typeof themeButton === 'function' ? themeButton() : ''
     if (landing) {
-      root.innerHTML = `<div class="crmEntry front"><div class="stage">
-      ${head}
-      <div class="opening"><h1>Sales in motion</h1><p>One CRM for CampusOS and HMW. Track leads, book demos and see what turns a conversation into revenue.</p></div>
-      <div class="gallery" id="gallery" role="region" aria-label="Explore Revenue OS" aria-roledescription="carousel">
-      <div class="rack">${stories
-        .map(
-          (
-            [name, caption],
-            i,
-          ) => `<button class="cover photo${photo[i]}" data-story="${i}" aria-label="${name}" data-slot="${((i + 3) % 7) - 3}">
-      <span class="face"><b>${name}</b><span class="caption">${caption}</span><span class="openIcon">${arrow}</span></span></button>`,
-        )
-        .join('')}</div></div>
-      <div class="rackTools"><button aria-label="Previous feature">${arrow}</button><div class="indices">${stories.map(([name], i) => `<button data-index="${i}" aria-label="Show ${name}"></button>`).join('')}</div><button aria-label="Next feature">${arrow}</button></div>
-      <div class="stageEnd"><span>AIVI Intelligence</span><button data-jump="workflow">Scroll to explore ${arrow}</button></div>
-      </div>
-      <section id="workflow"><div><small>How it works</small><h2>From first call<br>to closed deal</h2>${cta}</div><div>${[4, 5, 1, 0, 3].map((n, i) => `<article><small>0${i + 1} / ${stories[n][0]}</small><h3>${stories[n][1]}</h3><p>${stories[n][2]}</p></article>`).join('')}</div></section>
-      <div class="endLine"><a href="${home}" class="entryLogo">${logo}</a>${cta}</div>
-      <dialog class="storyDialog"><button aria-label="Close feature">×</button><div></div></dialog></div>`
-      setupGallery(root, stories, photo, cta)
+      renderLanding(root, {
+        home,
+        choose,
+        login,
+        request,
+        web,
+        demo,
+        arrow,
+        appearance,
+      })
       return
     }
+    const head = `<div class="entryHead"><a href="${home}" class="entryLogo">${logo}</a>${appearance}
+      <a class="backLink" href="${picking ? home : choose}">${arrow} ${picking ? 'Home' : 'Change product'}</a></div>`
     const foot = `<div class="entryFoot"><span>${demo ? 'Browser demo · Use fictional details only. No emails are sent.' : 'Private workspace · Access by invitation'}</span>
     ${demo ? '<a href="#admin">' + (isRequest ? 'Review demo requests' : 'Open admin demo') + '</a>' : ''}</div>`
     if (picking) {
@@ -157,14 +112,25 @@ const accessUI = (() => {
     const workspace = product
       ? `<input type="hidden" name="workspace" value="${products.indexOf(product)}">`
       : `<label>Workspace<select name="workspace"><option value="0">CampusOS</option><option value="1">HMW</option></select></label>`
+    // Email-only sign-ins have no password row to hold the recovery action.
+    const recovery =
+      demoEntry || savedDemo
+        ? resetLink
+        : view === 'link'
+          ? `<details class="linkHelp"><summary>Forgot password?</summary>
+          <p>This workspace uses email links. Enter your email above and select “Email sign-in link” to get a new link.</p></details>`
+          : view === 'verify'
+            ? `<a class="forgotLink" href="${login}">Request a new sign-in link</a>`
+            : ''
     const fields = token
-      ? ''
+      ? recovery
       : [
           isRequest ? fullName : '',
           credentials && !demoEntry
             ? emailField('username') + password
             : emailField(),
           credentials || savedDemo || isRequest ? workspace : '',
+          recovery,
         ].join('')
     const sample = demoEntry
       ? `<a class="sample" href="#demo-${products.indexOf(product)}">Explore sample dashboard ${arrow}</a>`
@@ -314,74 +280,3 @@ const accessUI = (() => {
   }
   return { entry, accountForm, bindRole, directory }
 })()
-
-function setupGallery(root, stories, photo, cta) {
-  const rack = root.querySelector('.gallery')
-  const cards = [...rack.querySelectorAll('.cover')]
-  const dots = [...root.querySelectorAll('[data-index]')]
-  const modal = root.querySelector('.storyDialog')
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  let focus = 0,
-    origin = null,
-    dragged = false
-  function show(n) {
-    focus = (n + cards.length) % cards.length
-    cards.forEach((el, i) => {
-      const slot = ((i - focus + 10) % 7) - 3
-      el.dataset.slot = slot
-      el.tabIndex = slot ? -1 : 0
-      dots[i].setAttribute('aria-pressed', String(!slot))
-    })
-  }
-  show(0)
-  root
-    .querySelectorAll('.rackTools>button')
-    .forEach((el, i) => (el.onclick = () => show(focus + (i ? 1 : -1))))
-  dots.forEach((el, i) => (el.onclick = () => show(i)))
-  rack.onkeydown = (e) => {
-    if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return
-    e.preventDefault()
-    show(focus + (e.key === 'ArrowLeft' ? -1 : 1))
-    cards[focus].focus({ preventScroll: true })
-  }
-  rack.onpointerdown = (e) => {
-    origin = e.clientX
-    dragged = false
-  }
-  rack.onpointerup = (e) => {
-    if (origin === null) return
-    const dx = e.clientX - origin
-    if (Math.abs(dx) > 34) {
-      show(focus + (dx > 0 ? -1 : 1))
-      dragged = true
-    }
-    origin = null
-  }
-  rack.onpointercancel = () => {
-    origin = null
-  }
-  cards.forEach(
-    (el, i) =>
-      (el.onclick = (e) => {
-        if (dragged && e.detail) return
-        if (focus !== i) return show(i)
-        const [category, caption, body] = stories[i]
-        modal.setAttribute('aria-label', category)
-        modal.querySelector('div').innerHTML =
-          `<div class="storyPhoto photo${photo[i]}"></div><section><small>${category}</small><h2>${caption}</h2><p>${body}</p>${cta}</section>`
-        modal.showModal()
-      }),
-  )
-  modal.querySelector('button').onclick = () => modal.close()
-  modal.onclick = (e) => {
-    if (e.target === modal) modal.close()
-  }
-  for (const btn of root.querySelectorAll('[data-jump]'))
-    btn.onclick = () =>
-      root
-        .querySelector('#' + btn.dataset.jump)
-        .scrollIntoView({
-          behavior: reduced.matches ? 'instant' : 'smooth',
-          block: btn.dataset.jump === 'gallery' ? 'center' : 'start',
-        })
-}
