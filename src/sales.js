@@ -309,7 +309,9 @@ const logAction = (id) =>
     ? btn('Details', 'detail(' + id + ')')
     : action('phone-call', 'Log call', 'callForm(' + id + ')', 'primary')
 function todayPage() {
-  const ls = visible(),
+  if (focusSet && focusSet.key !== focusScope()) focusSet = null
+  if (focusSet) return focusPanel()
+  const ls = snapshot(),
     sorted = ls
       .filter(active)
       .sort((a, b) => (a.due || 'z').localeCompare(b.due || 'z')),
@@ -333,7 +335,7 @@ function todayPage() {
   let list = lists[queueTab],
     l = list.find((x) => x.id === selectedLead) || list[0]
   const tabs = segment(
-    ['Overdue', 'Due today', 'Upcoming', 'Stalled 7+ days'].map(
+    ['Overdue', 'Later today', 'Upcoming', 'Stalled 7+ days'].map(
       (x, i) => x + ' <em>' + lists[i].length + '</em>',
     ),
     queueTab,
@@ -365,19 +367,13 @@ function todayPage() {
     : ''
   return (
     heading(name, 'Daily call queue', scope() + logButton()) +
-    kpis(
-      metric(
-        'Daily call target',
-        c.length + ' of ' + goal + ' calls',
-        meter(c.length, goal),
-      ),
-      metric('Overdue', lists[0].length, 'Need immediate attention'),
-      metric('Due today', lists[1].length, 'Scheduled callbacks'),
-    ) +
+    (region || channel
+      ? `<div class="row filters">${esc([region, channel].filter(Boolean).join(' · '))}${btn('Clear location and partner', "region=channel='';automaticTab=true;queueTab=0;draw()")}</div>`
+      : '') +
+    `<div class="dailyHub">${callbackCard(lists[0][0], lists[1][0], lists[0].length)}${todayProgress(c, goal, lists[0].length, lists[1].length)}</div>` +
     visitPanel() +
     nextCard() +
-    tabs +
-    `<div class="grid queue"><div class="box queueList">${content}</div><div>${focus}</div></div>`
+    `<div class="queueTabs">${tabs}</div><div class="grid queue"><div class="box queueList">${content}</div><div>${focus}</div></div>`
   )
 }
 const searchField = (fn) =>

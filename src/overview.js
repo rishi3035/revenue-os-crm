@@ -28,7 +28,7 @@ function highlightPage(slide) {
 function prepareWorkspace() {
   const identity = [h, role, profileId].join('/')
   const cutoff = today()
-  const overdue = visible().filter((l) => dueBy(l, cutoff)).length
+  const overdue = snapshot().filter((l) => dueBy(l, cutoff)).length
   let content = $('content')
   if (content?.dataset.identity !== identity) {
     document.body.className = 'work ' + theme

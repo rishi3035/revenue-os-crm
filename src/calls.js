@@ -293,10 +293,13 @@ function callForm(id) {
       commit(
         backdated
           ? 'Earlier call added to history'
-          : 'Call saved · ' + stages[s],
+          : l.due
+            ? 'Callback set for ' + niceDate(l.due)
+            : 'Call saved · ' + stages[s],
       )
       if (!backdated && out === 4 && (s === 3 || quoteStage(s)))
         offerMeeting(id)
+      else if (page === 4 && focusSet) focusCurrentCallback()
     },
     'Save call',
   )

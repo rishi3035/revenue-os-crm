@@ -321,6 +321,7 @@ function seed(from = 0, list = [], logs = []) {
 }
 function enter(r, id = 0, explicit = false) {
   stopSession()
+  focusSet = null
   profileId = id
   role = r
   trendRange = 0
@@ -551,6 +552,7 @@ function resetDemo() {
   try {
     localStorage.removeItem(ledgerKey())
   } catch {}
+  focusSet = null
   db = seed()
   db.events = seedMeetings(db.list)
   enterAttendance()

@@ -213,6 +213,7 @@ function revealPage(content, changed) {
     [
       ':scope > .box:not(:has(.leaders))',
       ':scope > .metrics > *',
+      ':scope > .dailyHub > *',
       ':scope > .upnext',
       '.heroPanels > *',
       '.lane',

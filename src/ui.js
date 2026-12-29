@@ -179,6 +179,7 @@ function switchTheme() {
 function login(p = -1) {
   reportMotion.disconnect()
   stopSession()
+  focusSet = null
   pendingRows = null
   callRows = []
   sampleSearch.clear()
@@ -295,8 +296,8 @@ function notifications() {
     nextCard() +
       action(
         'phone-call',
-        visible().filter(dueNow).length + ' callbacks due',
-        'modal.close();queueTab=0;navigate(4)',
+        snapshot().filter(dueNow).length + ' callbacks due',
+        'modal.close();leaveFocus()',
         'ghost',
       ),
   )
