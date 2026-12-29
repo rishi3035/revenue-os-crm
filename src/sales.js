@@ -488,7 +488,7 @@ function assignSelected() {
     pick('rep', 'New owner', people, -1, 'Choose an employee') +
       '<small>Existing calendar events stay with the original host.</small>',
     (d) => {
-      if (+d.rep < 0) return error('Choose an employee.')
+      if (!mayAssign(+d.rep)) return error('Choose an active employee on your team.')
       ids.forEach((id) => (db.list[id].owner = +d.rep))
       commit('Assignments saved')
     },
@@ -603,7 +603,8 @@ function planScripts() {
 }
 function settings() {
   return (
-    heading('Settings', 'Workspace preferences') +
+    heading('Settings', 'Workspace preferences', createAccountButton()) +
+    (role ? panel('Account management', '<p>Review accounts and manage access for your team.</p>', action('users','Manage accounts','showAccounts()')) : '') +
     panel(
       'Workspace targets',
       `<div class="grid">${field('calls', 'Daily calls per person', target(), 'number', 'id="dailyTarget" min="1" max="999" required' + (role ? '' : ' disabled'))}${field('revenue', 'Monthly bookings per person (₹)', goalPerRep(), 'number', 'id="monthlyTarget" min="1" max="999999999" required' + (role ? '' : ' disabled'))}</div>${role ? action('check', 'Save targets', 'setGoals()', 'primary') : '<small>Team leads and executives manage targets.</small>'}`,

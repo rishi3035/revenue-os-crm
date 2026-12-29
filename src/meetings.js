@@ -19,7 +19,7 @@ const eventColor = ['#e89561', '#53b9a0', '#9ab3ea']
 const eventIcon = ['video', 'presentation', 'lock']
 function seedMeetings(list, first = 0, events = []) {
   let nextId = Math.max(0, ...events.map((e) => e.id)) + 1
-  for (let i = first; i < people.length; i++) {
+  for (let i = first; i < baseAttendance.length; i++) {
     const mine = list.filter((l) => l.owner === i)
     const add = (type, title, d, start, duration, lead = -1) => {
       let date = shift(today(), d)
@@ -311,7 +311,7 @@ function eventForm(
  <div class="grid">${field('start', 'Start', e.start, 'time', 'required')}${field('end', 'End', e.end, 'time', 'required')}</div>
  <div id="availability" aria-live="polite"></div>
  <div id="meetingOnly"><label>Linked lead<select name="lead"><option value="-1">No linked lead</option>${db.list
-   .filter((l) => role || l.owner === profileId || l.owner < 0)
+   .filter((l) => role === 2 || mayAssign(l.owner) || l.owner < 0)
    .map(
      (l) =>
        `<option value="${l.id}" ${l.id === e.lead ? 'selected' : ''}>${esc(l.name)}</option>`,
@@ -335,6 +335,7 @@ function eventForm(
         value.end > value.start
       )
         return error('Book a minimum of 15 minutes.')
+      if (!mayAssign(value.rep)) return error('Choose an active employee on your team.')
       if (!value.title) return error('Enter a title.')
       let conflict = check()
       if (conflict) return error(conflict)

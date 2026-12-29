@@ -362,7 +362,7 @@ function filterSelect(name, get, current) {
   const list = [
     ...new Set(
       db.list
-        .filter((l) => role || inScope(l.owner) || l.owner < 0)
+        .filter((l) => role === 2 || mayAssign(l.owner) || l.owner < 0)
         .map(get)
         .filter(Boolean),
     ),
@@ -399,9 +399,9 @@ function dashboard() {
         ? `${met} of ${reps.length} employees reached today's call target. ${ls.filter(late).length} callbacks are overdue.`
         : `${calls.length} of ${target()} calls logged today. ${ls.filter(late).length} overdue callbacks and ${ls.filter((l) => dueNow(l) && !late(l)).length} later today.`
   const selectedCalls = rangeCalls()
-  const top = `<div class="heroTitle"><div class="intro"><div class="row introLine"><div class="datePill"><i></i>${dayOf(today(), { weekday: 'long', month: 'long', day: 'numeric' })} · ${roles[role]}</div>${role === 2 ? presenceSummary() : ''}</div>
+  const top = `<div class="heroTitle"><div class="intro"><div class="row introLine"><div class="datePill"><i></i>${dayOf(today(), { weekday: 'long', month: 'long', day: 'numeric' })} · ${viewerRole()}</div>${role === 2 ? presenceSummary() : ''}</div>
  <h1>Good ${greeting}, ${profileName().split(' ')[0]}</h1><p>${overall}</p></div>
- <div class="heroControls">${scope()}${rangeSelect()}${action('sliders-horizontal', filterText, 'chooseFilters()')}${recapButton()}${logButton()}</div></div>
+ <div class="heroControls">${scope()}${rangeSelect()}${action('sliders-horizontal', filterText, 'chooseFilters()')}${recapButton()}${logButton()}${createAccountButton()}</div></div>
  ${activeFilters.length ? `<div class="row filters"><b>${esc(activeFilters.join(' · '))}</b>${linkTo('Clear filters', 'resetFilters();draw()')}${region || channel ? '<small>Location and partner filters include related calls.</small>' : ''}</div>` : ''}
  ${role === 2 ? '' : dayPriorities(ls)}${periodSummary(selectedCalls)}${fieldSummary(ls)}<div class="heroPanels">${bookedChart()}${monthPace(wins, goal)}${role === 2 ? executiveBrief(ls) : nextAgenda()}</div>`
   const changeText =

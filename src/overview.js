@@ -1,7 +1,7 @@
 // One role-aware tab list serves every viewport.
 function workspaceShell(overdue) {
   const tabs = [0, 1, 5, 4, 2, 3, 8, ...(role ? [9] : []), 6, 7, 10, 11]
-  const identity = `<button class="identity" title="Choose workspace" aria-label="Choose workspace · ${product} · ${roles[role]}" onclick="login()"><span class="brandMark">${mark()}</span><span class="brandText">${brand}<small>${product} · ${roles[role]}</small></span></button>`
+  const identity = `<button class="identity" title="Choose workspace" aria-label="Choose workspace · ${product} · ${viewerRole()}" onclick="login()"><span class="brandMark">${mark()}</span><span class="brandText">${brand}<small>${product} · ${viewerRole()}</small></span></button>`
   const nav = `<nav class="pills" aria-label="Main"><i class="slider"></i>${tabs.map((i) => `<button type="button" data-tab="${i}" class="tab" onclick="navigate(${i})">${pages[i]}</button>`).join('')}</nav>`
   const tools = `<div class="tools">
     ${checkShortcut()}

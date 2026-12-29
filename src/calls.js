@@ -223,7 +223,7 @@ function callForm(id) {
         s = +d.stage
       if (out < 0) return error('Choose an outcome.')
       const owner = +(d.owner ?? (l.owner < 0 ? profileId : l.owner))
-      if (owner < 0) return error('Choose an employee to receive this lead.')
+      if (!mayAssign(owner)) return error('Choose an active employee to receive this lead.')
       const verify = !!d.verify
       if (!l.verified) $('editor').querySelector('.callMeta').open = true
       if (

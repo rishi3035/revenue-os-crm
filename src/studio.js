@@ -5,7 +5,7 @@ function boot(preview = false) {
 }
 const mark = () =>
   '<svg viewBox="0 0 32 30" width="24" height="23" aria-hidden="true"><path fill="currentColor" d="M0 27 12 3h7L7 27zM15 17l4-8 11 18h-8l-3-6-3 6h-6z"/></svg>'
-const profileName = () => roster()[role][profileId]
+const profileName = () => demoAccount?.name || roster()[role][profileId]
 const initials = (name) =>
   name
     .trim()
@@ -275,7 +275,7 @@ window.addEventListener('resize', () => {
 })
 document.fonts.ready.then(() => positionSlider())
 // Add earlier demo wins for the twelve-month comparison without modifying saved accounts.
-function extendHistory(list, from = 0, to = people.length) {
+function extendHistory(list, from = 0, to = baseAttendance.length) {
   const roots = h
     ? [
         'Vector',
@@ -557,13 +557,14 @@ function team() {
         money(sum(monthWins(month, ls))) +
         ' booked in ' +
         mon(month),
-      scope() + monthSelector(),
+      (teamMode === 2 ? '' : scope() + monthSelector()) + createAccountButton(),
     ) +
     segment(
-      ['Leaderboard', 'Directory'],
+      ['Leaderboard', 'Directory', 'Accounts'],
       teamMode,
       (i) => 'teamMode=' + i + ';draw()',
     )
+  if (teamMode === 2) return top + demoDirectory()
   if (teamMode) return top + teamDirectory()
   return (
     top +

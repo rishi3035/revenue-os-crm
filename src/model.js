@@ -4,17 +4,7 @@ const $ = (id) => document.getElementById(id),
       .replaceAll('&', '&amp;')
       .replaceAll('<', '&lt;')
       .replaceAll('>', '&gt;')
-      .replaceAll('"', '&quot;'),
-  seq = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('')
-const logo =
-  '<div class="logo"><svg width="33" height="31" viewBox="0 0 34 31"><path fill="#e05b34" d="M0 29 13 2h8L8 29Z"/><path fill="#25332c" d="m16 18 5-10 12 21h-9l-4-8-4 8H10Z"/></svg>AIVI</div>'
-function art(h) {
-  let ink = h ? '#155b59' : '#944125',
-    bg = h ? '#d5eee9' : '#fae5cc',
-    accent = h ? '#28a496' : '#f47b45'
-  return `<svg viewBox="0 0 440 232" aria-hidden="true" fill="none" stroke="${ink}" stroke-width="1.25"><defs><pattern id="g${h}" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22V0H22" opacity=".14"/></pattern></defs><path fill="${bg}" stroke="none" d="M0 0h440v232H0z"/><path fill="url(#g${h})" stroke="none" d="M0 0h440v232H0z"/>
-${h ? `<ellipse cx="220" cy="122" rx="190" ry="43" transform="rotate(-17 220 122)" stroke-dasharray="4 4"/><circle cx="220" cy="121" r="87" fill="#9fdbcd"/><g transform="rotate(23 220 121)">${seq(6, (i) => `<ellipse cx="220" cy="121" rx="${10 + i * 14}" ry="87"/>`)}${seq(11, (i) => `<ellipse cx="220" cy="${46 + i * 15}" rx="${Math.sqrt(7569 - (75 - i * 15) ** 2)}" ry="${(6 - Math.abs(5 - i)) * 2}"/>`)}</g><path d="M38 177Q50 225 320 117Q434 64 401 59" stroke-width="2"/><circle cx="348" cy="102" r="11" fill="${accent}"/><circle cx="85" cy="134" r="6" fill="#fff"/><path fill="${ink}" d="M110 44l4 14 14 4-14 4-4 14-4-14-14-4 14-4zM340 163l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/>` : `<circle cx="274" cy="93" r="66" fill="${accent}" stroke="none"/><path d="M0 193H440M0 202H440M13 216H133M294 216H423M96 57q6-5 12 1 6-6 13-4M123 42q5-4 10 1 5-5 10-3"/>${[48, 377].map((x) => `<ellipse cx="${x}" cy="159" rx="14" ry="33" fill="#e1a575"/><path d="M${x} 192v-44"/>`).join('')}<path fill="#ffeacf" d="M72 193V115H368V193Z"/>${seq(14, (i) => `<path fill="#b65e3c" d="M${83 + i * 20} 180v-40a6 6 0 0 1 12 0v40z"/>`)}<path fill="#ffeacf" d="M65 113h310v9H65zM134 193V104H306V193Z"/><path fill="#b96240" d="M141 110H299V185H141Z"/><path d="M220 72V24l28 6-28 9" fill="#fcf4d9"/><path fill="#ffeacf" d="M119 102 220 53 321 102V111H119ZM135 98 220 61 305 98Z"/><circle cx="220" cy="83" r="9"/><path d="M220 76v7h5"/>${seq(6, (i) => `<g transform="translate(${142 + i * 28} 111)" fill="#ffeacf"><path d="M0 0h17v6H0zM3 6H14L16 69H1ZM0 69h17v6H0Z"/><path d="M7 8v59m4-59v59"/></g>`)}${seq(4, (i) => `<rect x="${128 - i * 5}" y="${185 + i * 5}" width="${184 + i * 10}" height="5" fill="#ffeacf"/>`)}`}</svg>`
-}
+      .replaceAll('"', '&quot;')
 let h = 0,
   role = 0,
   page = 0,
@@ -57,15 +47,18 @@ const roles = ['Employee', 'Team lead', 'Executive'],
   opts = (a, v) =>
     a
       .map(
-        (x, i) =>
-          `<option value="${i}" ${i == v ? 'selected' : ''}>${esc(x)}</option>`,
+        (x, i) => {
+          if (a === people && !mayAssign(i) && i !== v) return ''
+          if (a === depts && role === 1 && i !== profileId) return ''
+          return `<option value="${i}" ${i == v ? 'selected' : ''}>${esc(x)}</option>`
+        },
       )
       .join(''),
   demo = '<span class="demo push">Interactive demo</span>'
 
 // The first six employee IDs and their teams are stable across saved demos.
 let profileId = 0
-const teamOf = (i) => [0, 0, 0, 1, 1, 1, 0, 0, 1, 1][i]
+const teamOf = (i) => i >= 10 ? depts.indexOf(extraReps[i-10]?.team) : [0, 0, 0, 1, 1, 1, 0, 0, 1, 1][i]
 const roster = () =>
   h
     ? [
@@ -117,7 +110,7 @@ const baseAttendance = [0, 0, 1, 2, 0, 3, 0, 1, 0, 0]
 function seed(from = 0, list = [], logs = []) {
   const seedTime = now(),
     seedDay = seedTime.slice(0, 10)
-  for (let i = from; i < people.length; i++) {
+  for (let i = from; i < baseAttendance.length; i++) {
     const offset = list.length
     function add(s, m = 0, j = 0) {
       const n = list.length - offset
@@ -315,7 +308,7 @@ function seed(from = 0, list = [], logs = []) {
     historyVersion: 1,
     extendedCalls: true,
     pipelineVersion: 2,
-    rosterSize: people.length,
+    rosterSize: baseAttendance.length,
   }
 }
 function enter(r, id = 0, explicit = false) {
@@ -331,7 +324,8 @@ function enter(r, id = 0, explicit = false) {
   accountSort = 0
   month = r === 2 ? 1 : 0
   dept = who = -1
-  people = roster()[0]
+  transport = demoAccount ? undefined : window.revenueAttendance
+  refreshDemoStaff()
   plans = h ? [18000, 59988, 150000] : [99999, 179999, 249999, 450000]
   stages = salesStages(h).labels
   const firstVisit = !memory[h]
@@ -346,6 +340,7 @@ function enter(r, id = 0, explicit = false) {
   navigate(r === 0 ? 4 : 0)
 }
 function navigate(i) {
+  if (i === 9 && !role) return
   if (i === 4) {
     automaticTab = true
     queueTab = 0
@@ -365,10 +360,13 @@ function navigate(i) {
   draw()
   window.scrollTo(0, 0)
 }
+const mayAssign = (i) => Number.isInteger(i) && i >= 0 && i < people.length &&
+  (role === 2 || (role === 1 ? teamOf(i) === profileId : i === profileId)) &&
+  (i < 10 || extraReps[i - 10].state === 'active')
 const inScope = (i) =>
     role === 0
       ? i === profileId
-      : i >= 0 && (who < 0 || i === who) && (dept < 0 || teamOf(i) === dept),
+      : i >= 0 && (role !== 1 || teamOf(i) === profileId) && (who < 0 || i === who) && (dept < 0 || teamOf(i) === dept),
   visible = () =>
     db.list.filter(
       (l) => inScope(l.owner) || (l.owner === -1 && who < 0 && dept < 0),
@@ -443,7 +441,7 @@ function loadWorkspace() {
       extendHistory(data.list, 0, 6)
     data.historyVersion = 1
   }
-  if ((data.rosterSize ?? 6) < people.length) {
+  if ((data.rosterSize ?? 6) < baseAttendance.length) {
     const first = data.rosterSize ?? 6
     seed(first, data.list, data.logs)
     if (data.events) seedMeetings(data.list, first, data.events)
@@ -451,7 +449,7 @@ function loadWorkspace() {
       data.attendance.data = baseAttendance.map(
         (s, i) => data.attendance.data[i] ?? s,
       )
-    data.rosterSize = people.length
+    data.rosterSize = baseAttendance.length
   }
   if (!data.extendedCalls) {
     // Backfill only older sample dates from six- and ten-rep demo versions.

@@ -124,6 +124,8 @@ function editLead(id, destination) {
           ))
       )
         return error('Add a name and a 10-digit phone or LinkedIn profile.')
+      if (next.owner !== l.owner && next.owner !== -1 && !mayAssign(next.owner))
+        return error('Choose an active employee on your team.')
       if (isWonStage(l.stage) && next.owner !== l.owner && isWonStage(s))
         return error('A won deal stays with its current owner.')
       if (s && s !== 7 && !next.verified)

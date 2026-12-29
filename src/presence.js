@@ -1,6 +1,6 @@
 // No telemetry is sent in the public prototype. A trusted host can provide a
 // same-origin, session-authenticated transport. See server/README.md.
-const transport = window.revenueAttendance
+let transport = window.revenueAttendance
 const clockTab = crypto.randomUUID?.() || Math.random().toString(36).slice(2)
 let sessionDay = '',
   lastInput = 0,
@@ -266,7 +266,7 @@ function paintClocks() {
   if (role && $('attendanceCount'))
     $('attendanceCount').textContent =
       staffNames().filter((_, i) => attended(staffRecord(i, today()))).length +
-      ' of 12 checked in today'
+      ' of ' + staffNames().length + ' checked in today'
   for (const el of document.querySelectorAll('.syncIssue'))
     el.hidden = !syncError
 }

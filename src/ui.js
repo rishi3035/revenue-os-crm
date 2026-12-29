@@ -129,7 +129,7 @@ const scope = () =>
         "dept=+this.value;who=-1;region=channel='';logPage=0;draw()",
         'All departments',
       ) +
-      `<select aria-label="Employee" onchange="who=+this.value;logPage=0;region=channel='';draw()"><option value="-1">All employees</option>${people.map((x, i) => (dept < 0 || teamOf(i) === dept ? `<option value="${i}" ${i === who ? 'selected' : ''}>${x}</option>` : '')).join('')}</select>`
+      `<select aria-label="Employee" onchange="who=+this.value;logPage=0;region=channel='';draw()"><option value="-1">All employees</option>${people.map((x, i) => ((role === 2 || teamOf(i) === profileId) && (dept < 0 || teamOf(i) === dept) ? `<option value="${i}" ${i === who ? 'selected' : ''}>${x}</option>` : '')).join('')}</select>`
 const geography = () =>
   values(
     h ? 'All segments' : 'All states',
@@ -195,8 +195,11 @@ function login(p = -1) {
   $('toast').className = ''
   $('toast').textContent = ''
   product = h ? 'HMW' : 'CampusOS'
+  demoAccount = null
+  if (p < 0) return showEntry()
+  document.title = product + ' · Revenue OS demo'
   $('root').innerHTML =
-    `<header><span class="brandMark">${mark()}</span>${brand}${demo}${themeButton()}</header><main class="entry ${p >= 0 ? 'profilePicker' : ''}"><div class="label">AIVI Sales CRM</div>${p < 0 ? `<h1>Choose your workspace</h1><p>Select the product you work with to continue.</p><div class="grid choices">${['CampusOS', 'HMW'].map((x, i) => `<button class="choice" onclick="login(${i})">${art(i)}<section><span class="arrow">${svg('arrow-up-right', 20)}</span><strong>${x}</strong><p>${i ? 'HackMyWebsite · Startups & agencies' : 'Higher education · Colleges & universities'}</p></section></button>`).join('')}</div><small>Each workspace has its own leads, team, calendar and reports.</small>` : selectProfile()}</main>`
+    `<header><span class="brandMark">${mark()}</span>${brand}${demo}${themeButton()}</header><main class="entry profilePicker"><div class="label">AIVI Sales CRM</div>${selectProfile()}</main>`
 }
 function commit(message = 'Changes saved') {
   const saved = save()
@@ -219,7 +222,7 @@ function toast(t) {
 const profileMenu = () =>
   openForm(
     'Workspace',
-    `<div class="profileInfo"><h3>${profileName()}</h3><p>${titleProduct()} · ${roles[role]}</p></div><div class="stack">${action('users', 'Switch demo profile', 'modal.close();login(h)')}${action('log-out', 'Sign out', 'modal.close();login()')}</div>`,
+    `<div class="profileInfo"><h3>${profileName()}</h3><p>${titleProduct()} · ${viewerRole()}</p></div><div class="stack">${role ? action('users','Manage accounts','showAccounts()') : ''}${action('users', 'Switch demo profile', 'modal.close();login(h)')}${action('log-out', 'Sign out', 'modal.close();login()')}</div>`,
   )
 let lastCalls = new Map()
 function draw() {
@@ -277,6 +280,8 @@ function searchAll() {
 function matches(q) {
   let match = (s) => s.toLowerCase().includes(q.toLowerCase())
   $('matches').innerHTML =
+    (role && match('Create account') ? action('user-plus', 'Create account', 'demoAccountForm()', 'ghost') : '') +
+    (role && match('Manage accounts') ? action('users', 'Manage accounts', 'showAccounts()', 'ghost') : '') +
     pages
       .map((s, i) =>
         (role || i !== 9) && match(s)

@@ -6,16 +6,18 @@ let ledger,
   staffFilter = -1,
   attendanceTab = 0,
   staffDate = ''
+// The initial twelve attendance IDs must stay stable as users are added.
 const staffKey = () =>
-  role === 2 ? -1 : profileId + (role === 1 ? people.length : 0)
-const staffNames = () => [...people, ...roster()[1]]
-const isManager = (i) => i >= people.length
-const staffTeam = (i) => (isManager(i) ? i - people.length : teamOf(i))
+  role === 2 ? -1 : demoAccount?.staff ?? (profileId + (role === 1 ? 10 : 0))
+const staffNames = () => [...roster()[0], ...roster()[1], ...demoStaff.map(u => u.name)]
+const isManager = (i) => i >= 12 ? demoStaff[i - 12]?.role === 'Team lead' : i >= 10
+const staffTeam = (i) => i >= 12 ? depts.indexOf(demoStaff[i - 12]?.team)
+  : isManager(i) ? i - 10 : teamOf(i)
 const staffTitle = (i) => (isManager(i) ? 'Team lead' : 'Employee')
 const teamReps = (i) =>
   isManager(i)
     ? people.map((_, j) => j).filter((j) => teamOf(j) === staffTeam(i))
-    : [i]
+    : [i < 12 ? i : 10 + extraReps.findIndex(u => u.staff === i)]
 const ledgerKey = () => 'revenueStaffV1-' + h
 const workday = (date) => ![0, 6].includes(new Date(date + 'T12:00').getDay())
 function readLedger() {
@@ -164,7 +166,7 @@ function staffHistory(i) {
 }
 const mayCorrect = (i) =>
   !transport &&
-  (role === 2 || (role === 1 && !isManager(i) && teamOf(i) === profileId))
+  (role === 2 || (role === 1 && !isManager(i) && staffTeam(i) === profileId))
 function correctTime(i, date) {
   if (!mayCorrect(i)) return
   const r = staffRecord(i, date),
@@ -298,9 +300,7 @@ function attendance() {
   let header = heading(
     'Attendance',
     role === 2
-      ? staffDepartment < 0
-        ? '10 employees and 2 team leads'
-        : '5 employees and 1 team lead'
+      ? ids.filter(i => !isManager(i)).length + ' employees and ' + ids.filter(isManager).length + ' team leads'
       : role
         ? 'My team · ' + depts[profileId]
         : 'My working hours',
@@ -392,7 +392,7 @@ function attendance() {
 
 function openPayroll() {
   if (role !== 2) return
-  staffFilter = who
+  staffFilter = who < 10 ? who : extraReps[who-10].staff
   staffDepartment = dept
   staffMonth = month
   staffDate = monthEnd()
@@ -407,7 +407,7 @@ function presenceSummary() {
   ).length
   return action(
     'calendar-check',
-    '<span id="attendanceCount">' + present + ' of 12 checked in today</span>',
+    '<span id="attendanceCount">' + present + ' of ' + staffNames().length + ' checked in today</span>',
     'attendanceTab=0;staffMonth=0;staffDate=today();staffDepartment=staffFilter=-1;navigate(8)',
   )
 }

@@ -1,8 +1,16 @@
 # Revenue OS · AIVI prototype
 
-[Open the CRM](https://rishi3035.github.io/revenue-os-crm/) · [Executive dashboard](https://rishi3035.github.io/revenue-os-crm/Dashboard.html)
+[CRM homepage](https://rishi3035.github.io/revenue-os-crm/) · [Sign in](https://rishi3035.github.io/revenue-os-crm/#login) · [Request access](https://rishi3035.github.io/revenue-os-crm/#request) · [Executive dashboard](https://rishi3035.github.io/revenue-os-crm/Dashboard.html)
 
 **Private team workspace** · [Setup and permissions](server/PRIVATE.md). Run the private service for email sign-in, account requests, admin tools and a shared pipeline. The links above open the public demo.
+
+## Try account management
+
+- Choose CampusOS or HMW, then a Team Lead or Executive profile. Select **Create account** on Overview, Team or Settings. **Team → Accounts** lists the accounts you can manage. Team leads can add employees within their own team. Executives can add employees and team leads across teams.
+- Select **Request access** on the homepage to submit a fictional request. Use **Open admin demo** to review requests or create any role. Only the admin can delete accounts. The sample profiles remain available.
+- Sign in with the approved demo email in the same browser on the same site. Demo accounts are shared across products. The public demo sends no email and has no server authentication. **Draft email** opens the local mail app. Use the [private service](server/PRIVATE.md) for shared accounts, real email delivery and server-enforced permissions.
+
+## Demo profiles
 
 Choose CampusOS or HMW and a demo profile. Each workspace has ten employees, two team leads and two executives. Use the profile menu to switch people. The two products keep separate sales records, calendars, attendance and payslip drafts.
 
@@ -12,7 +20,7 @@ Choose CampusOS or HMW and a demo profile. Each workspace has ten employees, two
 
 ## Appearance and daily practice
 
-Use the sun or moon in the top bar to change mode. This preference applies to both products and the sign-in screens in this browser. All three roles share the original office photo and warm palette. The workspace and profile pickers share a separate architectural background.
+Use the sun or moon in the top bar to change mode. This preference applies to both products and the sign-in screens in this browser. All roles share the original office photo and warm palette. The workspace and profile pickers share a separate architectural background.
 
 In **CampusOS → Playbook**, use **Overview** to practise a daily question and review selling points and buyer priorities. **Pitchbook** has the short pitch, acting scripts and a comparison table. **Q&A** supports bilingual search, category filters and copying a response. Switch the material between English and Hinglish. **Plans & scripts** retains the CRM examples. HMW keeps its own playbook.
 
@@ -40,7 +48,7 @@ The build includes the reader only. Keep actual guide files and responses outsid
 
 The top bar opens Overview, Pipeline, Colleges or Companies, Today, Call log, Meetings and Attendance. Open **More** for Team (managers only), Demos, Deals, Playbook and Settings. On a phone use the menu at the top. Open **Pipeline** or the directory to use **Add College** in CampusOS or **Add Lead** in HMW. **Search CRM** in the directory finds pages, leads and contacts. Ctrl+K or ⌘K opens it anywhere in the workspace. Select a name to see next steps, contact details and a timeline. Use **Edit details** to change the record.
 
-Employees open Today with their callback queue. Team leads open Overview with their department selected and can switch to all departments. Executives open Overview with the previous full month in Monthly target. All three roles can move leads from Pipeline using drag and drop or Move. A move opens a form for review before saving.
+Employees open Today with their callback queue. Team leads open Overview with their department selected. Their sales records are scoped to their own team. Executives open Overview with the previous full month in Monthly target. All three roles can move leads from Pipeline using drag and drop or Move. A move opens a form for review before saving.
 
 Colleges in CampusOS and Companies in HMW are directories. A stage describes where one record is in the sales process. New leads start in the open pool. Verify a contact by phone or LinkedIn to advance. Team leads and executives can assign records individually or in bulk.
 
