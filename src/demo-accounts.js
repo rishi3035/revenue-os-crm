@@ -55,14 +55,23 @@ function showEntry() {
     return
   }
   const request = page === 'request'
-  const demoLogin = !crmAuth.connected && page === 'demo-login'
+  const demoLogin =
+    !crmAuth.connected &&
+    (page === 'demo-login' ||
+      (page === 'login' &&
+        ['HMW', 'CampusOS'].includes(
+          new URLSearchParams(location.search).get('product'),
+        )))
   accessUI.entry($('root'), {
     page:
-      request || page === 'login' || page === 'reset' || demoLogin
+      request ||
+      page === 'products' ||
+      page === 'login' ||
+      page === 'reset' ||
+      demoLogin
         ? page
         : 'home',
     mode: crmAuth.connected ? 'firebase' : 'demo',
-    theme: themeButton(),
     submit(data) {
       if (crmAuth.connected || (!request && !demoLogin))
         return crmAuth.submit(page, data)
@@ -77,6 +86,7 @@ function showEntry() {
         users.push({
           id: Date.now(),
           name: demoName(data.name),
+          product: data.workspace === '1' ? 'HMW' : 'CampusOS',
           email,
           state: 'pending',
         })
@@ -107,6 +117,7 @@ window.addEventListener('hashchange', () => {
   if (
     [
       '',
+      '#products',
       '#login',
       '#reset',
       '#demo-login',
@@ -186,6 +197,7 @@ function demoAccountForm(request) {
         const entry = {
           id: request?.id || Date.now(),
           name: demoName(data.name),
+          product: request?.product || product,
           email,
           team: staff ? data.team : '',
           role: data.role,
@@ -198,7 +210,9 @@ function demoAccountForm(request) {
         else users.push(entry)
         storeDemoUsers(users)
         showAccounts()
-        toast('Account created. Use Open a demo account in this browser.')
+        toast(
+          'Account created. Sign in with the approved email in this browser.',
+        )
       } catch (e) {
         error(e.message)
       }

@@ -75,7 +75,7 @@ with sync_playwright() as runner:
     for route in ['#admin', '#demo-0', '#demo-login']:
         page.goto(url + route)
         page.wait_for_url('**/' + route)
-        page.get_by_text('Choose your workspace').wait_for()
+        page.get_by_text('Sales in motion').wait_for()
         assert not page.locator('.topbar, .adminDemo, .choice, .roster').count()
     page.goto(url + '?product=HMW#login')
     assert page.locator('[name=workspace]').input_value() == '1'
@@ -93,7 +93,7 @@ with sync_playwright() as runner:
     page.locator('[name=email]').fill(email)
     submit()
     page.get_by_text('Request submitted').wait_for()
-    assert page.evaluate('window.requestInput') == {'email': email, 'name': 'Test Employee'}
+    assert page.evaluate('window.requestInput') == {'email': email, 'name': 'Test Employee', 'product':'HMW'}
     assert page.evaluate('localStorage.getItem("revenueDemoAccounts-v1")') is None
     click('Back to sign in')
     field.wait_for()

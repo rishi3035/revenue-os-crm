@@ -12,7 +12,7 @@ with sync_playwright() as p:
  def check(s):assert t.evaluate(s),s
  def select(n,x):t.select_option('#editor [name='+n+']',x)
  try:
-  t.locator('.choice').first.click();t.locator('.roles button').first.click();hit('Check in')
+  t.locator('.inside').first.click();t.locator('.productLink').first.click();t.locator('.sample').click();t.locator('.roles button').first.click();hit('Check in')
   hit('Meetings');hit('New meeting');val('title','First call')
   shot('block')
   val('date','2027-02-23');val('start','09:10');val('end','10:10')

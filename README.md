@@ -2,15 +2,17 @@
 
 [CRM homepage](https://rishi3035.github.io/revenue-os-crm/) · [Sign in](https://rishi3035.github.io/revenue-os-crm/#login) · [Request access](https://rishi3035.github.io/revenue-os-crm/#request) · [Executive dashboard](https://rishi3035.github.io/revenue-os-crm/Dashboard.html)
 
+**Come Inside** opens product selection. Choose CampusOS or HMW and sign in with an approved browser demo email or select **Explore sample dashboard** to use the sample profiles. Access requests require approval.
+
 **Employee sign-in** · The [sign-in page](https://revenue-os-crm.vercel.app/#login) has email and password fields, password visibility controls and a [reset page](https://revenue-os-crm.vercel.app/#reset). The public site previews these forms with fictional details only. See the [Firebase integration guide](FIREBASE.md) to connect your existing authentication and authorization flow.
 
 **Optional private team workspace** · [Setup and permissions](server/PRIVATE.md). Run the private service for email sign-in, account requests, admin tools, shared pipelines and employee meetings. The links above open the public demo.
 
 ## Try account management
 
-- Choose CampusOS or HMW, then a Team Lead or Executive profile. Select **Create account** on Overview, Team or Settings. **Team → Accounts** lists the accounts you can manage. Team leads can add employees within their own team. Executives can add employees and team leads across teams.
-- Select **Request access** on the homepage to submit a fictional request. Use **Open admin demo** to review requests or create any role. Only the admin can delete accounts. The sample profiles remain available.
-- Choose **Sign in → Open a demo account**, then enter the approved fictional email in the same browser on the same site. Demo accounts are shared across products. The public demo sends no email and has no server authentication. **Draft email** opens the local mail app. Use the [private service](server/PRIVATE.md) for shared accounts, real email delivery and server-enforced permissions.
+- Choose CampusOS or HMW, then **Explore sample dashboard** and a Team Lead or Executive profile. Select **Create account** on Overview, Team or Settings. **Team → Accounts** lists the accounts you can manage. Team leads can add employees within their own team. Executives can add employees and team leads across teams.
+- Choose **Come Inside → CampusOS or HMW → Request access** to submit a fictional request. Use **Open admin demo** to review requests or create any role. Only the admin can delete accounts. The sample profiles remain available.
+- Choose **Come Inside**, select your product and enter the approved fictional email in the same browser on the same site. Demo accounts are shared across products. The public demo sends no email and has no server authentication. **Draft email** opens the local mail app. Use the [private service](server/PRIVATE.md) for shared accounts, real email delivery and server-enforced permissions.
 
 ## Demo profiles
 

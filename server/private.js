@@ -121,7 +121,11 @@ function entryPage() {
       if (token) {
         await api('verify', { token })
         location.replace('/workspace?product=' + product)
-      } else await api(path.slice(1), { ...data, product })
+      } else
+        await api(path.slice(1), {
+          ...data,
+          product: data.workspace === '1' ? 'HMW' : product,
+        })
     },
   })
 }

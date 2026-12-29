@@ -25,7 +25,11 @@ const crmAuth = (() => {
     try {
       if (page === 'reset') return await provider.resetPassword({ email })
       if (page === 'request')
-        return await provider.requestAccess({ email, name: data.name.trim() })
+        return await provider.requestAccess({
+          email,
+          name: data.name.trim(),
+          product: data.workspace === '1' ? 'HMW' : 'CampusOS',
+        })
       const product = data.workspace === '1' ? 'HMW' : 'CampusOS'
       // Only a successful backend session may open the protected workspace.
       const session = await provider.signIn({

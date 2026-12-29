@@ -14,7 +14,9 @@ with sync_playwright() as p:
     t.screenshot(path="viewport-check.png")
     t.emulate_media(reduced_motion='reduce')
     t.goto(os.environ.get('CRM_URL','http://localhost:4173/').rstrip('/')+'/')
-    assert t.locator('.choice').count()==2
+    t.locator('.inside').first.click()
+    t.locator('.productLink').first.wait_for()
+    assert t.locator('.productLink').count()==2
     for h in [0,1]:
         t.evaluate(f'login({h});enter(1)')
         for w in [1440,1180,1024,912,768,720,390,375,360]:

@@ -75,6 +75,9 @@ function createService({
   const run = (sql, ...args) => db.prepare(sql).run(...args)
   const get = (sql, ...args) => db.prepare(sql).get(...args)
   const all = (sql, ...args) => db.prepare(sql).all(...args)
+  // Preferred landing page for an invitation, never an authorization grant.
+  if (!all('PRAGMA table_info(users)').some((col) => col.name === 'product'))
+    db.exec('ALTER TABLE users ADD COLUMN product TEXT')
   if (!get('SELECT id FROM users LIMIT 1')) {
     run(
       'INSERT INTO users(email,name,role,team,state) VALUES(?,?,?,?,?)',
@@ -195,9 +198,10 @@ function createService({
       if (!limit(email, 4)) return {}
       if (action === 'request') {
         run(
-          "INSERT OR IGNORE INTO users(email,name,state) VALUES(?,?,'pending')",
+          "INSERT OR IGNORE INTO users(email,name,state,product) VALUES(?,?,'pending',?)",
           email,
           field(d.name),
+          d.product === 'HMW' ? 'HMW' : 'CampusOS',
         )
       } else {
         const user = get(
@@ -336,7 +340,8 @@ function createService({
             )
       check(result.changes, 'Email already registered or request changed', 409)
       try {
-        await invite(get('SELECT * FROM users WHERE email=?', email), d.product)
+        const recipient = get('SELECT * FROM users WHERE email=?', email)
+        await invite(recipient, recipient.product || d.product)
       } catch (error) {
         if (error.status !== 502) throw error
         return {
@@ -374,7 +379,7 @@ function createService({
       )
     } else {
       check(target.state === 'active')
-      if (action === 'invite') await invite(target)
+      if (action === 'invite') await invite(target, target.product)
       else {
         check(action === 'email')
         await mail(
@@ -393,6 +398,9 @@ function createService({
     ['/access.js', '../src/access.js'],
     ['/art.js', '../src/art.js'],
     ['/access.css', '../src/access.css'],
+    ['/line.woff2', '../src/line.woff2'],
+    ['/sans.woff2', '../src/sans.woff2'],
+    ['/backgrounds/stories.webp', '../src/backgrounds/stories.webp'],
     ['/outfit.woff2', '../src/outfit.woff2'],
     ['/backgrounds/login.webp', '../src/backgrounds/login.webp'],
     ['/login', 'private.html'],

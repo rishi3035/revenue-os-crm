@@ -37,8 +37,8 @@ export function installRevenueAuth(auth, establishSession, submitAccessRequest) 
     resetPassword({ email }) {
       return sendPasswordResetEmail(auth, email)
     },
-    requestAccess({ name, email }) {
-      return submitAccessRequest({ name, email })
+    requestAccess({ name, email, product }) {
+      return submitAccessRequest({ name, email, product })
     },
   }
 }

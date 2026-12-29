@@ -14,8 +14,10 @@ print('missing',names-set(packed))
 style='\n'.join(Path(f+'.css').read_text() for f in ['style','studio','work','clarity','themes','playbook','daily','access'])
 for image in Path('backgrounds').glob('*.webp'):
     style=style.replace(image.as_posix(), 'data:image/webp;base64,'+b64encode(image.read_bytes()).decode())
+for face in ('line','sans'):
+    style=style.replace(face+'.woff2','data:font/woff2;base64,'+b64encode(Path(face+'.woff2').read_bytes()).decode())
 font=b64encode(Path('outfit.woff2').read_bytes()).decode()
-license='\n'.join(Path(f+'-license.txt').read_text() for f in ['lucide','outfit'])
+license='\n'.join(Path(f+'-license.txt').read_text() for f in ['lucide','outfit','geist'])
 client_id=os.environ.get('GOOGLE_CLIENT_ID','')
 if client_id and not re.fullmatch(r'[-a-zA-Z0-9]+\.apps\.googleusercontent\.com',client_id):
     raise ValueError('Expected the public web client ID, never a client secret')
