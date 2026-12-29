@@ -1,5 +1,4 @@
-// Shared presentation for the private service and the offline demo.
-// The demo passes a local adapter. Only the private host issues sessions.
+// Shared presentation for employee sign-in, the demo and the optional email-link service.
 const accessUI = (() => {
   const escape = (value) =>
     String(value ?? '')
@@ -11,29 +10,69 @@ const accessUI = (() => {
     '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>'
   const logo =
     '<svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path fill="currentColor" d="M0 27 12 3h7L7 27zM15 17l4-8 11 18h-8l-3-6-3 6h-6z"/></svg>Revenue<span>OS</span>'
-  const email =
-    '<label>Work email<input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="name@company.com"></label>'
+  const emailField = (autocomplete = 'email') =>
+    `<label>Email address<input type="email" name="email" required maxlength="254" autocomplete="${autocomplete}" placeholder="name@company.com"></label>`
+  const password = `<div class="passwordField">
+      <div><label for="crmPassword">Password</label><a href="#reset">Forgot password?</a></div>
+      <div class="passwordInput"><input id="crmPassword" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password">
+      <button type="button" class="showPassword" aria-controls="crmPassword" aria-label="Show password">Show</button></div>
+    </div>`
   const fullName =
     '<label>Full name<input name="name" required maxlength="100" autocomplete="name" placeholder="First and last name"></label>'
   const products = ['CampusOS', 'HMW']
-  function entry(root, { page, demo = false, token, submit, theme = '' }) {
-    const home = demo ? './' : '/'
-    const login = demo ? '#login' : '/login'
-    const request = demo ? '#request' : '/request'
+  function entry(root, { page, mode = 'link', token, submit, theme = '' }) {
+    const demo = mode === 'demo'
+    const web = mode !== 'link'
+    const savedDemo = demo && page === 'demo-login'
+    const reset = web && page === 'reset'
+    const credentials = web && page === 'login'
+    const home = web ? './' : '/'
+    const login = web ? '#login' : '/login'
+    const request = web ? '#request' : '/request'
     const isRequest = page === 'request'
     const landing = page === 'home'
-    const title = landing
-      ? 'Sales CRM'
-      : isRequest
-        ? 'Request access'
-        : 'Sign in'
+    const views = {
+      home: ['Sales CRM'],
+      login: [
+        'Sign in',
+        'Sign in',
+        demo
+          ? 'Sign-in preview. Use fictional details only. Never enter your real password.'
+          : 'Enter your email and password to access your workspace.',
+      ],
+      'demo-login': [
+        'Open a demo account',
+        'Open demo',
+        'Use a fictional account created in this browser. No password is needed for the demo.',
+      ],
+      request: [
+        'Request access',
+        'Submit request',
+        'Your administrator will review your request and assign your role.',
+      ],
+      reset: [
+        'Reset password',
+        'Send reset link',
+        demo
+          ? 'Preview only. Password reset emails are disabled.'
+          : 'Enter your account email to receive a password reset link.',
+      ],
+      link: [
+        'Sign in',
+        'Email sign-in link',
+        'We’ll email you a secure, single-use link.',
+      ],
+      verify: ['Sign in', 'Continue', 'Confirm your single-use sign-in link.'],
+    }
+    const view = token ? 'verify' : !web && page === 'login' ? 'link' : page
+    const [title, label, description] = views[view]
     document.title = title + ' · Revenue OS'
     const links = (primary, secondary) =>
       `<a class="entryAction" href="${primary}">Sign in ${arrow}</a><a class="entryLink" href="${secondary}">Request access</a>`
     const choices = products
       .map(
         (name, index) =>
-          `<a class="productLink ${demo ? 'choice' : ''}" href="${demo ? '#demo-' + index : '/login?product=' + name}">
+          `<a class="productLink ${demo ? 'choice' : ''}" href="${demo ? '#demo-' + index : web ? '?product=' + name + '#login' : '/login?product=' + name}">
         <span class="productArt">${art(index)}</span><span><b>${name}</b>
         <small>${index ? 'Startups & agencies' : 'Colleges & universities'}</small></span>${arrow}</a>`,
       )
@@ -45,47 +84,72 @@ const accessUI = (() => {
     const picker = `<section class="entryPanel"><h2>${demo ? 'Explore the demo' : 'Choose your workspace'}</h2>
       ${choices}${demo ? '<a class="adminDemo" href="#admin">Open admin demo ' + arrow + '</a>' : ''}
       </section>`
-    const description = token
-      ? 'Confirm your single-use sign-in link.'
-      : isRequest
-        ? 'Your administrator will review your request and assign your role.'
-        : demo
-          ? 'Use an active demo account created in this browser.'
-          : 'We’ll email you a secure, single-use link.'
+    const product = new URLSearchParams(location.search).get('product')
+    const workspace = `<label>Workspace<select name="workspace"><option value="0">CampusOS</option><option value="1" ${product === 'HMW' ? 'selected' : ''}>HMW</option></select></label>`
+    const fields = token
+      ? ''
+      : [
+          isRequest ? fullName : '',
+          credentials ? emailField('username') + password : emailField(),
+          credentials || savedDemo ? workspace : '',
+        ].join('')
     const form = `<section class="entryPanel"><h2>${title}</h2><p>${description}</p>
-      <form>${token ? '' : (isRequest ? fullName : '') + email}
-      ${demo && !isRequest ? '<label>Workspace<select name="workspace"><option value="0">CampusOS</option><option value="1">HMW</option></select></label>' : ''}
+      <form method="post">${fields}
       <div role="alert"></div>
-      <button class="entryAction" type="submit">${token ? 'Continue' : isRequest ? 'Submit request' : demo ? 'Sign in' : 'Email sign-in link'} ${arrow}</button></form>
-      <div class="entrySwitch">${isRequest || token ? '<a href="' + login + '">Back to sign in</a>' : 'Need an account? <a href="' + request + '">Request access</a>'}</div>
+      <button class="entryAction" type="submit">${label} ${arrow}</button></form>
+      <div class="entrySwitch">${isRequest || token || reset || savedDemo ? '<a href="' + login + '">Back to sign in</a>' : 'Need an account? <a href="' + request + '">Request access</a>'}</div>
+      ${demo && credentials ? '<a class="adminDemo" href="#demo-login">Open a demo account ' + arrow + '</a>' : ''}
       </section>`
     root.innerHTML = `<div class="crmEntry">
       <div class="entryHead"><a href="${home}" class="entryLogo">${logo}</a>
       ${landing ? '' : '<a class="homeLink" href="' + home + '">Home</a>'}${theme}</div>
       <div class="entryMain">${intro}${landing ? picker : form}</div>
       <div class="entryFoot"><span>${demo ? 'Browser demo · Use fictional details only. No emails are sent.' : 'Private workspace · Access by invitation'}</span>
-      ${demo && !landing ? '<a href="#admin">Review demo requests</a>' : ''}</div></div>`
+      ${demo && isRequest ? '<a href="#admin">Review demo requests</a>' : ''}</div></div>`
     const target = root.querySelector('form')
     if (!target) return
+    const secret = target.elements.password
+    const toggle = target.querySelector('.showPassword')
+    function reveal(visible) {
+      secret.type = visible ? 'text' : 'password'
+      toggle.textContent = visible ? 'Hide' : 'Show'
+      toggle.setAttribute('aria-label', toggle.textContent + ' password')
+    }
+    if (toggle) toggle.onclick = () => reveal(secret.type === 'password')
+    const alert = target.querySelector('[role=alert]')
+    const save = target.querySelector('[type=submit]')
+    target.oninput = () => {
+      alert.textContent = ''
+    }
     target.onsubmit = async (event) => {
       event.preventDefault()
-      const save = target.querySelector('button')
+      if (save.disabled) return
       save.disabled = true
+      target.setAttribute('aria-busy', 'true')
+      alert.textContent = ''
+      const data = Object.fromEntries(new FormData(target))
+      if (secret) {
+        reveal(false)
+        secret.value = ''
+      }
       try {
-        await submit(Object.fromEntries(new FormData(target)))
-        if (token || (demo && !isRequest)) return
+        await submit(data)
+        if (!target.isConnected || token || credentials || savedDemo) return
         const message = isRequest
           ? demo
             ? 'Saved in this browser. Open the admin demo to review the request.'
-            : 'If approved, you’ll receive an invitation by email.'
-          : 'If your account is active, a link is on its way. It expires in 15 minutes.'
+            : 'Your administrator will review your request.'
+          : reset
+            ? 'If an account exists, you’ll receive a password reset email.'
+            : 'If your account is active, a link is on its way. It expires in 15 minutes.'
         const panel = root.querySelector('.entryPanel')
         panel.innerHTML = `<div role="status"><h2>${isRequest ? 'Request submitted' : 'Check your inbox'}</h2><p>${message}</p></div>
-        <a class="entryAction" href="${demo ? '#admin' : login}">${demo ? 'Review requests' : 'Back to sign in'} ${arrow}</a>`
+        <a class="entryAction" href="${demo && isRequest ? '#admin' : login}">${demo && isRequest ? 'Review requests' : 'Back to sign in'} ${arrow}</a>`
       } catch (error) {
-        target.querySelector('[role=alert]').textContent = error.message
+        alert.textContent = error.message
       } finally {
         save.disabled = false
+        target.removeAttribute('aria-busy')
       }
     }
   }
@@ -104,8 +168,8 @@ const accessUI = (() => {
           '</datalist>'
     const details = request
       ? `<label>Full name<input name="name" value="${escape(request.name)}" required maxlength="100"></label>
-        <label>Work email<input name="email" readonly value="${escape(request.email)}"></label>`
-      : fullName + email
+        <label>Email address<input name="email" readonly value="${escape(request.email)}"></label>`
+      : fullName + emailField()
     return `<div class="accountFields">${details}
       <label>Role<select name="role">${options(roles)}</select></label>
       <label>${fixed ? 'Your team' : 'Team'}${teamField}</label>

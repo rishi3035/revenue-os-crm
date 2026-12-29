@@ -5900,7 +5900,7 @@ body.work .progressStats p {
   gap: 6vw;
   align-items: center;
   flex: 1;
-  padding: 42px 0;
+  padding: clamp(16px, 3vh, 42px) 0;
 }
 .entryKicker {
   color: var(--entryAccent);
@@ -6067,13 +6067,15 @@ body.work .progressStats p {
   gap: 16px;
 }
 .entryPanel label {
+  margin: 0;
   font-size: 15px;
   gap: 7px;
   color: var(--entryInk);
 }
 .entryPanel input,
 .entryPanel select {
-  padding: 13px;
+  height: 48px;
+  padding: 10px 13px;
   font:
     400 16px/1.3 Outfit,
     sans-serif;
@@ -6211,6 +6213,46 @@ body.work .progressStats p {
 #root:has(> .crmEntry) {
   padding: 0;
 }
+
+.passwordField {
+  display: grid;
+  gap: 7px;
+}
+.passwordField > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.passwordInput {
+  position: relative;
+}
+.passwordField .passwordInput input {
+  padding-right: 76px;
+}
+.passwordField a,
+.passwordField .showPassword {
+  color: var(--entryAccent);
+  font-size: 14px;
+  font-weight: 550;
+}
+.passwordField a:hover {
+  text-decoration: underline;
+}
+.passwordField .showPassword {
+  position: absolute;
+  right: 4px;
+  padding: 10px 12px;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+}
+.entryPanel form[aria-busy='true'] button[type='submit'] {
+  opacity: 0.7;
+  cursor: wait;
+}
+.entryPanel :is(form, label, .passwordField, .passwordInput, input, select) {
+  min-width: 0;
+}
 </style></head>
 <body><div id="root"></div><dialog id="modal"></dialog><div id="toast" role="status"></div>
 <script>const glyphs={"activity": "<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>", "arrow-down": "<path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/>", "arrow-left": "<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>", "arrow-right": "<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>", "arrow-up": "<path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/>", "arrow-up-right": "<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>", "badge": "<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76\"/>", "bell": "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>", "book-open": "<path d=\"M12 5v16\"/><path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\"/>", "box": "<path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/><path d=\"m3.3 7 8.7 5 8.7-5\"/><path d=\"M12 22V12\"/>", "building": "<path d=\"M12 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M12 6h.01\"/><path d=\"M16 10h.01\"/><path d=\"M16 14h.01\"/><path d=\"M16 6h.01\"/><path d=\"M8 10h.01\"/><path d=\"M8 14h.01\"/><path d=\"M8 6h.01\"/><path d=\"M9 22v-3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3\"/><rect x=\"4\" y=\"2\" width=\"16\" height=\"20\" rx=\"2\"/>", "calendar-check": "<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"m9 15 2 2 4-4\"/>", "calendar-clock": "<path d=\"M16 2v3\"/><path d=\"M17 15.5v1.7l1 .625\"/><path d=\"M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935\"/><path d=\"M3 9h9.873\"/><path d=\"M8 2v3\"/><circle cx=\"17\" cy=\"17\" r=\"5\"/>", "calendar-days": "<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M8 13h.01\"/><path d=\"M12 13h.01\"/><path d=\"M16 13h.01\"/><path d=\"M8 17h.01\"/><path d=\"M12 17h.01\"/><path d=\"M16 17h.01\"/>", "calendar-plus": "<path d=\"M16 18h6\"/><path d=\"M16 2v3\"/><path d=\"M19 15v6\"/><path d=\"M21 11.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3\"/><path d=\"M3 9h18\"/><path d=\"M8 2v3\"/>", "calendar-range": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v3\"/><path d=\"M3 9h18\"/><path d=\"M8 2v3\"/><path d=\"M17 13h-6\"/><path d=\"M13 17H7\"/><path d=\"M7 13h.01\"/><path d=\"M17 17h.01\"/>", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>", "chart-no-axes-combined": "<path d=\"M12 16v5\"/><path d=\"M16 14.639V21\"/><path d=\"M20 10.656V21\"/><path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\"/><path d=\"M4 18.463V21\"/><path d=\"M8 14.656V21\"/>", "chart-pie": "<path d=\"M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z\"/><path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "chevron-down": "<path d=\"m6 9 6 6 6-6\"/>", "chevron-left": "<path d=\"m15 18-6-6 6-6\"/>", "chevron-right": "<path d=\"m9 18 6-6-6-6\"/>", "chevrons-up-down": "<path d=\"m7 15 5 5 5-5\"/><path d=\"m7 9 5-5 5 5\"/>", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16 9-5.5 5.5L8 12\"/>", "circle-dot": "<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>", "clock-3": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>", "coffee": "<path d=\"M10 2v2\"/><path d=\"M14 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/><path d=\"M6 2v2\"/>", "columns-3": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/><path d=\"M15 3v18\"/>", "contact": "<path d=\"M16 2v2\"/><path d=\"M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2\"/><path d=\"M8 2v2\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/>", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>", "database": "<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5v14a9 3 0 0 0 18 0V5\"/><path d=\"M3 12a9 3 0 0 0 18 0\"/>", "delete": "<path d=\"M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z\"/><path d=\"m12 9 6 6\"/><path d=\"m18 9-6 6\"/>", "download": "<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>", "external-link": "<path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/>", "file": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/>", "file-pen-line": "<path d=\"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z\"/><path d=\"M14.487 7.858A1 1 0 0 1 14 7V2\"/><path d=\"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516\"/><path d=\"M8 18h1\"/>", "file-text": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>", "file-up": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M12 12v6\"/><path d=\"m15 15-3-3-3 3\"/>", "flag": "<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>", "focus": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/>", "form": "<path d=\"M4 14h6\"/><path d=\"M4 2h10\"/><rect x=\"4\" y=\"18\" width=\"16\" height=\"4\" rx=\"1\"/><rect x=\"4\" y=\"6\" width=\"16\" height=\"4\" rx=\"1\"/>", "ghost": "<path d=\"M15 10v1\"/><path d=\"M7.528 20.472a1.6 1.6 0 0 1 2.277 0l1.057 1.056a1.6 1.6 0 0 0 2.276 0l1.057-1.056a1.6 1.6 0 0 1 2.277 0l1.114 1.114a1.4 1.4 0 0 0 2.414-1V10a8 8 0 0 0-16 0v10.586a1.4 1.4 0 0 0 2.414 1z\"/><path d=\"M9 10v1\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>", "group": "<path d=\"M3 7V5c0-1.1.9-2 2-2h2\"/><path d=\"M17 3h2c1.1 0 2 .9 2 2v2\"/><path d=\"M21 17v2c0 1.1-.9 2-2 2h-2\"/><path d=\"M7 21H5c-1.1 0-2-.9-2-2v-2\"/><rect width=\"7\" height=\"5\" x=\"7\" y=\"7\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"10\" y=\"12\" rx=\"1\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>", "layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>", "layout-dashboard": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>", "link": "<path d=\"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13\"/><path d=\"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11\"/><path d=\"m9 15 6-6\"/>", "list-checks": "<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>", "list-filter": "<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>", "lock": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>", "log-out": "<path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>", "menu": "<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>", "messages-square": "<path d=\"M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z\"/><path d=\"M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1\"/>", "monitor-up": "<path d=\"m9 10 3-3 3 3\"/><path d=\"M12 13V7\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><path d=\"M12 17v4\"/><path d=\"M8 21h8\"/>", "moon": "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>", "mouse": "<rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"7\"/><path d=\"M12 6v4\"/>", "notebook-pen": "<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>", "panels-top-left": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M9 21V9\"/>", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>", "person": "<path d=\"M12 8v6\"/><path d=\"m15 21-.578-1.734A26.6 26.6 0 0 0 12 14a26.6 26.6 0 0 0-2.422 5.266L9 21\"/><path d=\"M7 13s2.415-5 5-5 5 5 5 5\"/><circle cx=\"12\" cy=\"4\" r=\"1\" fill=\"currentColor\"/>", "phone": "<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\"/>", "phone-call": "<path d=\"M13 2a9 9 0 0 1 9 9\"/><path d=\"M13 6a5 5 0 0 1 5 5\"/><path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\"/>", "plus": "<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>", "presentation": "<path d=\"M2 3h20\"/><path d=\"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3\"/><path d=\"m7 21 5-5 5 5\"/>", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>", "quote": "<path d=\"M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/><path d=\"M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z\"/>", "refresh-cw": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>", "scroll": "<path d=\"M19 17V5a2 2 0 0 0-2-2H4\"/><path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\"/>", "search": "<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>", "section": "<path d=\"M16 5a4 3 0 0 0-8 0c0 4 8 3 8 7a4 3 0 0 1-8 0\"/><path d=\"M8 19a4 3 0 0 0 8 0c0-4-8-3-8-7a4 3 0 0 1 8 0\"/>", "settings": "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "settings-2": "<path d=\"M14 17H5\"/><path d=\"M19 7h-9\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/>", "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>", "sliders-horizontal": "<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>", "table": "<path d=\"M12 3v18\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M3 15h18\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>", "timeline": "<path d=\"M4 12h.01\"/><path d=\"M4 16h.01\"/><path d=\"M4 20h.01\"/><path d=\"M4 4h.01\"/><path d=\"M4 8h.01\"/><path d=\"M9.414 13.414a2 2 0 0 0 1.414.586H19a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-8.172a2 2 0 0 0-1.414.586L8 12z\"/><path d=\"M9.414 21.414a2 2 0 0 0 1.414.586H19a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-8.172a2 2 0 0 0-1.414.586L8 20z\"/><path d=\"M9.414 5.414A2 2 0 0 0 10.828 6H19a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1h-8.172a2 2 0 0 0-1.414.586L8 4z\"/>", "trending-down": "<path d=\"M16 17h6v-6\"/><path d=\"m22 17-8.5-8.5-5 5L2 7\"/>", "trending-up": "<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>", "trophy": "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\"/><path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\"/><path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\"/><path d=\"M4 22h16\"/><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/><path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\"/>", "type": "<path d=\"M12 4v16\"/><path d=\"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2\"/><path d=\"M9 20h6\"/>", "user-plus": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><line x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\"/><line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\"/>", "user-round": "<circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/>", "user-round-check": "<path d=\"M2 21a8 8 0 0 1 13.292-6\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"m16 19 2 2 4-4\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>", "users-round": "<path d=\"M18 21a8 8 0 0 0-16 0\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\"/>", "video": "<path d=\"m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5\"/><rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"/>", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>", "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>"}
@@ -6295,8 +6337,7 @@ const accountPolicy = {
 
 if (typeof module !== 'undefined') module.exports = accountPolicy
 
-// Shared presentation for the private service and the offline demo.
-// The demo passes a local adapter. Only the private host issues sessions.
+// Shared presentation for employee sign-in, the demo and the optional email-link service.
 const accessUI = (() => {
   const escape = (value) =>
     String(value ?? '')
@@ -6308,29 +6349,69 @@ const accessUI = (() => {
     '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>'
   const logo =
     '<svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path fill="currentColor" d="M0 27 12 3h7L7 27zM15 17l4-8 11 18h-8l-3-6-3 6h-6z"/></svg>Revenue<span>OS</span>'
-  const email =
-    '<label>Work email<input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="name@company.com"></label>'
+  const emailField = (autocomplete = 'email') =>
+    `<label>Email address<input type="email" name="email" required maxlength="254" autocomplete="${autocomplete}" placeholder="name@company.com"></label>`
+  const password = `<div class="passwordField">
+      <div><label for="crmPassword">Password</label><a href="#reset">Forgot password?</a></div>
+      <div class="passwordInput"><input id="crmPassword" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password">
+      <button type="button" class="showPassword" aria-controls="crmPassword" aria-label="Show password">Show</button></div>
+    </div>`
   const fullName =
     '<label>Full name<input name="name" required maxlength="100" autocomplete="name" placeholder="First and last name"></label>'
   const products = ['CampusOS', 'HMW']
-  function entry(root, { page, demo = false, token, submit, theme = '' }) {
-    const home = demo ? './' : '/'
-    const login = demo ? '#login' : '/login'
-    const request = demo ? '#request' : '/request'
+  function entry(root, { page, mode = 'link', token, submit, theme = '' }) {
+    const demo = mode === 'demo'
+    const web = mode !== 'link'
+    const savedDemo = demo && page === 'demo-login'
+    const reset = web && page === 'reset'
+    const credentials = web && page === 'login'
+    const home = web ? './' : '/'
+    const login = web ? '#login' : '/login'
+    const request = web ? '#request' : '/request'
     const isRequest = page === 'request'
     const landing = page === 'home'
-    const title = landing
-      ? 'Sales CRM'
-      : isRequest
-        ? 'Request access'
-        : 'Sign in'
+    const views = {
+      home: ['Sales CRM'],
+      login: [
+        'Sign in',
+        'Sign in',
+        demo
+          ? 'Sign-in preview. Use fictional details only. Never enter your real password.'
+          : 'Enter your email and password to access your workspace.',
+      ],
+      'demo-login': [
+        'Open a demo account',
+        'Open demo',
+        'Use a fictional account created in this browser. No password is needed for the demo.',
+      ],
+      request: [
+        'Request access',
+        'Submit request',
+        'Your administrator will review your request and assign your role.',
+      ],
+      reset: [
+        'Reset password',
+        'Send reset link',
+        demo
+          ? 'Preview only. Password reset emails are disabled.'
+          : 'Enter your account email to receive a password reset link.',
+      ],
+      link: [
+        'Sign in',
+        'Email sign-in link',
+        'We’ll email you a secure, single-use link.',
+      ],
+      verify: ['Sign in', 'Continue', 'Confirm your single-use sign-in link.'],
+    }
+    const view = token ? 'verify' : !web && page === 'login' ? 'link' : page
+    const [title, label, description] = views[view]
     document.title = title + ' · Revenue OS'
     const links = (primary, secondary) =>
       `<a class="entryAction" href="${primary}">Sign in ${arrow}</a><a class="entryLink" href="${secondary}">Request access</a>`
     const choices = products
       .map(
         (name, index) =>
-          `<a class="productLink ${demo ? 'choice' : ''}" href="${demo ? '#demo-' + index : '/login?product=' + name}">
+          `<a class="productLink ${demo ? 'choice' : ''}" href="${demo ? '#demo-' + index : web ? '?product=' + name + '#login' : '/login?product=' + name}">
         <span class="productArt">${art(index)}</span><span><b>${name}</b>
         <small>${index ? 'Startups & agencies' : 'Colleges & universities'}</small></span>${arrow}</a>`,
       )
@@ -6342,47 +6423,72 @@ const accessUI = (() => {
     const picker = `<section class="entryPanel"><h2>${demo ? 'Explore the demo' : 'Choose your workspace'}</h2>
       ${choices}${demo ? '<a class="adminDemo" href="#admin">Open admin demo ' + arrow + '</a>' : ''}
       </section>`
-    const description = token
-      ? 'Confirm your single-use sign-in link.'
-      : isRequest
-        ? 'Your administrator will review your request and assign your role.'
-        : demo
-          ? 'Use an active demo account created in this browser.'
-          : 'We’ll email you a secure, single-use link.'
+    const product = new URLSearchParams(location.search).get('product')
+    const workspace = `<label>Workspace<select name="workspace"><option value="0">CampusOS</option><option value="1" ${product === 'HMW' ? 'selected' : ''}>HMW</option></select></label>`
+    const fields = token
+      ? ''
+      : [
+          isRequest ? fullName : '',
+          credentials ? emailField('username') + password : emailField(),
+          credentials || savedDemo ? workspace : '',
+        ].join('')
     const form = `<section class="entryPanel"><h2>${title}</h2><p>${description}</p>
-      <form>${token ? '' : (isRequest ? fullName : '') + email}
-      ${demo && !isRequest ? '<label>Workspace<select name="workspace"><option value="0">CampusOS</option><option value="1">HMW</option></select></label>' : ''}
+      <form method="post">${fields}
       <div role="alert"></div>
-      <button class="entryAction" type="submit">${token ? 'Continue' : isRequest ? 'Submit request' : demo ? 'Sign in' : 'Email sign-in link'} ${arrow}</button></form>
-      <div class="entrySwitch">${isRequest || token ? '<a href="' + login + '">Back to sign in</a>' : 'Need an account? <a href="' + request + '">Request access</a>'}</div>
+      <button class="entryAction" type="submit">${label} ${arrow}</button></form>
+      <div class="entrySwitch">${isRequest || token || reset || savedDemo ? '<a href="' + login + '">Back to sign in</a>' : 'Need an account? <a href="' + request + '">Request access</a>'}</div>
+      ${demo && credentials ? '<a class="adminDemo" href="#demo-login">Open a demo account ' + arrow + '</a>' : ''}
       </section>`
     root.innerHTML = `<div class="crmEntry">
       <div class="entryHead"><a href="${home}" class="entryLogo">${logo}</a>
       ${landing ? '' : '<a class="homeLink" href="' + home + '">Home</a>'}${theme}</div>
       <div class="entryMain">${intro}${landing ? picker : form}</div>
       <div class="entryFoot"><span>${demo ? 'Browser demo · Use fictional details only. No emails are sent.' : 'Private workspace · Access by invitation'}</span>
-      ${demo && !landing ? '<a href="#admin">Review demo requests</a>' : ''}</div></div>`
+      ${demo && isRequest ? '<a href="#admin">Review demo requests</a>' : ''}</div></div>`
     const target = root.querySelector('form')
     if (!target) return
+    const secret = target.elements.password
+    const toggle = target.querySelector('.showPassword')
+    function reveal(visible) {
+      secret.type = visible ? 'text' : 'password'
+      toggle.textContent = visible ? 'Hide' : 'Show'
+      toggle.setAttribute('aria-label', toggle.textContent + ' password')
+    }
+    if (toggle) toggle.onclick = () => reveal(secret.type === 'password')
+    const alert = target.querySelector('[role=alert]')
+    const save = target.querySelector('[type=submit]')
+    target.oninput = () => {
+      alert.textContent = ''
+    }
     target.onsubmit = async (event) => {
       event.preventDefault()
-      const save = target.querySelector('button')
+      if (save.disabled) return
       save.disabled = true
+      target.setAttribute('aria-busy', 'true')
+      alert.textContent = ''
+      const data = Object.fromEntries(new FormData(target))
+      if (secret) {
+        reveal(false)
+        secret.value = ''
+      }
       try {
-        await submit(Object.fromEntries(new FormData(target)))
-        if (token || (demo && !isRequest)) return
+        await submit(data)
+        if (!target.isConnected || token || credentials || savedDemo) return
         const message = isRequest
           ? demo
             ? 'Saved in this browser. Open the admin demo to review the request.'
-            : 'If approved, you’ll receive an invitation by email.'
-          : 'If your account is active, a link is on its way. It expires in 15 minutes.'
+            : 'Your administrator will review your request.'
+          : reset
+            ? 'If an account exists, you’ll receive a password reset email.'
+            : 'If your account is active, a link is on its way. It expires in 15 minutes.'
         const panel = root.querySelector('.entryPanel')
         panel.innerHTML = `<div role="status"><h2>${isRequest ? 'Request submitted' : 'Check your inbox'}</h2><p>${message}</p></div>
-        <a class="entryAction" href="${demo ? '#admin' : login}">${demo ? 'Review requests' : 'Back to sign in'} ${arrow}</a>`
+        <a class="entryAction" href="${demo && isRequest ? '#admin' : login}">${demo && isRequest ? 'Review requests' : 'Back to sign in'} ${arrow}</a>`
       } catch (error) {
-        target.querySelector('[role=alert]').textContent = error.message
+        alert.textContent = error.message
       } finally {
         save.disabled = false
+        target.removeAttribute('aria-busy')
       }
     }
   }
@@ -6401,8 +6507,8 @@ const accessUI = (() => {
           '</datalist>'
     const details = request
       ? `<label>Full name<input name="name" value="${escape(request.name)}" required maxlength="100"></label>
-        <label>Work email<input name="email" readonly value="${escape(request.email)}"></label>`
-      : fullName + email
+        <label>Email address<input name="email" readonly value="${escape(request.email)}"></label>`
+      : fullName + emailField()
     return `<div class="accountFields">${details}
       <label>Role<select name="role">${options(roles)}</select></label>
       <label>${fixed ? 'Your team' : 'Team'}${teamField}</label>
@@ -6465,6 +6571,54 @@ const accessUI = (() => {
   return { entry, accountForm, bindRole, directory }
 })()
 
+// Public web entry. Set window.revenueAuth before boot in a connected build.
+// See FIREBASE.md for the Firebase SDK adapter and session contract.
+const crmAuth = (() => {
+  const provider = window.revenueAuth
+  const connected = provider !== undefined
+  const errors = {
+    'auth/invalid-email': 'Enter a valid email address.',
+    'auth/invalid-credential': 'Check your email and password and try again.',
+    'auth/invalid-login-credentials':
+      'Check your email and password and try again.',
+    'auth/user-not-found': 'Check your email and password and try again.',
+    'auth/wrong-password': 'Check your email and password and try again.',
+    'auth/user-disabled': 'Access is unavailable. Contact your administrator.',
+    'auth/too-many-requests': 'Too many attempts. Please try again later.',
+    'auth/network-request-failed': 'Check your connection and try again.',
+  }
+  async function submit(page, data) {
+    if (!connected)
+      throw Error(
+        page === 'reset'
+          ? 'Password reset is unavailable in this preview. No email was sent.'
+          : 'Employee sign-in is not connected yet. Use a demo account to explore the CRM.',
+      )
+    const email = data.email.trim()
+    try {
+      if (page === 'reset') return await provider.resetPassword({ email })
+      if (page === 'request')
+        return await provider.requestAccess({ email, name: data.name.trim() })
+      const product = data.workspace === '1' ? 'HMW' : 'CampusOS'
+      // Only a successful backend session may open the protected workspace.
+      const session = await provider.signIn({
+        email,
+        password: data.password,
+        product,
+      })
+      if (session?.authenticated !== true) throw Error()
+      location.replace('/workspace?product=' + product)
+    } catch (error) {
+      if (page === 'reset' && error?.code === 'auth/user-not-found') return
+      throw Error(
+        errors[error?.code] ||
+          'Unable to complete this request. Try again or contact your administrator.',
+      )
+    }
+  }
+  return { connected, submit }
+})()
+
 // Fictional accounts live beside the offline sample roster. This adapter is
 // never served by the private service and never creates a server session.
 const demoAccountKey = 'revenueDemoAccounts-v1'
@@ -6512,7 +6666,7 @@ function demoName(name) {
 }
 function showEntry() {
   const page = location.hash.slice(1)
-  if (page === 'admin' || /^demo-[01]$/.test(page)) {
+  if (!crmAuth.connected && (page === 'admin' || /^demo-[01]$/.test(page))) {
     history.replaceState(null, '', location.pathname + location.search)
     if (page !== 'admin') return login(Number(page.at(-1)))
     login(0)
@@ -6522,11 +6676,17 @@ function showEntry() {
     return
   }
   const request = page === 'request'
+  const demoLogin = !crmAuth.connected && page === 'demo-login'
   accessUI.entry($('root'), {
-    page: request || page === 'login' ? page : 'home',
-    demo: true,
+    page:
+      request || page === 'login' || page === 'reset' || demoLogin
+        ? page
+        : 'home',
+    mode: crmAuth.connected ? 'firebase' : 'demo',
     theme: themeButton(),
     submit(data) {
+      if (crmAuth.connected || (!request && !demoLogin))
+        return crmAuth.submit(page, data)
       const email = data.email.trim().toLowerCase()
       const users = demoUsers()
       const found = users.find((u) => u.email === email)
@@ -6566,9 +6726,16 @@ function showEntry() {
 }
 window.addEventListener('hashchange', () => {
   if (
-    ['', '#login', '#request', '#admin', '#demo-0', '#demo-1'].includes(
-      location.hash,
-    )
+    [
+      '',
+      '#login',
+      '#reset',
+      '#demo-login',
+      '#request',
+      '#admin',
+      '#demo-0',
+      '#demo-1',
+    ].includes(location.hash)
   ) {
     $('modal').close()
     login()
@@ -6616,7 +6783,7 @@ function demoAccountForm(request) {
   if (request && !accountPolicy.allows(actor, 'approve', request)) return
   openForm(
     request ? 'Approve account request' : 'Create account',
-    '<p>Browser demo · Use fictional details only. Sign in on this device with the account email.</p>' +
+    '<p>Use fictional details only. Select Open a demo account on the sign-in page to try this account.</p>' +
       accessUI.accountForm(actor, demoUsers(), request, depts),
     (data) => {
       const users = demoUsers()
@@ -6652,7 +6819,7 @@ function demoAccountForm(request) {
         else users.push(entry)
         storeDemoUsers(users)
         showAccounts()
-        toast('Account created. Sign in with the demo email in this browser.')
+        toast('Account created. Use Open a demo account in this browser.')
       } catch (e) {
         error(e.message)
       }
@@ -11084,6 +11251,7 @@ function recentPanel(calls) {
 
 // Local, offline entry points. The optional dashboard shortcut opens a sample executive profile.
 function boot(preview = false) {
+  if (crmAuth.connected) return login()
   login(preview ? 0 : -1)
   if (preview) enter(2)
 }

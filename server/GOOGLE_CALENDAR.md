@@ -1,6 +1,6 @@
 # Google Calendar and Meet for Revenue OS
 
-Employees sign in to the [private CRM](PRIVATE.md) using their approved work email. A Zoho mailbox works for this. In **Meetings** they can authorize a separate personal Google account. Google authorization never grants CRM access or changes anyone’s role, team or sign-in address.
+Employees use their existing CRM credentials. In **Meetings** they can authorize a separate personal Google account. Google authorization never grants CRM access or changes anyone’s role, team or sign-in address.
 
 **Guests see the organizer’s Google address.** Check company policy before using personal accounts for customer meetings. Use the private CRM for real contacts. Use fictional data in the public demo.
 
@@ -41,7 +41,7 @@ Calendar updates run when the employee saves or cancels a linked booking in the 
 
 Only the signed-in employee can manage their bookings. The private database stores booking details, guest addresses, organizer email, event ID, Meet link and update status. Google access tokens stay in the open page’s memory. Reconnect after a reload, sign-out or token expiry, usually about an hour. **Disconnect** clears the connection and requests revocation from Google. Access can also be removed under [Google Account connections](https://myaccount.google.com/connections).
 
-## Move from Zoho to Google Workspace
+## Move to Google Workspace
 
 Keep each employee’s existing CRM account if the work address stays the same. Check that Workspace permits Calendar, Meet and the OAuth app. An administrator may need to approve the client ID. Choose **Switch account** or reconnect with the new Workspace address for future bookings. During a staged migration, keep the original organizers authorized until their scheduled calls are complete.
 

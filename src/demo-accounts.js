@@ -45,7 +45,7 @@ function demoName(name) {
 }
 function showEntry() {
   const page = location.hash.slice(1)
-  if (page === 'admin' || /^demo-[01]$/.test(page)) {
+  if (!crmAuth.connected && (page === 'admin' || /^demo-[01]$/.test(page))) {
     history.replaceState(null, '', location.pathname + location.search)
     if (page !== 'admin') return login(Number(page.at(-1)))
     login(0)
@@ -55,11 +55,17 @@ function showEntry() {
     return
   }
   const request = page === 'request'
+  const demoLogin = !crmAuth.connected && page === 'demo-login'
   accessUI.entry($('root'), {
-    page: request || page === 'login' ? page : 'home',
-    demo: true,
+    page:
+      request || page === 'login' || page === 'reset' || demoLogin
+        ? page
+        : 'home',
+    mode: crmAuth.connected ? 'firebase' : 'demo',
     theme: themeButton(),
     submit(data) {
+      if (crmAuth.connected || (!request && !demoLogin))
+        return crmAuth.submit(page, data)
       const email = data.email.trim().toLowerCase()
       const users = demoUsers()
       const found = users.find((u) => u.email === email)
@@ -99,9 +105,16 @@ function showEntry() {
 }
 window.addEventListener('hashchange', () => {
   if (
-    ['', '#login', '#request', '#admin', '#demo-0', '#demo-1'].includes(
-      location.hash,
-    )
+    [
+      '',
+      '#login',
+      '#reset',
+      '#demo-login',
+      '#request',
+      '#admin',
+      '#demo-0',
+      '#demo-1',
+    ].includes(location.hash)
   ) {
     $('modal').close()
     login()
@@ -149,7 +162,7 @@ function demoAccountForm(request) {
   if (request && !accountPolicy.allows(actor, 'approve', request)) return
   openForm(
     request ? 'Approve account request' : 'Create account',
-    '<p>Browser demo · Use fictional details only. Sign in on this device with the account email.</p>' +
+    '<p>Use fictional details only. Select Open a demo account on the sign-in page to try this account.</p>' +
       accessUI.accountForm(actor, demoUsers(), request, depts),
     (data) => {
       const users = demoUsers()
@@ -185,7 +198,7 @@ function demoAccountForm(request) {
         else users.push(entry)
         storeDemoUsers(users)
         showAccounts()
-        toast('Account created. Sign in with the demo email in this browser.')
+        toast('Account created. Use Open a demo account in this browser.')
       } catch (e) {
         error(e.message)
       }

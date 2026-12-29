@@ -1,5 +1,6 @@
 // Local, offline entry points. The optional dashboard shortcut opens a sample executive profile.
 function boot(preview = false) {
+  if (crmAuth.connected) return login()
   login(preview ? 0 : -1)
   if (preview) enter(2)
 }

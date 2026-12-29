@@ -2,13 +2,15 @@
 
 [CRM homepage](https://rishi3035.github.io/revenue-os-crm/) · [Sign in](https://rishi3035.github.io/revenue-os-crm/#login) · [Request access](https://rishi3035.github.io/revenue-os-crm/#request) · [Executive dashboard](https://rishi3035.github.io/revenue-os-crm/Dashboard.html)
 
-**Private team workspace** · [Setup and permissions](server/PRIVATE.md). Run the private service for email sign-in, account requests, admin tools, shared pipelines and employee meetings. The links above open the public demo.
+**Employee sign-in** · The [sign-in page](https://revenue-os-crm.vercel.app/#login) has email and password fields, password visibility controls and a [reset page](https://revenue-os-crm.vercel.app/#reset). The public site previews these forms with fictional details only. See the [Firebase integration guide](FIREBASE.md) to connect your existing authentication and authorization flow.
+
+**Optional private team workspace** · [Setup and permissions](server/PRIVATE.md). Run the private service for email sign-in, account requests, admin tools, shared pipelines and employee meetings. The links above open the public demo.
 
 ## Try account management
 
 - Choose CampusOS or HMW, then a Team Lead or Executive profile. Select **Create account** on Overview, Team or Settings. **Team → Accounts** lists the accounts you can manage. Team leads can add employees within their own team. Executives can add employees and team leads across teams.
 - Select **Request access** on the homepage to submit a fictional request. Use **Open admin demo** to review requests or create any role. Only the admin can delete accounts. The sample profiles remain available.
-- Sign in with the approved demo email in the same browser on the same site. Demo accounts are shared across products. The public demo sends no email and has no server authentication. **Draft email** opens the local mail app. Use the [private service](server/PRIVATE.md) for shared accounts, real email delivery and server-enforced permissions.
+- Choose **Sign in → Open a demo account**, then enter the approved fictional email in the same browser on the same site. Demo accounts are shared across products. The public demo sends no email and has no server authentication. **Draft email** opens the local mail app. Use the [private service](server/PRIVATE.md) for shared accounts, real email delivery and server-enforced permissions.
 
 ## Demo profiles
 
@@ -76,7 +78,7 @@ Employees and team leads can choose **Log call** from Overview, Today or the lea
 
 A booked demo offers a calendar slot. In Meetings use the top date button to jump to a day. Select a free slot, New meeting or Block time. Bookings use the browser’s time zone and check for overlaps per employee. Enter an HTTPS invitation link for quick joining. Without one, Join demo opens a local note-taking room. Download a calendar file for an individual booking. Meeting notes are excluded from the file.
 
-**Google Calendar and Meet** · Keep the CRM work email and use a separate personal Gmail account for demos. In the public demo, open **Meetings → New demo**, select a verified lead, add guests and choose **Save & set up Meet → Open Google Calendar**. Check the organizer, add Meet, then save and send in Google. Paste the link back in the CRM and use **Copy invitation** to share with the TPO. Use fictional details only. Google receives event details and guest addresses when you open the draft.
+**Google Calendar and Meet** · Use a separate personal Google account for meetings while keeping your existing CRM credentials. In the public demo, open **Meetings → New demo**, select a verified lead, add guests and choose **Save & set up Meet → Open Google Calendar**. Check the organizer, add Meet, then save and send in Google. Paste the link back in the CRM and use **Copy invitation** to share with the TPO. Use fictional details only. Google receives event details and guest addresses when you open the draft.
 
 For automatic Meet links, invitations, busy blocks and updates from the private CRM, follow the [Google Calendar setup and Workspace migration guide](server/GOOGLE_CALENDAR.md). A shared OAuth web client ID enables employees to connect their own calendar. Existing events stay with their original organizer. The public demo ships in draft mode.
 
@@ -95,6 +97,7 @@ The Playwright checks use isolated browser contexts, Python Playwright and Chrom
 ```sh
 node --test tests/*.cjs
 python3 tests/accounts.py
+python3 tests/sign_in.py
 python3 tests/google_meet.py
 python3 tests/daily.py
 python3 tests/playbook.py
