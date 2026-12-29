@@ -23,16 +23,24 @@ function meetingPage() {
     ${upcoming.map(bookingCard).join('') || '<p>No upcoming bookings.</p>'}
     ${past.length ? '<details><summary>Past bookings</summary>' + past.map(bookingCard).join('') + '</details>' : ''}`
 }
+function demoInvitation(e) {
+  return {
+    ...e,
+    product,
+    demo: !e.block,
+    organization: deals.find((d) => d.id === e.deal)?.name,
+  }
+}
 function bookingCard(e) {
   const action = (name, label) => meetButton(name, label, e.id)
   const linked = !!e.googleId
   const status = e.synced === e.revision ? 'Synced' : 'Update pending'
   return `<article><small>${e.block ? 'Busy' : 'Demo'} · ${linked ? escapeHTML(e.organizer) + ' · ' + status : 'CRM booking'}</small>
-    <p class="inviteText">${escapeHTML(invitations.text(e))}</p>
+    <p class="inviteText">${escapeHTML(invitations.text(demoInvitation(e)))}</p>
     ${e.guests.length ? '<small>Guests · ' + escapeHTML(e.guests.join(', ')) + '</small>' : ''}
     <div class="row">
     ${e.url ? '<a target="_blank" rel="noopener noreferrer" href="' + escapeHTML(e.url) + '">Join Meet</a>' : ''}
-    ${e.block ? '' : action('copy', 'Copy invitation') + invitations.shareLinks(e)}
+    ${e.block ? '' : action('copy', 'Copy invitation') + invitations.shareLinks(demoInvitation(e))}
     ${linked && e.synced !== e.revision ? action('retry', 'Retry Google sync') : ''}
     ${e.block ? '' : action('edit', 'Edit')}${action('remove', linked ? 'Cancel on Google' : 'Remove from CRM')}</div></article>`
 }
@@ -158,13 +166,15 @@ document.addEventListener('click', async (event) => {
         return scheduleBooking(item)
       case 'copy':
         try {
-          await navigator.clipboard.writeText(invitations.text(item))
+          await navigator.clipboard.writeText(
+            invitations.text(demoInvitation(item)),
+          )
           notify('Invitation copied')
         } catch {
           editor(
             'Copy invitation',
             '<textarea rows="7" readonly>' +
-              escapeHTML(invitations.text(item)) +
+              escapeHTML(invitations.text(demoInvitation(item))) +
               '</textarea>',
             'Done',
             async () => {},

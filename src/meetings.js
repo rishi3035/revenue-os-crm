@@ -575,6 +575,9 @@ function addMeetingContact() {
 function inviteData(e) {
   return {
     ...e,
+    product,
+    demo: e.type === 1,
+    organization: db.list[e.lead]?.name,
     guests: e.guests || [],
     zone: e.zone || zone(),
     startAt: e.startAt || invitations.time(e.date, e.start),

@@ -102,7 +102,9 @@ def test():
         t.keyboard.press('Escape')
         t.evaluate("googleCalendar.configure('test.apps.googleusercontent.com')")
         t.wait_for_function('!!window.google')
-        hit('New meeting')
+        hit('New demo')
+        t.select_option('[name=lead]',str(lead))
+        college = t.evaluate('id=>db.list[id].name', lead)
         fill('title','Demo for campus')
         fill('start','12:00')
         fill('guests','first@example.org')
@@ -124,7 +126,10 @@ def test():
         mail = urlparse(t.get_by_role('link',name='Share by email').get_attribute('href'))
         whatsapp = urlparse(t.get_by_role('link',name='Share on WhatsApp').get_attribute('href'))
         assert mail.scheme == 'mailto' and not mail.path
-        assert parse_qs(mail.query) == {'subject':['Demo for campus'], 'body':[shared]}
+        title = 'AIVI CampusOS Demo: ' + college
+        assert shared.startswith(title + '\n\nHello,')
+        assert 'placement team' in shared and shared.endswith('Team AIVI')
+        assert parse_qs(mail.query) == {'subject':[title], 'body':[shared.split('\n\n',1)[1]]}
         assert whatsapp.hostname == 'wa.me' and parse_qs(whatsapp.query) == {'text':[shared]}
         assert t.evaluate('document.body.scrollWidth<=innerWidth && modal.scrollWidth<=modal.clientWidth+1')
         assert 'Private feedback' not in json.dumps(writes)
