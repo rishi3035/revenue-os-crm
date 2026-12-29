@@ -176,6 +176,7 @@ function switchTheme() {
   }
 }
 function login(p = -1) {
+  reportMotion.disconnect()
   stopSession()
   pendingRows = null
   callRows = []
@@ -237,7 +238,21 @@ function draw() {
     playbook,
     settings,
   ]
-  $('content').innerHTML = renderers[page]()
+  // Keep the user's expanded reports while filtering this dashboard.
+  const reports = '.detailStack > details, .detailStack .periodDetails'
+  const content = $('content')
+  const collapsed =
+    !changed && page === 0 && role === 2
+      ? Array.from(
+          content.querySelectorAll(reports),
+          (section) => !section.open,
+        )
+      : []
+  content.innerHTML = renderers[page]()
+  if (collapsed.length)
+    content.querySelectorAll(reports).forEach((section, i) => {
+      if (collapsed[i]) section.open = false
+    })
   if (page === 10 && !h) campusBook.open()
   if (page === 1) board()
   if (page === 5) directoryRows()

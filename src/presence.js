@@ -435,7 +435,7 @@ function reviewFlags() {
 function flagsButton() {
   if (!role) return ''
   const count = reviewFlags().length
-  return `<button class="reviewButton ${count ? 'attention' : ''}" onclick="reviewPanel()">${svg('flag', 15)}<span class="reviewCount">${count} to review</span></button>`
+  return `<button title="Attendance review" class="reviewButton ${count ? 'attention' : ''}" onclick="reviewPanel()">${svg('flag', 15)}<span class="reviewCount">${count} to review</span></button>`
 }
 function refreshFlags() {
   if (!role) return

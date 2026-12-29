@@ -10,7 +10,33 @@ with sync_playwright() as p:
     t.on('pageerror', lambda error: errors.append(str(error)))
     t.goto(os.environ.get('CRM_URL', 'http://localhost:4173/'))
     for product in (0, 1):
-        t.evaluate(f'login({product});enter(2);navigate(1)')
+        for role in (0, 1, 2):
+            t.evaluate(f'login({product});enter({role})')
+            for width in (721, 1021, 1200, 1280, 1366, 1440, 1536):
+                t.set_viewport_size({'width': width, 'height': 820})
+                t.evaluate('positionSlider()')
+                assert t.evaluate("""() => {
+                    const bar = document.querySelector('header.topbar')
+                    const nav = bar.querySelector('nav.pills')
+                    const tabs = nav.querySelectorAll('[data-tab]')
+                    const pill = nav.querySelector('.slider').getBoundingClientRect()
+                    const active = nav.querySelector('.active').getBoundingClientRect()
+                    return nav.offsetWidth && bar.scrollWidth <= bar.clientWidth + 1 &&
+                        nav.scrollWidth <= nav.clientWidth + 1 && tabs.length === (role ? 12 : 11) &&
+                        !!nav.querySelector('[data-tab="9"]') === !!role &&
+                        Math.abs(pill.left-active.left)<1 && Math.abs(pill.width-active.width)<1
+                }"""), (product, role, width)
+            more = t.locator('.moreTab')
+            more.click()
+            assert more.get_attribute('aria-expanded') == 'true'
+            t.locator('#moreMenu [data-tab="10"]').press('Enter')
+            assert t.evaluate("""() => page === 10 && $('moreMenu').hidden &&
+                document.activeElement === document.querySelector('.moreTab.active') &&
+                document.activeElement.getAttribute('aria-expanded') === 'false'""")
+            more.click()
+            t.keyboard.press('Escape')
+            assert t.locator('#moreMenu').is_hidden()
+        t.evaluate('navigate(1)')
         assert t.evaluate("""() => {
             const start = $('stage0'), other = $('stage1')
             const cards = el => el.querySelectorAll('.card').length

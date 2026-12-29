@@ -10,7 +10,7 @@ Choose CampusOS or HMW and a demo profile. Each workspace has ten employees, two
 
 ## Appearance and daily practice
 
-Use the sun or moon in the top bar to change mode. This preference applies to both products and the sign-in screens in this browser. The role determines the workspace background. Employees get teal hills, team leads get a violet sunset and executives get gold and charcoal mountains. The workspace and profile pickers share a separate architectural background.
+Use the sun or moon in the top bar to change mode. This preference applies to both products and the sign-in screens in this browser. Employees and team leads share the original office photo and warm palette. Executives see gold and charcoal mountains. The workspace and profile pickers share a separate architectural background.
 
 In **CampusOS → Playbook**, use **Overview** to practise a daily question and review selling points and buyer priorities. **Pitchbook** has the short pitch, acting scripts and a comparison table. **Q&A** supports bilingual search, category filters and copying a response. Switch the material between English and Hinglish. **Plans & scripts** retains the CRM examples. HMW keeps its own playbook.
 
@@ -36,7 +36,7 @@ The build includes the reader only. Keep actual guide files and responses outsid
 
 ![CampusOS demo profiles](Profiles.png)
 
-Use the sidebar for Today, Pipeline, Demos, Deals, Meetings, Playbook and Attendance. On a phone use the menu at the top. Add college in CampusOS or Add lead in HMW creates a record. Select a name to see next steps, contact details and a timeline. Use **Edit details** to change the record.
+The top bar opens Overview, Pipeline, Colleges or Leads, Today, Call log, Meetings and Attendance. Open **More** for Team (managers only), Demos, Deals, Playbook and Settings. On a phone use the menu at the top. Add college in CampusOS or Add lead in HMW creates a record. Select a name to see next steps, contact details and a timeline. Use **Edit details** to change the record.
 
 Employees open Today with their callback queue. Team leads open Overview with their department selected and can switch to all departments. Executives open Overview with the previous full month in Monthly target. All three roles can move leads from Pipeline using drag and drop or Move. A move opens a form for review before saving.
 
@@ -45,6 +45,14 @@ Colleges in CampusOS and Companies in HMW are directories. A stage describes whe
 **CampusOS** uses Not interested → Start → Follow-up call → Email sent → Confirm demo time → Demo scheduled → MOU sent → MOU signed → Warm lead → Pilot → Paid → Closed. Drag left from Start to park a college. Paid and Closed count as won, with the booking date preserved when moving between them. Legacy Pilot live bookings keep their original dates in Closed. The new Pilot stage is still open.
 
 **HMW** places Not interested to the left of Start and keeps its scan, score, follow-up, trial, proposal and Closed won stages.
+
+## Visits and annual pricing
+
+In **Today → Field & client visits → Log visit**, employees can plan or complete a field or client visit for today. Choose an assigned account or type a prospect name. Enter the time, location and optional notes. The visit appears in Today, History and the linked account timeline. Managers can review visits in their selected scope. Location and channel filters include visits linked to matching accounts.
+
+For CampusOS, enter **Students to onboard** and **Fee per student per year** when booking a demo by call or calendar, or advancing a college to Demo scheduled or a later stage. One annual quote per college follows the deal through the pipeline. The preview multiplies the student count by the fee in INR. **Overview** shows open student quotes, students to onboard and booked students in the selected period. Select a figure for the colleges and rates. Paid and Closed count once. Existing deals without student pricing keep their plan estimates. HMW continues to use plan prices.
+
+Visits, quotes and sales records in the public demo stay in the same browser and workspace. Switching demo profiles there allows managers to see the results. The shared attendance server does not sync sales records between devices.
 
 ## Call log and calendar
 
@@ -56,9 +64,9 @@ A booked demo offers a calendar slot. In Meetings use the top date button to jum
 
 ## Read the dashboard
 
-The executive overview keeps bookings, monthly target and open issues visible. Expand detailed employee reports, pipeline and calls below the chart. Employees and leads see callbacks and an Open Today shortcut above revenue. The date filter controls the revenue chart, period totals, employee comparison and recent calls. Today and Yesterday compare two individual days. Longer ranges cover 7 days, 30 days, 13 weeks, 6 months or 12 months. Month-based ranges include the current partial month. The prior series shows the preceding period. Hover or use the arrow keys to inspect the chart. Select a point, plan or revenue figure for the underlying deals.
+The executive overview keeps bookings, monthly target and open issues visible. Employee results, pipeline and recent calls open in full below the chart. Select a heading to collapse or reopen it. Employees and leads see callbacks and an Open Today shortcut above revenue. The date filter controls the revenue chart, period totals, employee comparison and recent calls. Today and Yesterday compare two individual days. Longer ranges cover 7 days, 30 days, 13 weeks, 6 months or 12 months. Month-based ranges include the current partial month. The prior series shows the preceding period. Hover or use the arrow keys to inspect the chart. Select a point, plan or revenue figure for the underlying deals.
 
-Monthly target has a separate month selector for the target and monthly reports. Revenue is the plan value of won deals grouped by booking date and current owner. Reopening a deal or editing a plan can change historical results. Location and partner filters narrow leads, bookings and related calls. Calendar and sales targets follow the selected staff. Attendance and payroll use their own filters. Settings lets managers change sample targets. Reset demo replaces local data including attendance and payslip drafts for the selected product.
+Monthly target has a separate month selector for the target and monthly reports. Revenue uses won deal values grouped by booking date and current owner. Reopening a deal or changing its pricing can change historical results. Location and partner filters narrow leads, bookings and related calls. Calendar and sales targets follow the selected staff. Attendance and payroll use their own filters. Settings lets managers change sample targets. Reset demo replaces local data including attendance and payslip drafts for the selected product.
 
 ## Rebuild and test
 
@@ -77,7 +85,9 @@ python3 tests/roster.py
 python3 tests/dashboard.py
 python3 tests/meetings.py
 python3 tests/reports.py
+python3 tests/navigation.py
+python3 tests/fieldwork.py
 python3 tests/viewport.py
 ```
 
-Both modes respect reduced motion preferences. The workspace uses the supplied E3, L3 and X3 artwork. The login scene was generated separately. Outfit and Lucide licenses are embedded.
+The active tab slides between features. Cards appear in sequence, totals count up and charts draw on entry. Both modes respect reduced motion preferences. Executive reports open at full height. Select a report heading to collapse or reopen it. The login scene was generated separately. Outfit and Lucide licenses are embedded.

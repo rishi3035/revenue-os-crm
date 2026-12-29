@@ -1,0 +1,108 @@
+"""Verify visit scope, demo pricing and booked value using only fictional data."""
+import os
+from playwright.sync_api import sync_playwright
+
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path=os.environ.get('CHROMIUM','/usr/bin/chromium'),
+                          args=['--no-sandbox','--disable-gpu'])
+    t = b.new_page(viewport={'width': 390,'height':844},reduced_motion='reduce')
+    t.set_default_timeout(5500)
+    errors = []
+    t.on('pageerror', lambda e: errors.append(str(e)))
+    t.goto(os.environ.get('CRM_URL','http://127.0.0.1:4173/'))
+
+    def click(name):
+        t.get_by_role('button', name=name, exact=True).first.click()
+
+    def fill(name, value):
+        t.fill(f'#editor [name="{name}"]',value)
+
+    def select(name, value):
+        t.select_option(f'#editor [name="{name}"]',str(value))
+
+    def check(js):
+        assert t.evaluate(js), (js, errors, t.locator('#modal').inner_text()[-240:] if t.locator('#modal').is_visible() else '')
+
+    def fits():
+        check("document.documentElement.scrollWidth<=innerWidth && (!modal.open || modal.scrollWidth<=modal.clientWidth+1)")
+
+    t.evaluate('login(0);enter(0)')
+    lead = t.evaluate("db.list.find(l=>l.owner===0 && l.stage===1).id")
+    click('Log visit')
+    fits()
+    select('kind',0)
+    select('lead',lead)
+    fill('location','Main campus')
+    fill('note','Discuss onboarding')
+    click('Save visit')
+    check("!modal.open && visitsOn().length===1 && !db.visits[0].done")
+    click('Edit visit')
+    select('status',1)
+    fill('time','00:00')
+    click('Update visit')
+    check("!modal.open && visitsOn().length===1 && db.visits[0].done")
+    click('Log visit')
+    fill('client','Sample <b>client</b>')
+    fill('location','Chennai')
+    click('Save visit')
+    check("visitsOn().length===2 && !document.querySelector('.visitPanel b b')")
+    click('History')
+    fits()
+    t.keyboard.press('Escape')
+    t.evaluate(f'callForm({lead})')
+    click('Demo booked')
+    fits()
+    click('Save call')
+    check("modal.open && !editor.checkValidity()")
+    fill('students','2.5')
+    fill('annualRate','0')
+    check('!editor.checkValidity()')
+    fill('students','320')
+    fill('annualRate','625.25')
+    check("editor.checkValidity() && $('annualValue').textContent===money(200080)")
+    click('Save call')
+    check(f"db.list[{lead}].stage===3 && dealValue(db.list[{lead}])===200080")
+    t.evaluate('modal.close();navigate(0)')
+    fits()
+    check("document.querySelector('.fieldSummary').innerText.includes(money(200080))")
+    t.locator('.fieldSummary button').nth(2).click()
+    check("modal.innerText.includes(money(625.25))")
+    fits()
+    t.keyboard.press('Escape')
+    t.reload()
+    for role, person, count in [(0,1,0),(1,0,2),(1,1,0),(2,0,2)]:
+        t.evaluate(f'login(0);enter({role},{person});navigate(0)')
+        check(f"visitsOn().length==={count} && sum(projections(snapshot()))==={200080 if count else 0}")
+        fits()
+    t.evaluate('login(0);enter(0);navigate(0)')
+    baseline=t.evaluate('trend.current')
+    t.evaluate(f'detail({lead},11)')
+    check("editor.elements.students.value==='320'")
+    fill('annualRate','700.01')
+    click('Save changes')
+    check(f"trend.current==={baseline}+224003.2 && projections(snapshot()).length===0")
+    t.evaluate(f'detail({lead},6)')
+    click('Save changes')
+    check("studentTotal(trend.accounts.filter(priced))===320 && sum(trend.accounts)===trend.current")
+    print('Visits, scope, storage, pricing, totals and Paid → Closed verified.')
+    t.set_viewport_size({'width':1280,'height':800})
+    t.evaluate('login(0);enter(0);navigate(3)')
+    other = t.evaluate("db.list.find(l=>l.owner===0 && l.stage===2).id")
+    t.evaluate(f"eventForm(1,-1,{other},shift(today(),85),'10:00')")
+    check("!editor.checkValidity()")
+    fill('students','880')
+    fill('annualRate','300')
+    select('lead',lead)
+    check("$('quote').disabled")
+    select('lead',other)
+    check("editor.elements.students.value==='880'")
+    click('Save booking')
+    check(f"!modal.open && db.list[{other}].stage===3 && dealValue(db.list[{other}])===264000")
+    t.evaluate("login(1);enter(0);callForm(0)")
+    click('Walkthrough booked')
+    check("!$('quote') && visitsOn().length===0")
+    click('Save call')
+    check('db.list[0].stage===3 && !db.list[0].students')
+    assert not errors,errors
+    print('Calendar booking, lead switching and HMW isolation verified.')
+    b.close()

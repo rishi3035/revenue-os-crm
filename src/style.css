@@ -764,10 +764,6 @@ summary {
 details p {
   padding-top: 10px;
 }
-details[open] {
-  max-height: 240px;
-  overflow: auto;
-}
 .toolbar {
   padding: 13px 16px;
 }

@@ -85,13 +85,13 @@ function editLead(id, destination) {
             (h
               ? ['Builder', 'Agency', 'Enterprise']
               : ['Starter', 'Growth', 'Pro', 'University'])[i] +
-            ' · ' +
+            (h ? ' · ' : ' · estimate ') +
             money(v),
         ),
         l.plan,
       )
-    }${fresh ? '' : '<label>Pipeline stage' + stageMenu('stage', destination ?? l.stage) + '</label>'}${role > 0 && !fresh ? pick('owner', 'Assign employee', people, l.owner, 'Open pool') : ''}</div><h3>Decision maker</h3><div class="grid">${field('contact', 'Name', l.contact) + field('title', 'Role', l.title) + field('phone', 'Phone', l.phone, 'tel') + field('email', 'Email', l.email, 'email')}</div>${field('link', 'LinkedIn profile', l.link, 'url')}<label class="row"><input type="checkbox" name="verified" ${l.verified ? 'checked' : ''}>Verified phone or LinkedIn profile</label><p>Verify the contact to advance. You can mark a lead Not interested at any time. ${role === 0 && l.owner < 0 && !fresh ? 'Verifying claims this lead for you.' : ''}</p>${fresh ? '' : field('due', 'Callback or re-contact time', l.due, 'datetime-local')}`,
-    (d) => {
+    }${fresh ? '' : '<label>Pipeline stage' + stageMenu('stage', destination ?? l.stage) + '</label>'}${role > 0 && !fresh ? pick('owner', 'Assign employee', people, l.owner, 'Open pool') : ''}</div>${fresh ? '' : quoteFields()}<h3>Decision maker</h3><div class="grid">${field('contact', 'Name', l.contact) + field('title', 'Role', l.title) + field('phone', 'Phone', l.phone, 'tel') + field('email', 'Email', l.email, 'email')}</div>${field('link', 'LinkedIn profile', l.link, 'url')}<label class="row"><input type="checkbox" name="verified" ${l.verified ? 'checked' : ''}>Verified phone or LinkedIn profile</label><p>Verify the contact to advance. You can mark a lead Not interested at any time. ${role === 0 && l.owner < 0 && !fresh ? 'Verifying claims this lead for you.' : ''}</p>${fresh ? '' : field('due', 'Callback or re-contact time', l.due, 'datetime-local')}`,
+    ({ students, annualRate, ...d }) => {
       let next = {
           ...l,
           ...d,
@@ -116,7 +116,11 @@ function editLead(id, destination) {
         return error('Verify a decision maker before advancing.')
       if (s && s !== 7 && role && next.owner < 0)
         return error('Assign an employee first.')
-      if (!fresh) move(next, s)
+      if (!fresh) {
+        showQuote(l, quoteStage(s))
+        if (!applyQuote(next)) return
+        move(next, s)
+      }
       next.lastTouch = now()
       if (fresh) {
         next.added = today()
@@ -138,4 +142,11 @@ function editLead(id, destination) {
     },
     fresh ? 'Add to open pool' : 'Save changes',
   )
+  if (!fresh && !h) {
+    const form = $('editor')
+    const sync = () => showQuote(l, quoteStage(+form.elements.stage.value))
+    form.oninput = sync
+    form.elements.stage.onchange = sync
+    sync()
+  }
 }

@@ -39,44 +39,229 @@ document.addEventListener('keydown', (e) => {
     opener?.focus({ preventScroll: true })
   }
 })
-const reduced = () => matchMedia('(prefers-reduced-motion:reduce)').matches
-// Only the page surface and the navigation marker move. Retarget the
-// marker from its current position if another click interrupts the slide.
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)')
+const reduced = () => motionPreference.matches
+motionPreference.addEventListener('change', () => {
+  if (reduced()) {
+    for (const animation of document.getAnimations()) animation.finish()
+  }
+})
+// Both edges move with the click. The front edge arrives first, then the
+// trailing edge catches up. Reuse the current bounds if a click interrupts.
 function positionSlider(slide = false) {
-  const bar = document.querySelector('.pills'),
-    pill = bar?.querySelector('.slider'),
-    el = bar?.querySelector('.active')
-  if (!el || !bar.offsetWidth) return
-  const from = slide
-    ? pill.getBoundingClientRect().top - el.getBoundingClientRect().top
-    : 0
-  const top = el.offsetTop,
-    height = el.offsetHeight
+  const bar = document.querySelector('.pills')
+  const pill = bar?.querySelector('.slider')
+  const active = bar?.querySelector('.tab.active')
+  if (!active || !bar.offsetWidth) return
+  const from = slide && !reduced() ? pill.getBoundingClientRect() : null
+  const bounds = bar.getBoundingClientRect()
+  const to = active.getBoundingClientRect()
   for (const animation of pill.getAnimations()) animation.cancel()
-  pill.style.top = top + 'px'
-  pill.style.height = height + 'px'
-  if (!reduced() && Math.abs(from) >= 1)
-    pill.animate(
-      [
-        { transform: 'translateY(' + from + 'px)' },
-        { transform: 'translateY(0)' },
-      ],
-      { duration: 180, easing: 'cubic-bezier(.2,.75,.2,1)' },
-    )
-}
-function revealPage(content, changed) {
-  for (const animation of content.getAnimations()) animation.cancel()
-  if (!changed || reduced()) return
-  content.animate(
+  pill.style.left = to.left - bounds.left - bar.clientLeft + 'px'
+  pill.style.width = to.width + 'px'
+  if (!from?.width || !to.width || Math.abs(from.left - to.left) < 1) return
+
+  const dx = from.left - to.left
+  const frame = (x, w) => ({
+    transform: `translateX(${x}px) scaleX(${w / to.width})`,
+  })
+  const stretch = Math.min(46, Math.abs(dx) * 0.34)
+  pill.animate(
     [
-      { opacity: 0.76, transform: 'translateY(5px)' },
-      { opacity: 1, transform: 'translateY(0)' },
+      frame(dx, from.width),
+      {
+        ...frame(dx * 0.28 - (dx < 0 ? stretch : 0), to.width + stretch),
+        offset: 0.46,
+      },
+      frame(0, to.width),
     ],
-    { duration: 160, easing: 'ease-out' },
+    { duration: 420, easing: 'cubic-bezier(.22,.72,.16,1)' },
   )
 }
+
+// Keep the final values in the document for accessibility, copy and print.
+// One frame loop paints the temporary digits without resizing the cards.
+const decimalFormats = {}
+let counterFrame
+function countValues(content, values) {
+  const counters = []
+  for (const el of values) {
+    const parts = el.textContent
+      .trim()
+      .match(/^(₹?)([\d,]+(?:\.\d+)?)(%|Cr|L)?$/)
+    if (!parts) continue
+    const [, prefix, amount, suffix = ''] = parts
+    const value = Number(amount.replaceAll(',', ''))
+    if (!value) continue
+    const digits = amount.split('.')[1]?.length || 0
+    const format = digits
+      ? (decimalFormats[digits] ??= new Intl.NumberFormat('en-IN', {
+          minimumFractionDigits: digits,
+          maximumFractionDigits: digits,
+        }))
+      : amount.includes(',')
+        ? currencyFormat
+        : null
+    counters.push((progress) => {
+      if (progress >= 1) {
+        delete el.dataset.reading
+        return
+      }
+      const n = value * progress
+      const text = prefix + (format ? format.format(n) : Math.round(n)) + suffix
+      if (text !== el.dataset.reading) el.dataset.reading = text
+    })
+    if (counters.length === 10) break
+  }
+  if (!counters.length) return
+  const start = performance.now()
+  const tick = (time) => {
+    if (!content.isConnected) return
+    const t = reduced() ? 1 : Math.min(1, Math.max(0, (time - start) / 640))
+    for (const update of counters) update(1 - (1 - t) ** 3)
+    if (t < 1) counterFrame = requestAnimationFrame(tick)
+  }
+  tick(start)
+}
+
+function rise(el, delay = 0) {
+  if (!el || reduced()) return
+  el.animate(
+    [
+      { opacity: 0, transform: 'translateY(16px)' },
+      { opacity: 1, transform: 'translateY(0)' },
+    ],
+    {
+      duration: 365,
+      delay,
+      easing: 'cubic-bezier(.18,.78,.24,1)',
+      fill: 'backwards',
+    },
+  )
+}
+function growBars(bars, axis, delay = 0) {
+  bars.forEach((el, i) => {
+    el.animate(
+      [{ transform: `scale${axis}(0)` }, { transform: `scale${axis}(1)` }],
+      {
+        duration: 570,
+        delay: delay + i * 17,
+        easing: 'cubic-bezier(.2,.72,.22,1)',
+        fill: 'backwards',
+      },
+    )
+  })
+}
+// The lower reporting charts may be several screens below the overview.
+// Start them just once as they enter the viewport, including when reopened.
+const reportMotion = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) {
+    if (!isIntersecting || !target.isConnected) continue
+    reportMotion.unobserve(target)
+    if (reduced()) continue
+    growBars(target.querySelectorAll('.track i'), 'X')
+    growBars(target.querySelectorAll('.bar'), 'Y')
+  }
+})
+function revealPage(content, changed) {
+  reportMotion.disconnect()
+  cancelAnimationFrame(counterFrame)
+  // Switching views (e.g. Board / List) should move the new content, while
+  // typing in a search box or refreshing attendance should never restart it.
+  const view = [
+    trendRange,
+    month,
+    viewDay,
+    planFilter,
+    ...Array.from(
+      content.querySelectorAll('.segments .on'),
+      (el) => el.textContent,
+    ),
+  ].join('|')
+  const switched = view !== content.dataset.view
+  content.dataset.view = view
+  if ((!changed && !switched) || reduced()) return
+  // Read the new layout in one pass before starting the animations.
+  // On page changes navigate() will reset the document scroll position.
+  const origin = changed ? scrollY : 0
+  const visibleGroup = (selector, limit) => {
+    const nodes = []
+    for (const el of content.querySelectorAll(selector)) {
+      const rect = el.getBoundingClientRect()
+      if (
+        rect.width &&
+        rect.left < innerWidth &&
+        rect.right > 0 &&
+        rect.top + origin < innerHeight + 40 &&
+        rect.bottom + origin >= 0
+      )
+        nodes.push(el)
+      if (nodes.length === limit) break
+    }
+    return nodes
+  }
+  // Animate a small leading group, never every row of a long table.
+  const targets = visibleGroup(
+    [
+      ':scope > .box:not(:has(.leaders))',
+      ':scope > .metrics > *',
+      ':scope > .upnext',
+      '.heroPanels > *',
+      '.lane',
+      '#steps:not(:empty)',
+      '.accountMetric',
+      '.accountCard',
+      '.leaderRow',
+      '.queue > *',
+      '#logResults > .box',
+      '#board > .box',
+      '#directory > .box',
+      '#dailyRoster > .box',
+      '.bookBar',
+      '#bookContent > .box',
+    ].join(','),
+    18,
+  )
+  const values = visibleGroup('.countUp, :scope > .metrics .num', 10)
+  const bars = visibleGroup(
+    '.leaderRow .track i, .summaryStage .track i, .booked .strip',
+    10,
+  )
+  const pace = visibleGroup('.paceGraph button span', 16)
+  if (page === 0) {
+    for (const el of content.querySelectorAll(
+      '.box:has(.stageRow, .chart.plan, .health)',
+    ))
+      reportMotion.observe(el)
+  }
+  if (changed) {
+    const title = content.querySelector('h1')
+    title?.animate(
+      [
+        { clipPath: 'inset(0 0 100%)', transform: 'translateY(8px)' },
+        { clipPath: 'inset(0)', transform: 'none' },
+      ],
+      { duration: 370, easing: 'cubic-bezier(.2,.75,.2,1)' },
+    )
+  }
+  targets.forEach((el, i) =>
+    rise(el, Math.min(270, i * (page === 1 ? 60 : 31))),
+  )
+  countValues(content, values)
+  growBars(bars, 'X', 70)
+  growBars(pace, 'Y', 90)
+  content
+    .querySelector('.curve')
+    ?.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0)' }], {
+      duration: 730,
+      delay: 85,
+      easing: 'cubic-bezier(.25,.65,.24,1)',
+      fill: 'backwards',
+    })
+}
 window.addEventListener('resize', () => {
-  if (!document.querySelector('.mobile.menuBox')?.offsetWidth) closeMenus()
+  const open = document.querySelector('.popover:not([hidden])')
+  if (open && !open.previousElementSibling.offsetWidth) closeMenus()
   positionSlider()
 })
 document.fonts.ready.then(() => positionSlider())
@@ -193,7 +378,7 @@ function pipeline() {
 function pipelineCard(l, i) {
   return `<div class="card" draggable="true" ondragstart="event.dataTransfer.setData('text/aivi','${l.id}')">
  <div class="row"><button class="plain grow" onclick="detail(${l.id})"><small>${esc(l.area) || 'New lead'} · ${planLabels()[l.plan]}</small><b>${esc(l.name)}</b></button>${icon('pencil', 'Edit details', 'editLead(' + l.id + ')')}</div>
- <div class="row dealValue">${money(plans[l.plan])}<label class="stagePick">Move ${svg('chevron-down', 12)}${stageMenu('Move stage', l.stage, 'let n=+this.value;this.value=' + i + ';detail(' + l.id + ',n)')}</label></div>
+ <div class="row dealValue">${money(dealValue(l))}<label class="stagePick">Move ${svg('chevron-down', 12)}${stageMenu('Move stage', l.stage, 'let n=+this.value;this.value=' + i + ';detail(' + l.id + ',n)')}</label></div>
  ${callPreview(l)}
  <div class="row ownerLine"><span class="avatar" title="${repName(l.owner)}">${l.owner < 0 ? '—' : initials(people[l.owner])}</span><small class="${late(l) ? 'danger' : ''}">${l.due ? niceDate(l.due) : l.won ? 'Won ' + niceDate(l.won) : repName(l.owner)}</small><div class="push">${role === 2 ? '' : icon('phone', 'Log call', 'callForm(' + l.id + ')') + icon('calendar-plus', 'Schedule', 'eventForm(0,-1,' + l.id + ')')}</div></div>
  </div>`
@@ -265,7 +450,7 @@ function directory() {
   const cards = planNames()
     .map((p, i) => {
       const a = ls.filter((l) => l.plan === i)
-      return `<button class="box accountMetric ${planFilter === i ? 'chosen' : ''}" onclick="planFilter=planFilter===${i}?-1:${i};draw()"><span style="background:${colors[i]}">${svg(['layers', 'chart-no-axes-combined', 'building', 'globe'][i], 18)}</span><div><p>${planLabels()[i]}</p><b class="countUp">${short(sum(a))}</b><small>${a.length} ${directoryName().toLowerCase()} · plan value</small></div></button>`
+      return `<button class="box accountMetric ${planFilter === i ? 'chosen' : ''}" onclick="planFilter=planFilter===${i}?-1:${i};draw()"><span style="background:${colors[i]}">${svg(['layers', 'chart-no-axes-combined', 'building', 'globe'][i], 18)}</span><div><p>${planLabels()[i]}</p><b class="countUp">${short(sum(a))}</b><small>${a.length} ${directoryName().toLowerCase()} · deal value</small></div></button>`
     })
     .join('')
   return (
@@ -286,9 +471,9 @@ function sortAccounts() {
   const compare = [
     (a, b) =>
       Number(active(b)) - Number(active(a)) ||
-      plans[b.plan] - plans[a.plan] ||
+      dealValue(b) - dealValue(a) ||
       Number(!!b.contact) - Number(!!a.contact),
-    (a, b) => plans[b.plan] - plans[a.plan],
+    (a, b) => dealValue(b) - dealValue(a),
     (a, b) =>
       (b.lastTouch || b.added || '').localeCompare(
         a.lastTouch || a.added || '',
@@ -313,12 +498,12 @@ function directoryRows(limit = 30) {
       const spark = values
         ? curve(values.map((v, i) => [i * 9, 28 - (v * 25) / max]))
         : ''
-      const amount = plans[l.plan]
+      const amount = dealValue(l)
       return `<div class="box accountCard"><div class="row">
   <span class="avatar" style="background:${['#f3dec5', '#dbdccc', '#d7e5f4', '#d3e9df', '#f8d8c9'][l.id % 5]}">${esc(initials(l.name))}</span>
   <button class="plain grow" onclick="detail(${l.id})">${esc(l.name)}<small>${esc(l.area) || 'No location'} · ${planLabels()[l.plan]}</small></button>
   ${role && !isWonStage(l.stage) ? `<input type="checkbox" aria-label="Select ${esc(l.name)}" value="${l.id}">` : ''}</div>
-  <div class="row planPrice"><div><small>Plan value</small><b>${money(amount)}</b></div>${spark ? `<svg class="spark push" role="img" aria-label="Weekly calls over 12 weeks" viewBox="0 0 100 32"><title>Weekly calls · ${values.join(', ')}</title><path d="${spark}L99 31H0Z" fill="currentColor" opacity=".11"/><path class="trace" d="${spark}" pathLength="1" stroke="currentColor" stroke-width="1.35" fill="none"/></svg>` : '<small class="push">No recent calls</small>'}</div>
+  <div class="row planPrice"><div><small>${h ? 'Plan value' : priced(l) ? 'Annual value' : 'Plan estimate'}</small><b>${money(amount)}</b></div>${spark ? `<svg class="spark push" role="img" aria-label="Weekly calls over 12 weeks" viewBox="0 0 100 32"><title>Weekly calls · ${values.join(', ')}</title><path d="${spark}L99 31H0Z" fill="currentColor" opacity=".11"/><path class="trace" d="${spark}" pathLength="1" stroke="currentColor" stroke-width="1.35" fill="none"/></svg>` : '<small class="push">No recent calls</small>'}</div>
   ${callPreview(l)}<div class="row">${badge(l.stage)}<button class="plain push" title="${repName(l.owner)}" onclick="detail(${l.id})">${l.owner >= 0 ? people[l.owner].split(' ')[0] : 'Pool'}</button></div></div>`
     })
     .join('')

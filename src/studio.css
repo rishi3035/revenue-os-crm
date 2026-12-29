@@ -710,6 +710,8 @@ kbd {
 }
 #cursor {
   position: absolute;
+  left: 0;
+  transition: transform 110ms ease-out;
   top: 0;
   bottom: 0;
   width: 1px;
@@ -718,6 +720,7 @@ kbd {
 }
 #cursor i {
   position: absolute;
+  transition: top 110ms ease-out;
   display: block;
   transform: translate(-50%, -50%);
   height: 12px;
@@ -1371,10 +1374,6 @@ tr:nth-child(3n) .avatar,
   bottom: 50%;
   width: 1px;
   border-left: 1px dashed var(--text);
-}
-.leaderRow .track i {
-  animation-duration: 1.05s;
-  animation-delay: 0.15s;
 }
 
 @media (max-width: 1250px) {

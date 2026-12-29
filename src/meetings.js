@@ -319,9 +319,9 @@ function eventForm(
    .join('')}</select></label>
  ${field('url', 'Meeting link (optional)', e.url, 'url', 'placeholder="https://meet.google.com/…"')}
  <small>Use an HTTPS invitation link to join in a new tab. Leave it blank for a practice room.</small></div>
- <label>Agenda or notes<textarea rows="2" name="notes">${esc(e.notes)}</textarea></label><small>Saved only to this workspace in your browser. No invitations are sent.</small>
+ ${quoteFields()}<label>Agenda or notes<textarea rows="2" name="notes">${esc(e.notes)}</textarea></label><small>Saved only to this workspace in your browser. No invitations are sent.</small>
  `,
-    (d) => {
+    ({ students, annualRate, ...d }) => {
       let value = {
         ...d,
         title: d.title.trim(),
@@ -361,6 +361,8 @@ function eventForm(
       let l = db.list[value.lead]
       if (value.type === 1 && l && beforeDemo(l.stage) && !l.verified)
         return error('Verify the lead’s contact before moving it to a demo.')
+      if (value.type === 1 && l && !isWonStage(l.stage) && !applyQuote(l))
+        return
       if (value.type === 1 && l && beforeDemo(l.stage)) move(l, 3)
       if (l && value.type === 1) l.lastTouch = now()
       if (old) Object.assign(old, value)
@@ -387,6 +389,8 @@ function eventForm(
   function check() {
     let d = Object.fromEntries(new FormData(form)),
       r = +(d.rep ?? profileId)
+    const linked = db.list[+d.lead]
+    showQuote(linked, d.type === '1' && linked && !isWonStage(linked.stage))
     $('meetingOnly').hidden = d.type === '2'
     f.url.disabled = d.type === '2'
     form.querySelector('button.primary').textContent = old
@@ -436,6 +440,7 @@ function eventForm(
     }
     check()
   }
+  f.type.onchange = check
   form.oninput = check
   check()
 }

@@ -1,4 +1,4 @@
-/* The login scene is shared. Only the signed-in role selects terrain. */
+/* The login scene is separate from the two workspace themes. */
 @media screen {
   body {
     --scene: url(backgrounds/login.webp);
@@ -13,19 +13,12 @@
     --sky-wash: 26%;
     font-size: 15px;
   }
-  body[data-terrain='employee'] {
-    --scene: url(backgrounds/employee.webp);
-    --glow: #7ae3d5;
-    --accent: #006a66;
-    --base: #15282d;
-    --shade: #071b20;
-  }
-  body[data-terrain='lead'] {
-    --scene: url(backgrounds/lead.webp);
-    --glow: #c6b4ff;
-    --accent: #6039a6;
-    --base: #22213b;
-    --shade: #101026;
+  body:is([data-terrain='employee'], [data-terrain='lead']) {
+    --scene: url(studio.jpg);
+    --glow: #ffb48f;
+    --accent: #9b3e1b;
+    --base: #2a2720;
+    --shade: #241e15;
   }
   body[data-terrain='executive'] {
     --scene: url(backgrounds/executive.webp);
@@ -40,7 +33,6 @@
     --wash: var(--shade);
     --bg: var(--shade);
     --solid: var(--base);
-    --sidebar: color-mix(in srgb, var(--shade) 88%, transparent);
     --glass: color-mix(in srgb, var(--base) 88%, transparent);
     --elevated: color-mix(in srgb, var(--base) 93%, white);
     --stroke: #f2f5ff30;
@@ -65,7 +57,6 @@
     --a: var(--accent);
     --line: var(--accent);
     --solid: #fff;
-    --sidebar: #f7faffed;
     --glass: #fffffff0;
     --elevated: #f0f4f9;
     --stroke: #1d355331;
@@ -97,14 +88,14 @@
       color-mix(in srgb, var(--wash) 76%, transparent)
     );
   }
-  body.work::before {
+  body[data-terrain='executive']::before {
     /* Keep the ridgeline in the space above the first row of cards. */
     background-size: cover;
     background-position: 62% 56%;
     height: clamp(420px, 54vh, 640px);
     mask-image: linear-gradient(black 65%, transparent);
   }
-  body.work::after {
+  body[data-terrain='executive']::after {
     background:
       linear-gradient(
         to right,
@@ -117,17 +108,63 @@
         var(--bg) 610px
       );
   }
+  /* One fixed photo fills the viewport, including long lists. Keep the
+     soft focus on the scene so individual panels never need to blur it. */
+  body.work:not([data-terrain='executive'])::before {
+    inset: -10px;
+    background-position: center 52%;
+    transform: scaleX(-1);
+    filter: blur(5px) saturate(0.64) sepia(0.27);
+  }
+  body.work.dark:not([data-terrain='executive']) {
+    --ink: #fffaf0;
+    --text: #ded8cc;
+    --glass: rgba(24, 22, 16, 0.78);
+    --strong: #f9f6ed;
+    --onStrong: #28241e;
+    --elevated: #383228;
+    --stroke: #f8e9dc29;
+    --rim: #fff4d91e;
+    --rail: #f5ecdb18;
+    --line: #ffab80;
+    --gradient: linear-gradient(120deg, #ffbc8c, #f69f75);
+  }
+  body.work.dark:not([data-terrain='executive'])::after {
+    background:
+      linear-gradient(
+        180deg,
+        #1b150bdf,
+        #2a210eac 28%,
+        #21180884 65%,
+        #171004b5
+      ),
+      #31271242;
+  }
+  body.work.light:not([data-terrain='executive']) {
+    --ink: #292419;
+    --text: #574f42;
+    --glass: #fffdf4e0;
+    --solid: #fffaf2;
+    --elevated: #f9f5ed;
+    --stroke: #4b301526;
+    --rim: #ffffff89;
+    --rail: #61482415;
+    --strong: #352c20;
+    --onStrong: #fff;
+  }
+  body.work.light:not([data-terrain='executive'])::after {
+    background: #ece6dacc;
+  }
   /* Use the tinted surfaces without blurring the page again for each card. */
   .work .box,
   .work .upnext,
   .work .calendar {
     backdrop-filter: none;
   }
-  .navBadge:empty,
   .notify b:empty {
     display: none;
   }
-  .mobileMenu {
+  .popover {
     max-height: min(80vh, calc(100dvh - 80px));
     overscroll-behavior: contain;
   }
@@ -184,7 +221,7 @@
   }
 }
 @media screen and (max-width: 850px) {
-  body.work::after {
+  body[data-terrain='executive']::after {
     background: linear-gradient(
       110deg,
       color-mix(in srgb, var(--wash) 85%, transparent),
@@ -201,15 +238,5 @@
   }
   .access .themeButton {
     margin-left: auto;
-  }
-  .workArea .topbar .tools {
-    gap: 4px;
-  }
-  .workArea .topbar .tools .newBtn {
-    font-size: 0;
-    gap: 0;
-  }
-  .workArea .topbar .tools .newBtn svg {
-    display: block;
   }
 }

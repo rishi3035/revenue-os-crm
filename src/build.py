@@ -4,7 +4,7 @@ from json import loads,dumps
 import os,re
 os.chdir(Path(__file__).parent)
 icons=loads(Path('icons.json').read_text())
-code='\n'.join(Path(f+'.js').read_text() for f in ['model','ui','leads','sales','campus-feed','playbook','meetings','insights','studio','calls','clock','attendance','presence','overview'])
+code='\n'.join(Path(f+'.js').read_text() for f in ['model','ui','leads','fieldwork','sales','campus-feed','playbook','meetings','insights','studio','calls','clock','attendance','presence','overview'])
 names=set(re.findall(r"""['"]([a-z0-9-]+)['"]""",code))&icons.keys()
 names.update('calendar-days chart-no-axes-combined panels-top-left video list-checks plus arrow-up-right chevron-right chevron-left users clock-3 calendar-clock arrow-right search layout-dashboard columns-3 list-filter phone-call layers calendar-plus circle-check activity monitor-up clock lock x menu check download chart-pie settings-2 circle-dot chevrons-up-down user-round arrow-up arrow-down trending-up presentation target building globe shield-check bell calendar-range user-round-check phone file-text wallet flag chart-column users-round coffee notebook-pen'.split())
 def svg(nodes):
@@ -12,7 +12,9 @@ def svg(nodes):
 packed={k:svg(icons[k]) for k in sorted(names) if k in icons}
 print('missing',names-set(packed))
 style='\n'.join(Path(f+'.css').read_text() for f in ['style','studio','work','clarity','themes','playbook'])
-# Keep both standalone entry points usable offline, including the four backgrounds.
+# Embed the original shared studio once for both staff roles.
+studio = b64encode(Path('studio.jpg').read_bytes()).decode()
+style = style.replace('url(studio.jpg)', 'url(data:image/jpeg;base64,' + studio + ')')
 for image in Path('backgrounds').glob('*.webp'):
     style=style.replace(image.as_posix(), 'data:image/webp;base64,'+b64encode(image.read_bytes()).decode())
 font=b64encode(Path('outfit.woff2').read_bytes()).decode()

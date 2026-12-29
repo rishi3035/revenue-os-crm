@@ -1,36 +1,49 @@
+// The top bar is shared by both products. All pages are also reachable
+// from the phone menu, with the same role restrictions as the desktop bar.
+const mainTabs = [0, 1, 5, 4, 2, 3, 8]
 function workspaceShell(overdue) {
-  const groups = [
-    ['Workspace', [0, 1, 4, 5, 2, 3]],
-    ['Sales', [6, 7, 10]],
-    ['People & tools', [8, ...(role ? [9] : []), 11]],
-  ]
-  const navItem = (i) =>
-    `<button data-tab="${i}" class="tab ${i === page ? 'active' : ''}" ${i === page ? 'aria-current="page"' : ''} aria-label="${pages[i]}" onclick="navigate(${i})">${svg(symbols[i], 18)}${pages[i]}${i === 4 ? '<span class="push navBadge">' + (overdue || '') + '</span>' : ''}</button>`
-  const brandIcon = `<button class="identity" title="Choose workspace" onclick="login()"><span class="brandMark">${mark()}</span><span>${brand}<small>${product}</small></span>${svg('chevrons-up-down', 15)}</button>`
-  const menu = `<div class="mobile menuBox">${icon('menu', 'Open navigation', "toggleMenu('mobileMenu',this)")}<div class="mobileMenu popover" hidden>${groups
-    .flatMap((x) => x[1])
-    .map(
-      (i) =>
-        `<button type="button" data-tab="${i}" class="${i === page ? 'current' : ''}" ${i === page ? 'aria-current="page"' : ''} onclick="navigate(${i})">${svg(symbols[i], 16)}${pages[i]}</button>`,
-    )
-    .join('')}${action('arrow-left', 'Workspace', 'login()')}</div></div>`
-  const btnNew = `<button class="primary newBtn" aria-label="Add ${h ? 'Lead' : 'College'}" onclick="detail(-1)">${svg('plus', 17)}Add ${h ? 'lead' : 'college'}</button>`
-  return `<div class="main appShell">
- <aside class="sidePanel">${brandIcon}
- <nav class="pills" aria-label="Main"><i class="slider"></i>${groups.map(([name, items]) => '<small>' + name + '</small>' + items.map(navItem).join('')).join('')}</nav>
- <button class="sideProfile" onclick="profileMenu()"><span class="avatar">${initials(profileName())}</span><span>${profileName()}<small>${roles[role]}</small></span>${svg('chevron-right', 15)}</button>
- </aside>
- <div class="workArea"><header class="topbar">${menu}
- <span class="crumb">${product} ${svg('chevron-right', 15)} <b>${pages[page]}</b></span>
- <div class="tools push"><button class="find" aria-label="Search pages and leads" onclick="searchAll()">${svg('search', 17)}<span>Search</span><kbd>⌘K</kbd></button>
- ${role ? flagsButton() : ''}${role === 2 ? icon('printer', 'Print', 'window.print()') : checkShortcut()}${btnNew}
- ${themeButton()}<button class="icon notify" title="Notifications" aria-label="Notifications" onclick="notifications()">${svg('bell', 18)}<b>${overdue || ''}</b></button>
- <button class="profileButton" title="${profileName()} · Switch profile" aria-label="Workspace and profile" onclick="profileMenu()">${initials(profileName())}<i></i></button>
- </div></header><div class="mobileContext">${flagsButton() + checkShortcut()}</div><p class="syncIssue danger" hidden>Attendance sync unavailable. Times may be incomplete.</p>
- <main id="content" data-page="${page}"></main><footer>${titleProduct()} · Demo workspace · Fictional data · ${linkTo('Switch profile', 'login(h)')}</footer></div></div>`
+  const extra = [...(role ? [9] : []), 6, 7, 10, 11]
+  const tab = (i, primary = false) =>
+    `<button type="button" data-tab="${i}" class="${primary ? 'tab' : 'menuItem'}" onclick="navigate(${i})">${primary ? '' : svg(symbols[i], 16)}${pages[i]}</button>`
+  const dropdown = (ids, name, trailing = '') =>
+    `<div class="popover ${name}" id="${name}" hidden>${ids.map((i) => tab(i)).join('')}${trailing}</div>`
+  const mobile = `<div class="mobile menuBox"><button type="button" class="icon" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMenu('mobileMenu',this)">${svg('menu')}</button>
+    ${dropdown([...mainTabs, ...extra], 'mobileMenu', action('arrow-left', 'Workspace', 'login()'))}</div>`
+  const identity = `<button class="identity" title="Choose workspace" aria-label="Choose workspace · ${product} · ${roles[role]}" onclick="login()"><span class="brandMark">${mark()}</span><span class="brandText">${brand}<small>${product} · ${roles[role]}</small></span></button>`
+  const nav = `<nav class="pills" aria-label="Main"><i class="slider"></i>${mainTabs.map((i) => tab(i, true)).join('')}
+    <div class="menuBox"><button type="button" class="tab moreTab" aria-expanded="false" aria-controls="moreMenu" onclick="toggleMenu('moreMenu',this)">More ${svg('chevron-down', 13)}</button>${dropdown(extra, 'moreMenu')}</div></nav>`
+  const add = 'Add ' + (h ? 'Lead' : 'College')
+  const tools = `<div class="tools">
+    <button class="find" aria-label="Search pages and leads" title="Search pages and leads" onclick="searchAll()">${svg('search', 17)}<span>Search</span><kbd>⌘K</kbd></button>
+    ${flagsButton()}${role === 2 ? icon('printer', 'Print', 'window.print()') : checkShortcut()}
+    <button class="primary newBtn" aria-label="${add}" title="${add}" onclick="detail(-1)">${svg('plus', 17)}<span>New</span></button>
+    ${themeButton()}<button class="icon notify" title="Notifications" aria-label="Notifications" onclick="notifications()">${svg('bell', 18)}<b>${overdue || ''}</b></button>
+    <button class="profileButton" title="${profileName()} · Switch profile" aria-label="Workspace and profile" onclick="profileMenu()">${initials(profileName())}<i></i></button>
+  </div>`
+  return `<div class="main workArea">
+  <header class="topbar">${mobile}${identity}${nav}${tools}</header>
+  <div class="mobileContext">${flagsButton() + checkShortcut()}</div>
+  <p class="syncIssue danger" hidden>Attendance sync unavailable. Times may be incomplete.</p>
+  <main id="content" data-page="${page}"></main><footer>${titleProduct()} · Demo workspace · Fictional data · ${linkTo('Switch profile', 'login(h)')}</footer></div>`
 }
-// Keep the shell, keyboard focus and sidebar scroll across page switches.
-// A different profile or workspace must get its own navigation and controls.
+function highlightPage(slide) {
+  for (const el of document.querySelectorAll('[data-tab]')) {
+    const current = Number(el.dataset.tab) === page
+    el.classList.toggle(
+      el.classList.contains('tab') ? 'active' : 'current',
+      current,
+    )
+    if (current) el.setAttribute('aria-current', 'page')
+    else el.removeAttribute('aria-current')
+  }
+  const more = document.querySelector('.moreTab')
+  const inMore = !mainTabs.includes(page)
+  more.classList.toggle('active', inMore)
+  more.title = inMore ? 'More · ' + pages[page] : 'More'
+  positionSlider(slide)
+}
+// Keep the header and keyboard focus when changing tabs. Rebuild it
+// when the product or profile changes so actions match the signed-in role.
 function prepareWorkspace() {
   const identity = [h, role, profileId].join('/')
   const cutoff = today()
@@ -42,32 +55,21 @@ function prepareWorkspace() {
     $('root').innerHTML = workspaceShell(overdue)
     content = $('content')
     content.dataset.identity = identity
-    positionSlider()
+    highlightPage(false)
     return true
   }
   const changed = content.dataset.page !== String(page)
-  const mobileNav = document.activeElement?.closest('.mobileMenu')
+  const menu = document.activeElement?.closest('.popover')
   const restoreFocus = document.activeElement?.classList.contains('tab')
   closeMenus()
-  mobileNav?.previousElementSibling?.focus({ preventScroll: true })
-  for (const el of document.querySelectorAll('.navBadge, .notify b'))
-    el.textContent = overdue || ''
+  menu?.previousElementSibling?.focus({ preventScroll: true })
+  document.querySelector('.notify b').textContent = overdue || ''
   refreshFlags()
   if (changed) {
-    document.querySelector('.crumb b').textContent = pages[page]
-    for (const el of document.querySelectorAll('[data-tab]')) {
-      const current = Number(el.dataset.tab) === page
-      el.classList.toggle(
-        el.classList.contains('tab') ? 'active' : 'current',
-        current,
-      )
-      if (current) el.setAttribute('aria-current', 'page')
-      else el.removeAttribute('aria-current')
-    }
     content.dataset.page = page
+    highlightPage(true)
     if (restoreFocus)
       document.querySelector('.pills .active')?.focus({ preventScroll: true })
-    positionSlider(true)
   }
   return changed
 }
@@ -118,6 +120,21 @@ function leadSummary(id) {
   const entries = [
     ...updates,
     ...meetings,
+    ...(db.visits || [])
+      .filter((v) => v.lead === id && inScope(v.rep))
+      .map((v) => ({
+        time: v.date + 'T' + v.time,
+        html:
+          '<b>' +
+          visitKinds[v.kind] +
+          ' · ' +
+          (v.done ? 'Completed' : 'Planned') +
+          '</b> · ' +
+          esc(v.location) +
+          '<p>' +
+          esc(v.note) +
+          '</p>',
+      })),
     ...(l.changes || []).map((e) => ({
       time: e.time,
       html: `${esc(e.by)} moved the lead from ${badge(e.from)} to ${badge(e.to)}`,
@@ -127,8 +144,8 @@ function leadSummary(id) {
   const list = entries.sort((a, b) => b.time.localeCompare(a.time)).slice(0, 10)
   openForm(
     l.name,
-    `<div class="leadActions row">${role === 2 ? '' : logAction(id) + meetLink(id)}${action('pencil', 'Edit details', 'editLead(' + id + ')', role === 2 ? 'primary' : '')}</div>
- <div class="row">${badge(l.stage)} <span>${repName(l.owner)}</span> <strong class="push">${money(plans[l.plan])} · ${planLabels()[l.plan]}</strong></div>
+    `<div class="leadActions row">${role === 2 ? '' : logAction(id) + meetLink(id)}${role === 0 && l.owner === profileId ? action('plus', 'Log visit', 'visitForm(-1,' + id + ')') : ''}${action('pencil', 'Edit details', 'editLead(' + id + ')', role === 2 ? 'primary' : '')}</div>
+ <div class="row">${badge(l.stage)} <span>${repName(l.owner)}</span> <strong class="push">${money(dealValue(l))} · ${planLabels()[l.plan]}</strong></div>${studentBreakdown(l)}
  <div class="nextTask"><h3>Next step</h3><p>${!active(l) ? stages[l.stage] + (l.won ? ' · Booked ' + niceDate(l.won) : '') : esc(latest?.next) || (!l.verified ? 'Verify the decision maker' : l.due ? 'Call ' + esc(l.contact) : nextEvents.length ? 'Prepare for your meeting' : 'Set a follow-up or log your next call')}</p>
  ${l.due ? '<b class="' + (late(l) ? 'danger' : 'good') + '">Callback · ' + niceDate(l.due) + '</b>' : ''}${nextEvents.map(agendaEntry).join('')}</div>
  <div class="contactSummary"><h3>${esc(l.contact) || 'No contact yet'} ${l.verified ? '<small class="good">Verified</small>' : ''}</h3><p>${[l.title, displayPhone(l), l.email].filter(Boolean).map(esc).join(' · ')}</p>
@@ -142,8 +159,8 @@ function leadSummary(id) {
 function explainPipeline() {
   openForm(
     'How to read the pipeline',
-    `<h3>Open value</h3><p>The total plan value of leads still in progress. These are potential sales. Not interested and won leads are excluded.</p>
- ${h ? '' : '<h3>Pilot</h3><p>The college is trying the product. Its plan value stays open until Paid or Closed. Earlier records marked Pilot live were already booked in the old CRM and appear under Closed.</p>'}
- <h3>Won revenue</h3><p>${h ? 'Closed won marks a booking.' : 'Paid or Closed records a booking. Moving from Paid to Closed keeps the first booking date and counts the value once.'} Booked revenue uses plan prices. It is separate from cash received.</p>`,
+    `<h3>Open value</h3><p>The total deal value of leads still in progress. These are potential sales. Not interested and won leads are excluded.</p>
+ ${h ? '' : '<h3>Pilot</h3><p>The college is trying the product. Its annual value stays open until Paid or Closed. Earlier records marked Pilot live were already booked in the old CRM and appear under Closed.</p>'}
+ <h3>Won revenue</h3><p>${h ? 'Closed won marks a booking.' : 'Paid or Closed records a booking. Moving from Paid to Closed keeps the first booking date and counts the value once.'} ${h ? 'Booked revenue uses plan prices.' : 'From demo confirmation, the annual value is students × fee per student per year. Earlier records without pricing retain their plan estimate.'} It is separate from cash received.</p>`,
   )
 }

@@ -1,146 +1,4 @@
 /* Working surfaces use the active theme and role palette. */
-body.work #root {
-  padding: 0;
-}
-body.work .appShell {
-  display: grid;
-  grid-template-columns: 208px minmax(0, 1fr);
-  max-width: 1920px;
-  gap: 0;
-}
-.sidePanel {
-  position: sticky;
-  top: 0;
-  height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  background: var(--sidebar);
-  border-right: 1px solid var(--stroke);
-  padding: 22px 13px 16px;
-  overflow-y: auto;
-  scrollbar-width: thin;
-}
-.sidePanel .identity {
-  margin: 0 4px 12px;
-  gap: 11px;
-}
-.sidePanel .identity > svg {
-  margin-left: auto;
-  color: var(--text);
-}
-.sidePanel .identity small {
-  font-size: 13px;
-}
-.sidePanel nav.pills {
-  display: flex;
-  align-items: stretch;
-  flex-direction: column;
-  width: 100%;
-  padding: 0;
-  background: none;
-  border: 0;
-  border-radius: 0;
-  gap: 3px;
-}
-.sidePanel .pills > small {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-weight: 550;
-  color: var(--text);
-  padding: 19px 12px 6px;
-}
-.sidePanel .pills .tab {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 11px;
-  padding: 10px 12px;
-  border-radius: 11px;
-  font-size: 15px;
-  font-weight: 440;
-  color: var(--ink);
-}
-.sidePanel .pills .tab.active,
-.sidePanel .pills .tab:hover {
-  color: var(--a);
-}
-.sidePanel .tab:not(.active):hover {
-  background: var(--rail);
-}
-.sidePanel .slider {
-  top: 0;
-  bottom: auto;
-  left: 0;
-  right: 0;
-  border-radius: 10px;
-  background: var(--p);
-  border: 1px solid var(--stroke);
-}
-.navBadge {
-  background: var(--p);
-  color: var(--a);
-  font-size: 12px;
-  min-width: 23px;
-  padding: 1px 5px;
-  border-radius: 7px;
-}
-.sideProfile {
-  margin-top: auto;
-  justify-content: flex-start;
-  text-align: left;
-  gap: 9px;
-  font-size: 14px;
-  padding: 12px 7px;
-  white-space: normal;
-  background: none;
-  border: 0;
-}
-.sideProfile .avatar {
-  margin: 0;
-  flex-shrink: 0;
-}
-.sideProfile small {
-  display: block;
-  font-weight: 400;
-}
-.sideProfile > svg {
-  margin-left: auto;
-}
-.workArea {
-  min-width: 0;
-  padding: 0 clamp(16px, 2vw, 35px) 15px;
-}
-.workArea header.topbar {
-  min-height: 73px;
-  padding: 10px 0;
-  border-radius: 0;
-  border-width: 0 0 1px;
-  background: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-}
-.crumb {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--text);
-  font-size: 14px;
-}
-.crumb b {
-  color: var(--ink);
-  font-weight: 500;
-}
-.workArea .tools {
-  gap: 9px;
-}
-.workArea .tools button:not(.profileButton, .icon) {
-  width: auto;
-  min-height: 38px;
-  padding: 8px 12px;
-  font-size: 14px;
-  border-radius: 11px;
-}
 .workArea .tools .reviewButton,
 .workArea .myClock {
   font-variant-numeric: tabular-nums;
@@ -324,21 +182,49 @@ body .popover {
   font-size: 16px;
   font-weight: 550;
 }
+/* Reports flow with the document. Only wide tables scroll horizontally. */
 .detailStack > details {
-  border: 1px solid var(--stroke);
-  background: var(--glass);
-  margin-bottom: 10px;
-  border-radius: 15px;
-  padding: 0 18px;
+  margin: 20px 0;
+  font-size: inherit;
+  min-width: 0;
 }
 .detailStack > details > summary {
-  padding: 18px 0;
-  font-size: 16px;
-  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border: 1px solid var(--stroke);
+  border-radius: 15px;
+  background: var(--glass);
+  font-size: clamp(16px, 1.4vw, 20px);
+  font-weight: 550;
   cursor: pointer;
 }
-.detailStack > details > summary::marker {
-  color: var(--a);
+.detailStack > details > summary::-webkit-details-marker {
+  display: none;
+}
+.detailStack > details > summary::after {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: -4px 2px 0 auto;
+  border: solid var(--a);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+.detailStack > details[open] > summary {
+  margin-bottom: var(--gap);
+}
+.detailStack > details[open] > summary::after {
+  transform: translateY(4px) rotate(225deg);
+}
+.detailStack > details > summary:hover {
+  border-color: var(--a);
+}
+.detailStack > details > .sectionTitle {
+  margin-top: 0;
 }
 .work .board .lane {
   background: color-mix(in srgb, var(--tone) 6%, var(--solid));
@@ -555,16 +441,8 @@ body .popover {
 .syncIssue[hidden] {
   display: none;
 }
-@media (min-width: 1001px) {
-  .work .topbar .mobile {
-    display: none;
-  }
-}
 @media (max-width: 1250px) {
-  .work .periodSummary button > span,
-  .work .tools button.find span,
-  .work .tools .find kbd,
-  .work .crumb {
+  .work .periodSummary button > span {
     display: none;
   }
   .work .heroPanels {
@@ -583,43 +461,6 @@ body .popover {
   .work .heroTitle {
     gap: 12px;
   }
-  .work .tools.push {
-    margin-left: 0;
-    width: 100%;
-    justify-content: flex-end;
-  }
-  .work .topbar .tools .find {
-    margin-right: auto;
-  }
-}
-@media (max-height: 820px) {
-  .sidePanel .pills .tab {
-    padding: 7px 12px;
-  }
-  .sidePanel .pills > small {
-    padding-top: 12px;
-  }
-}
-@media (max-width: 1000px) {
-  body.work .appShell {
-    display: block;
-  }
-  .sidePanel {
-    display: none;
-  }
-  .work .topbar .mobile {
-    display: block;
-  }
-  .workArea .topbar .tools {
-    width: auto;
-    flex: 1;
-    min-width: 0;
-    margin-left: auto;
-  }
-  .workArea header.topbar {
-    flex-wrap: nowrap;
-    gap: 8px;
-  }
 }
 @media (max-width: 850px) {
   .work .heroPanels {
@@ -633,10 +474,6 @@ body .popover {
   .recentGrid {
     grid-template-columns: 1fr;
   }
-  .work .tools .reviewButton,
-  .work .tools .myClock {
-    display: none;
-  }
   #dailyRoster .staffTable td:first-child {
     padding-right: 103px;
   }
@@ -648,28 +485,11 @@ body .popover {
   .work .staffTable td:first-child {
     min-height: 64px;
   }
-  .work .topbar .tools .find {
-    margin-right: 0;
-  }
   .work .heroControls {
     width: 100%;
   }
 }
 @media (max-width: 595px) {
-  .workArea {
-    padding: 0 12px;
-  }
-  .workArea .tools {
-    gap: 5px;
-  }
-  .workArea .tools button:not(.profileButton, .icon) {
-    font-size: 13px;
-    padding: 6px 9px;
-    min-height: 33px;
-  }
-  .workArea header.topbar {
-    min-height: 55px;
-  }
   .workArea #content {
     margin-top: 15px;
   }
@@ -714,18 +534,11 @@ body .popover {
   .work .pageTitle > div {
     min-width: 0;
   }
-  .work .topbar .tools .find span {
-    display: none;
-  }
 }
 @media print {
-  .sidePanel,
   .workArea header.topbar,
   .work .reviewButton {
     display: none !important;
-  }
-  body.work .appShell {
-    display: block;
   }
 }
 
@@ -824,13 +637,6 @@ dialog.quickCall {
   display: none;
 }
 @media (max-width: 850px) {
-  .workArea .topbar .tools .reviewButton,
-  .workArea .topbar .tools .myClock {
-    display: inline-flex;
-  }
-  .workArea .topbar .tools .find {
-    margin-right: auto;
-  }
   .clockValues > div:last-child:nth-child(3) {
     grid-column: 1/-1;
   }
@@ -945,5 +751,266 @@ dialog.quickCall {
   }
   .quickCall {
     scroll-padding-block-end: 145px;
+  }
+}
+/* Classic top navigation shared by all three roles. */
+.workArea header.topbar {
+  backdrop-filter: none;
+}
+.workArea .identity small {
+  font-size: 11px;
+  white-space: nowrap;
+}
+.workArea .tools button {
+  flex: none;
+}
+.workArea .tools :is(.reviewButton, .myClock) {
+  padding: 7px 10px;
+  width: auto;
+  font-size: 13px;
+}
+.pills .slider {
+  transform-origin: left center;
+  pointer-events: none;
+}
+.pills .tab:active {
+  transform: none;
+}
+.workArea .popover {
+  width: min(230px, calc(100vw - 48px));
+  max-height: min(75dvh, calc(100dvh - 146px));
+}
+@media (max-width: 1520px) {
+  .workArea .tools button.find {
+    padding: 8px;
+    width: 36px;
+  }
+  .workArea .tools .find :is(kbd, span) {
+    display: none;
+  }
+}
+@media (max-width: 1420px) {
+  .workArea .tools .reviewCount {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (min-width: 1021px) and (max-width: 1320px) {
+  .workArea .tools .newBtn span {
+    display: none;
+  }
+  .workArea .tools .newBtn {
+    padding: 8px;
+    width: 36px;
+  }
+  .workArea header.topbar,
+  .workArea .tools {
+    gap: 5px;
+  }
+}
+@media (max-width: 720px) {
+  .workArea .tools button.find {
+    width: 32px;
+    padding: 6px;
+  }
+  .workArea .identity small {
+    font-size: 10px;
+  }
+}
+@media (max-width: 430px) {
+  .workArea .identity .brandText {
+    display: none;
+  }
+  .workArea .identity .brandMark {
+    display: inline-flex;
+  }
+}
+@media (max-width: 385px) {
+  .workArea .tools button.find {
+    width: 29px;
+    padding: 4px;
+  }
+}
+
+@media (min-width: 1021px) and (max-width: 1199px) {
+  .workArea header.topbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .topbar .pills {
+    order: 4;
+    flex: 1 0 100%;
+    justify-content: center;
+  }
+  .topbar .pills .tab {
+    padding: 8px 2vw;
+    font-size: 14px;
+  }
+  .workArea .tools .newBtn span,
+  .workArea .tools .find span {
+    display: inline;
+  }
+  .workArea .tools .newBtn,
+  .workArea .tools button.find {
+    width: auto;
+    padding: 7px 14px;
+  }
+}
+.booked .strip {
+  transform-origin: left center;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reading] {
+    position: relative;
+    -webkit-text-fill-color: transparent;
+  }
+  [data-reading]::after {
+    content: attr(data-reading) / '';
+    position: absolute;
+    inset: 0;
+    -webkit-text-fill-color: currentColor;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+}
+
+/* Visits and per-student pricing */
+#editor [hidden] {
+  display: none;
+}
+#quote {
+  min-width: 0;
+  border-radius: 16px;
+  padding: 8px 14px 14px;
+  border: 1px solid var(--stroke);
+  background: var(--rail);
+  margin: 18px 0 10px;
+}
+#quote legend {
+  font-weight: 550;
+  color: var(--a);
+  padding: 0 6px;
+}
+#quote .row {
+  margin-top: 12px;
+}
+#annualValue {
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--a);
+  overflow-wrap: anywhere;
+}
+.quoteLine {
+  padding: 10px 0;
+}
+.visitPanel .grow,
+.visitRow .grow {
+  min-width: min(190px, 100%);
+  overflow-wrap: anywhere;
+}
+.visitPanel h2 {
+  margin: 0;
+}
+.visitRow {
+  border-top: 1px solid var(--stroke);
+  padding: 14px 0 4px;
+  margin-top: 12px;
+}
+.visitRow small {
+  display: block;
+}
+.visitRow p {
+  margin: 3px 0;
+}
+.fieldSummary.box {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 8px;
+  gap: 4px;
+}
+.fieldSummary .plain {
+  padding: 6px 12px;
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+  justify-content: stretch;
+  text-align: left;
+  white-space: normal;
+}
+.fieldSummary .plain:hover {
+  background: var(--rail);
+  text-decoration: none;
+}
+.fieldSummary strong {
+  font-size: clamp(18px, 1.5vw, 24px);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+.fieldSummary .plain small:last-child {
+  color: var(--a);
+}
+.fieldSummary .plain:only-child {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+@media (max-width: 820px) {
+  .fieldSummary.box {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fieldSummary .plain {
+    padding: 6px;
+  }
+  .visitPanel .grow {
+    flex-basis: 100%;
+  }
+}
+.visitDialog #err:empty,
+.visitDialog #editor > br {
+  display: none;
+}
+.visitDialog label,
+#quote label {
+  min-width: 0;
+}
+.visitDialog #editor > button.primary {
+  margin-top: 8px;
+}
+#quote input {
+  scroll-margin-block: 16px;
+}
+.quickCall #quote {
+  scroll-margin-block: 12px;
+}
+@media (max-width: 550px) {
+  .visitDialog #editor .grid:first-of-type,
+  #quote .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #quote .grid label {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  #quote {
+    padding: 6px 10px 10px;
+  }
+  #quote .row {
+    margin-top: 5px;
+  }
+  .visitDialog #editor label {
+    margin-block: 6px;
+  }
+  .visitDialog #editor textarea {
+    min-height: 58px;
   }
 }

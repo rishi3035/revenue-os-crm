@@ -9,11 +9,24 @@ with sync_playwright() as p:
  t.goto(os.environ.get('CRM_URL','http://localhost:4173/').rstrip('/')+'/')
  for h in range(2):
   t.evaluate(f'login({h});enter(2)')
+  for width in (375, 1200):
+   t.set_viewport_size({'width':width, 'height':810})
+   assert t.locator('.detailStack > details[open]').count()==3
+   assert t.locator('.periodDetails table').is_visible()
+   for section in t.locator('.detailStack > details').all():
+    assert section.evaluate('el=>el.clientHeight>240 && el.scrollHeight<=el.clientHeight+1')
+    heading=section.locator(':scope > summary')
+    heading.click()
+    assert t.locator('.detailStack > details[open]').count()==2
+    heading.press('Enter')
+    assert t.locator('.detailStack > details[open]').count()==3
   for dep,rep in [(-1,-1),(1,-1),(0,2)]:
    for month in range(5):
     v=t.evaluate('''([d,i,m])=>{
      dept=d;who=i;month=m;draw()
-     document.querySelector('.detailStack details').open=true
+     const reports=[...document.querySelectorAll('.detailStack > details')]
+     if (reports.length!==3 || reports.some(el=>!el.open || el.scrollHeight > el.clientHeight+1))
+       throw Error('Executive reports must expand to fit their contents')
      const number=n=>Number(n.innerText.replace(/[^0-9]/g,''))
      const sections=[...document.querySelectorAll('.box')],panel=title=>sections.find(el=>el.querySelector('h2')?.textContent.startsWith(title))
      const totals=(title,index)=>Array.from(panel(title).querySelectorAll('tbody tr')).filter(tr=>tr.cells.length>1).reduce((a,tr)=>a+number(tr.cells[index]),0)

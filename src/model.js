@@ -397,7 +397,7 @@ const inScope = (i) =>
     db.list.filter(
       (l) => inScope(l.owner) || (l.owner === -1 && who < 0 && dept < 0),
     ),
-  sum = (ls) => ls.reduce((a, l) => a + plans[l.plan], 0),
+  sum = (ls) => ls.reduce((a, l) => a + dealPaise(l), 0) / 100,
   late = (l) => l.due && l.due < now() && active(l),
   avatar = (i) =>
     '<span class="avatar">' +

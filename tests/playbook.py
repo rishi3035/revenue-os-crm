@@ -40,11 +40,14 @@ with sync_playwright() as runner:
     for i, name in enumerate(['employee', 'lead', 'executive']):
         t.evaluate(f'login(0);enter({i})')
         assert t.evaluate('document.body.dataset.terrain') == name
-        assert t.evaluate(scene).startswith('url("data:image/webp')
+        mime = 'jpeg' if i < 2 else 'webp'
+        assert t.evaluate(scene).startswith(f'url("data:image/{mime}')
+        if i == 1:
+            assert t.evaluate(scene) in backgrounds
         backgrounds.add(t.evaluate(scene))
         t.evaluate('navigate(10)')
         assert t.evaluate("getComputedStyle(document.body).colorScheme==='light'")
-    assert len(backgrounds) == 4
+    assert len(backgrounds) == 3
     assert t.locator('.bookLink').evaluate_all('els => els.map(a=>a.hash)') == ['#overview','#playbook','#database']
     t.locator('#bookFile').set_input_files(dict(name='sample.html', mimeType='text/html', buffer=html.encode()))
     t.wait_for_selector('#bookDaily')

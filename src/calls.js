@@ -211,7 +211,7 @@ function callForm(id) {
    <h3>How did the call go?</h3>
    <div class="outcomeGrid">${buttons.map(([code, title, glyph, tone]) => `<button type="button" style="--tone:${tone}" data-outcome="${code}" aria-pressed="false" onclick="quickOutcome(${code})">${svg(glyph, 16)}${title}</button>`).join('')}</div>
    <div class="grid callSelectors">${pick('out', 'Call result', outcomes(), -1, 'All outcomes')}<label>Stage after call${stageMenu('stage', l.stage)}</label></div>
-   <label>Discussion <textarea name="note" maxlength="2000" rows="2" placeholder="What did they say? (optional)"></textarea></label>
+   ${quoteFields()}<label>Discussion <textarea name="note" maxlength="2000" rows="2" placeholder="What did they say? (optional)"></textarea></label>
    <div id="callbackFields"><div class="row"><strong>Next callback</strong><small id="reminderHint" class="push"></small></div>
    <div class="row snoozeOptions">${[1, 24, 72].map((n, i) => btn(['In 1 hour', 'Tomorrow', 'In 3 days'][i], 'setReminder(' + n + ')')).join('')}${btn('Clear', 'setReminder(0)')}</div>
    <input aria-label="Next callback" name="due" type="datetime-local" value="${esc(future)}"></div>
@@ -259,6 +259,12 @@ function callForm(id) {
       )
         return
       if (!backdated) {
+        if (!h && out === 4 && !quoteStage(s))
+          return error(
+            'Choose Demo scheduled or a later stage for a booked demo.',
+          )
+        showQuote(l, quoteRequired(s, out))
+        if (!applyQuote(l)) return
         if (verify)
           Object.assign(l, {
             contact: d.person.trim(),
@@ -340,10 +346,21 @@ function callForm(id) {
     if (h && +f.out.value === 7 && beforeDemo(l.stage)) stage = 3
     f.stage.value = stage
     summarize()
+    if (result === 4 && !$('quote')?.hidden && !h)
+      $('quote').scrollIntoView({
+        block: 'nearest',
+        behavior: reduced() ? 'instant' : 'smooth',
+      })
+  }
+  // A historical note never modifies today's quote. Routine calls on
+  // legacy accounts may still be logged without repricing the account.
+  function quoteRequired(s, out) {
+    return out === 4 || (quoteStage(s) && s !== l.stage)
   }
   function summarize() {
     const s = +f.stage.value,
       older = last && last.time > f.time.value
+    showQuote(l, !older && quoteRequired(s, +f.out.value))
     $('reminderHint').textContent = manual
       ? ''
       : future

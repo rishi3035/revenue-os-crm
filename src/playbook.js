@@ -282,6 +282,7 @@ const campusBook = (() => {
   function tab(i) {
     section = i
     render()
+    rise($('bookContent').firstElementChild)
     host()
       .querySelector('.bookTabs [aria-pressed=true]')
       .focus({ preventScroll: true })
@@ -302,6 +303,7 @@ const campusBook = (() => {
   function next() {
     question++
     $('bookDaily').innerHTML = daily()
+    rise($('bookDaily').querySelector('h2'))
     $('bookDaily').querySelector('button').focus({ preventScroll: true })
   }
   function check() {

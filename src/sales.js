@@ -34,11 +34,11 @@ function showList(kind, s = -1) {
     (kind === 'stage' ? stages[s] : kind === 'plan' ? planNames()[s] : kind) +
       ' · ' +
       ls.length,
-    `<p>${money(sum(ls))} in plan value</p>` +
+    `<p>${money(sum(ls))} in deal value</p>` +
       ls
         .map(
           (l) =>
-            `<div class="row line"><button type="button" class="plain grow" onclick="detail(${l.id})">${esc(l.name)}<small>${repName(l.owner)} · ${stages[l.stage]} ${isWonStage(l.stage) ? dayOf(l.won) : l.due ? ' · ' + niceDate(l.due) : ''}</small></button><strong>${money(plans[l.plan])}</strong></div>`,
+            `<div class="row line"><button type="button" class="plain grow" onclick="detail(${l.id})">${esc(l.name)}<small>${repName(l.owner)} · ${stages[l.stage]} ${isWonStage(l.stage) ? dayOf(l.won) : l.due ? ' · ' + niceDate(l.due) : ''}</small></button><strong>${money(dealValue(l))}</strong></div>`,
         )
         .join(''),
   )
@@ -250,7 +250,7 @@ function urgent(ls) {
               '">' +
               niceDate(x.due) +
               '</span>',
-            money(plans[x.plan]),
+            money(dealValue(x)),
             logAction(x.id),
           ),
         )
@@ -359,7 +359,7 @@ function todayPage() {
   let focus = l
     ? panel(
         esc(l.name),
-        `<p>${esc(l.area)} · ${repName(l.owner)}</p><div class="inset grid"><div><small>Primary contact</small><h3>${esc(l.contact) || '—'}</h3><p>${esc(displayPhone(l))}</p></div><div><small>${planNames()[l.plan]}</small><h3>${money(plans[l.plan])}</h3></div></div><small>Last call</small><p>${esc(noteText(lastCalls.get(l.id)))}</p><div class="row line">${role === 2 ? '' : meetLink(l.id)}${btn('View details', 'detail(' + l.id + ')')}</div>`,
+        `<p>${esc(l.area)} · ${repName(l.owner)}</p><div class="inset grid"><div><small>Primary contact</small><h3>${esc(l.contact) || '—'}</h3><p>${esc(displayPhone(l))}</p></div><div><small>${planNames()[l.plan]}</small><h3>${money(dealValue(l))}</h3></div></div><small>Last call</small><p>${esc(noteText(lastCalls.get(l.id)))}</p><div class="row line">${role === 2 ? '' : meetLink(l.id)}${btn('View details', 'detail(' + l.id + ')')}</div>`,
         badge(l.stage),
       )
     : ''
@@ -374,6 +374,7 @@ function todayPage() {
       metric('Overdue', lists[0].length, 'Need immediate attention'),
       metric('Due today', lists[1].length, 'Scheduled callbacks'),
     ) +
+    visitPanel() +
     nextCard() +
     tabs +
     `<div class="grid queue"><div class="box queueList">${content}</div><div>${focus}</div></div>`
@@ -469,7 +470,7 @@ function directoryTable() {
             '</small>',
           esc(l.contact) || '—',
           badge(l.stage),
-          money(plans[l.plan]),
+          money(dealValue(l)),
           repName(l.owner),
           niceDate(l.due),
           logAction(l.id),
@@ -537,7 +538,7 @@ function deals() {
             planNames()[l.plan],
             repName(l.owner),
             niceDate(l.won),
-            money(plans[l.plan]),
+            money(dealValue(l)),
           ),
       ),
     )
@@ -568,7 +569,13 @@ function playbook() {
 function planScripts() {
   return (
     kpis(
-      ...plans.map((v, i) => metric(planNames()[i], money(v), 'Plan value')),
+      ...plans.map((v, i) =>
+        metric(
+          planNames()[i],
+          money(v),
+          h ? 'Plan value' : 'Estimate before student pricing',
+        ),
+      ),
     ) +
     [
       h

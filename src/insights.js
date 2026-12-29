@@ -72,7 +72,7 @@ const trendData = (ls) => {
   }
   const data = collection(0),
     prior = collection(qty)
-  const total = (arr) => arr.reduce((acc, x) => acc + x.v, 0)
+  const total = (arr) => sum(arr.flatMap((bucket) => bucket.accounts))
   const current = total(data),
     previous = total(prior)
   const high = Math.max(...[...data, ...prior].map((x) => x.v), 10000)
@@ -97,7 +97,7 @@ function openWon(accounts, title) {
       (sorted
         .map(
           (l) =>
-            `<div class="row line"><button type="button" class="plain grow" onclick="detail(${l.id})">${esc(l.name)}<small>${repName(l.owner)} · ${dayOf(l.won, { day: 'numeric', month: 'short', year: 'numeric' })}</small></button><strong>${money(plans[l.plan])}</strong></div>`,
+            `<div class="row line"><button type="button" class="plain grow" onclick="detail(${l.id})">${esc(l.name)}<small>${repName(l.owner)} · ${dayOf(l.won, { day: 'numeric', month: 'short', year: 'numeric' })}</small></button><strong>${money(dealValue(l))}</strong></div>`,
         )
         .join('') || empty('No won deals in this period')),
   )
@@ -210,7 +210,7 @@ function pointAt(i) {
     b = trend.prior[i]
   const left = (i / (trend.data.length - 1)) * zone.clientWidth
   line.hidden = tip.hidden = false
-  line.style.left = left + 'px'
+  line.style.transform = `translateX(${left}px)`
   line.firstChild.style.top = (1 - p.v / trend.high) * 100 + '%'
   tip.innerHTML = `<b>${money(p.v)}</b><span>${bucketLabel(p)}</span><small>Prior · ${money(b.v)}<br>${bucketLabel(b)}</small>`
   const width = tip.offsetWidth
@@ -403,7 +403,7 @@ function dashboard() {
  <h1>Good ${greeting}, ${profileName().split(' ')[0]}</h1><p>${overall}</p></div>
  <div class="heroControls">${scope()}${rangeSelect()}${action('sliders-horizontal', filterText, 'chooseFilters()')}${logButton()}</div></div>
  ${activeFilters.length ? `<div class="row filters"><b>${esc(activeFilters.join(' · '))}</b>${linkTo('Clear filters', 'resetFilters();draw()')}${region || channel ? '<small>Location and partner filters include related calls.</small>' : ''}</div>` : ''}
- ${role === 2 ? '' : dayPriorities(ls)}${periodSummary(selectedCalls)}<div class="heroPanels">${bookedChart()}${monthPace(wins, goal)}${role === 2 ? executiveBrief(ls) : nextAgenda()}</div>`
+ ${role === 2 ? '' : dayPriorities(ls)}${periodSummary(selectedCalls)}${fieldSummary(ls)}<div class="heroPanels">${bookedChart()}${monthPace(wins, goal)}${role === 2 ? executiveBrief(ls) : nextAgenda()}</div>`
   const changeText =
     (change === 0
       ? 'No change'
@@ -456,13 +456,13 @@ function dashboard() {
               repName(l.owner),
               planNames()[l.plan],
               dayOf(l.won),
-              money(plans[l.plan]),
+              money(dealValue(l)),
             ),
           )
           .join(''),
       ),
     ) +
-    `<details class="explain box"><summary>How these numbers are calculated</summary><p>Booked revenue is the plan value of won deals, grouped by close date and current owner. The selected range ends on ${dayOf(reportEnd())} and compares consecutive periods. Six and twelve months include this month to date. Each target bar shows cumulative bookings for two more days. The monthly goal is ${money(goalPerRep())} per employee. Demos count calls marked as booked. The monthly change uses the full previous month. Payments are separate from bookings. ₹1L = ₹1,00,000. ₹1Cr = ₹1,00,00,000.</p></details>`
+    `<details class="explain box"><summary>How these numbers are calculated</summary><p>Booked revenue is the value of won deals${h ? '' : ' (students × fee per year, or the plan estimate when no student pricing is saved)'}, grouped by close date and current owner. The selected range ends on ${dayOf(reportEnd())} and compares consecutive periods. Six and twelve months include this month to date. Each target bar shows cumulative bookings for two more days. The monthly goal is ${money(goalPerRep())} per employee. Demos count calls marked as booked. The monthly change uses the full previous month. Payments are separate from bookings. ₹1L = ₹1,00,000. ₹1Cr = ₹1,00,00,000.</p></details>`
   const liveSection =
     `<div class="row sectionTitle"><h2>Live pipeline</h2><small>Current stages and callbacks</small></div>` +
     liveMetrics(ls) +
@@ -471,9 +471,9 @@ function dashboard() {
     return (
       top +
       `<div class="detailStack">
-  <details><summary>Monthly results by employee and department · ${mon(month)}</summary>${report}</details>
-  <details><summary>Pipeline breakdown and callbacks</summary>${liveSection + urgent(ls)}</details>
-  <details><summary>Recent calls and employee activity</summary>${recentPanel(selectedCalls)}</details></div>`
+  <details open><summary>Monthly results by employee and department · ${mon(month)}</summary>${report}</details>
+  <details open><summary>Pipeline breakdown and callbacks</summary>${liveSection + urgent(ls)}</details>
+  <details open><summary>Recent calls and employee activity</summary>${recentPanel(selectedCalls)}</details></div>`
     )
   return (
     top +
@@ -544,7 +544,7 @@ function recentPanel(calls) {
     .join('')
   const peopleReport =
     role && names().length > 1
-      ? `<details class="periodDetails"><summary>Compare employees · ${rangeLabels[trendRange]}</summary>${table(
+      ? `<details class="periodDetails" ${role === 2 ? 'open' : ''}><summary>Compare employees · ${rangeLabels[trendRange]}</summary>${table(
           'Employee|Calls|Connected|Demos|Deals won|Booked revenue',
           names()
             .map((i) => {
