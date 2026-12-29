@@ -220,7 +220,15 @@ function calendar() {
       scope() +
         (role === 2
           ? ''
-          : action('lock', 'Block time', 'eventForm(2)') +
+          : action(
+              'calendar-days',
+              googleCalendar.current()
+                ? 'Connected calendar'
+                : 'Google Calendar',
+              'calendarAccount()',
+            ) +
+            action('lock', 'Block time', 'eventForm(2)') +
+            action('video', 'New demo', 'eventForm(1)') +
             action('plus', 'New meeting', 'eventForm()', 'primary')),
     ) +
     `${nextCard()}<section class="box calendar wideCalendar">${toolbar}${mode === 'agenda' ? '<div class="agendaList">' + (dayList.map(agendaEntry).join('') || empty('Nothing scheduled for this day.')) + '</div>' : cal}<div class="row legend">${eventTypes.map((s, i) => '<span class="badge" style="--tone:' + eventColor[i] + '"><i></i>' + s + '</span>').join('')}<small>${mode === 'agenda' || role === 2 ? '' : 'Select a free slot to book.'}</small></div></section>${mode === 'agenda' ? '' : panel(dayOf(viewDay, { weekday: 'long', day: 'numeric', month: 'short' }), dayList.map(agendaEntry).join('') || empty('No bookings'), '<small>' + dayList.length + ' events</small>')}`
@@ -252,6 +260,63 @@ function offerMeeting(id) {
     `<p>Call saved. Reserve a slot for ${esc(db.list[id].name)} on the employee calendar.</p><br>${action('calendar-plus', 'Choose a time', 'eventForm(1,-1,' + id + ')', 'primary')}`,
   )
 }
+function calendarAccount() {
+  const email = googleCalendar.current()
+  openForm(
+    'Google Calendar',
+    `<p>Keep your CRM sign-in. Choose a personal Google account now and switch to Google Workspace later. Guests can see the organizer’s email. Previously created meetings stay with their original organizer.</p>
+    ${
+      googleCalendar.enabled()
+        ? `<p class="line">${email ? 'Connected for this session · ' + esc(email) : 'Google will ask which account to use for your calendar.'}</p>
+    <div class="row line">${btn(email ? 'Switch Google account' : 'Connect Google Calendar', 'connectCalendar()', 'primary')}
+    ${email ? btn('Disconnect', 'googleCalendar.disconnect(true);modal.close();draw()') : ''}</div>`
+        : `<p class="line">This demo uses Google Calendar drafts. Save a booking, select Open Google Calendar and check the account in Google. Add Google Meet, then save and send to guests. Paste the joining link back into the CRM.</p>
+    <p>Automatic updates require Google authorization on a configured CRM.</p>
+    <a class="button primary" target="_blank" rel="noopener noreferrer" href="https://calendar.google.com/">Open Google Calendar</a>`
+    }`,
+  )
+}
+async function connectCalendar() {
+  const workspace = db
+  try {
+    const account = await googleCalendar.connect()
+    if (workspace !== db) return
+    $('modal').close()
+    draw()
+    toast('Connected · ' + account)
+  } catch (err) {
+    if ($('modal').open && $('err')) error(err.message)
+    else toast(err.message)
+  }
+}
+
+const syncingMeetings = new WeakSet()
+async function sendBooking(e) {
+  if (syncingMeetings.has(e)) return
+  const workspace = db
+  syncingMeetings.add(e)
+  toast('Updating Google Calendar…')
+  try {
+    const url = await googleCalendar.sync(e)
+    if (workspace !== db) return
+    e.url = url
+    e.synced = e.revision
+    if (!save())
+      throw Error(
+        'Google event saved. Browser storage failed. Save the Meet link before leaving.',
+      )
+    draw()
+    if (!$('modal').open) eventInfo(e.id)
+    toast('Google Calendar updated')
+  } catch (err) {
+    if (workspace !== db) return
+    if (!$('modal').open) eventInfo(e.id)
+    if ($('editor')?.querySelector('.invitePreview')) error(err.message)
+    else toast(err.message)
+  } finally {
+    syncingMeetings.delete(e)
+  }
+}
 function eventForm(
   type = 0,
   id = -1,
@@ -261,6 +326,8 @@ function eventForm(
   rep = names()[0],
 ) {
   if (role === 2) return
+  if (syncingMeetings.has(eventById(id)))
+    return toast('Google Calendar is updating.')
   let old = eventById(id),
     account = db.list[lead]
   if (account?.owner >= 0) rep = account.owner
@@ -303,7 +370,13 @@ function eventForm(
     url: '',
   }
   openForm(
-    old ? 'Edit booking' : type === 2 ? 'Block time' : 'New meeting',
+    old
+      ? 'Edit booking'
+      : type === 2
+        ? 'Block time'
+        : type === 1
+          ? 'New demo'
+          : 'New meeting',
     `
  <div class="grid">${pick('type', 'Booking type', eventTypes, e.type)}${role ? pick('rep', 'Employee', people, e.rep) : '<label>Employee<input disabled value="' + people[profileId] + '"></label>'}</div>
  ${field('title', 'Title', e.title, 'text', 'required maxlength="95" placeholder="e.g. Placement team review"')}
@@ -317,9 +390,14 @@ function eventForm(
        `<option value="${l.id}" ${l.id === e.lead ? 'selected' : ''}>${esc(l.name)}</option>`,
    )
    .join('')}</select></label>
+ <section class="googleInvite">
+ <div class="row"><b>${svg('calendar-plus')} Google Calendar &amp; Meet</b>${btn('Add contact', 'addMeetingContact()', 'push')}</div>
+ ${field('guests', 'Add guests', (e.guests || []).join(', '), 'text', 'maxlength="3000" placeholder="tpo@example.org, guest@example.org"')}
+ <label>Agenda for guests<textarea rows="2" maxlength="1200" name="agenda">${esc(e.agenda)}</textarea></label>
  ${field('url', 'Meeting link (optional)', e.url, 'url', 'placeholder="https://meet.google.com/…"')}
- <small>Use an HTTPS invitation link to join in a new tab. Leave it blank for a practice room.</small></div>
- <label>Agenda or notes<textarea rows="2" name="notes">${esc(e.notes)}</textarea></label><small>Saved only to this workspace in your browser. No invitations are sent.</small>
+ <small>${old?.googleId ? 'Saving will notify guests from ' + esc(old.organizer) : googleCalendar.current() ? 'Create the event and notify guests from ' + esc(googleCalendar.current()) + ', or save locally.' : 'Save first, then open Google Calendar to add a Meet link and send invitations.'}</small>
+ </section></div>
+ <label>Private CRM notes<textarea rows="2" name="notes">${esc(e.notes)}</textarea></label><small>Private notes stay in this browser.</small>
  `,
     (d) => {
       let value = {
@@ -335,10 +413,20 @@ function eventForm(
         value.end > value.start
       )
         return error('Book a minimum of 15 minutes.')
-      if (!mayAssign(value.rep)) return error('Choose an active employee on your team.')
+      if (!mayAssign(value.rep))
+        return error('Choose an active employee on your team.')
       if (!value.title) return error('Enter a title.')
       let conflict = check()
       if (conflict) return error(conflict)
+      try {
+        value.guests = value.type === 2 ? [] : invitations.guests(d.guests)
+        value.agenda = value.type === 2 ? '' : d.agenda.trim()
+        value.startAt = invitations.time(d.date, d.start)
+        value.endAt = invitations.time(d.date, d.end)
+        value.zone = zone()
+      } catch (err) {
+        return error(err.message)
+      }
       if (value.type === 2) {
         value.lead = -1
         value.url = ''
@@ -362,6 +450,45 @@ function eventForm(
       let l = db.list[value.lead]
       if (value.type === 1 && l && beforeDemo(l.stage) && !l.verified)
         return error('Verify the lead’s contact before moving it to a demo.')
+      if (
+        shareAfterSave &&
+        connectedAtOpen &&
+        connectedAtOpen !== googleCalendar.current()
+      )
+        return error(
+          'Google connection changed or expired. Reconnect and try again.',
+        )
+      const sync = old?.googleId || (shareAfterSave && googleCalendar.current())
+      if (sync) {
+        if (
+          old?.googleId &&
+          (old.rep !== value.rep || (old.type === 2) !== (value.type === 2))
+        )
+          return error(
+            'A synced booking must keep its host and meeting type. Cancel it before blocking time.',
+          )
+        if (old?.googleId && old.organizer !== googleCalendar.current())
+          return error(
+            'Connect ' +
+              old.organizer +
+              ' in Meetings → Google Calendar first.',
+          )
+        if (!old?.googleId && value.url)
+          return error('Clear the existing link to create a new Google Meet.')
+        if (
+          !confirm(
+            value.type === 2
+              ? 'Mark this time as busy on ' + googleCalendar.current() + '?'
+              : 'Save on ' +
+                  googleCalendar.current() +
+                  ' and send Calendar updates to guests?',
+          )
+        )
+          return
+        value.googleId = old?.googleId || googleCalendar.key()
+        value.organizer = googleCalendar.current()
+        value.revision = (old?.revision || 0) + 1
+      }
       if (value.type === 1 && l && beforeDemo(l.stage)) move(l, 3)
       if (l && value.type === 1) l.lastTouch = now()
       if (old) Object.assign(old, value)
@@ -373,28 +500,58 @@ function eventForm(
       }
       if (page !== 3) mode = 'week'
       page = 3
-      commit(
+      const saved = commit(
         old
           ? 'Booking updated'
           : value.type === 2
             ? 'Time blocked'
             : 'Meeting scheduled',
       )
+      if (sync) {
+        if (!saved) return toast('Storage unavailable. Google was not updated.')
+        sendBooking(old || value)
+      } else if (value.type !== 2 && (shareAfterSave || value.guests.length))
+        eventInfo(value.id)
     },
     old ? 'Save changes' : type === 2 ? 'Block time' : 'Save booking',
   )
   let form = $('editor'),
     f = form.elements
+  let shareAfterSave = false
+  const connectedAtOpen = googleCalendar.current()
+  const share = document.createElement('button')
+  share.type = 'submit'
+  if (old?.googleId) f.url.readOnly = true
+  share.className = 'meetSetup'
+  form.append(share)
+  form.addEventListener(
+    'submit',
+    (event) => {
+      shareAfterSave = event.submitter === share
+    },
+    true,
+  )
   function check() {
     let d = Object.fromEntries(new FormData(form)),
       r = +(d.rep ?? profileId)
     $('meetingOnly').hidden = d.type === '2'
     f.url.disabled = d.type === '2'
-    form.querySelector('button.primary').textContent = old
-      ? 'Save changes'
-      : d.type === '2'
-        ? 'Block time'
-        : 'Save booking'
+    share.hidden =
+      !!old?.googleId || (f.url.disabled && !googleCalendar.current())
+    share.textContent = f.url.disabled
+      ? 'Block on Google'
+      : googleCalendar.current()
+        ? 'Create Meet & invite'
+        : 'Save & set up Meet'
+    form.querySelector('button.primary').textContent = old?.googleId
+      ? old.type === 2
+        ? 'Update Google block'
+        : 'Save & notify guests'
+      : old
+        ? 'Save changes'
+        : d.type === '2'
+          ? 'Block time'
+          : 'Save booking'
     let conflict = db.events.find(
       (x) =>
         x.id !== id &&
@@ -417,7 +574,7 @@ function eventForm(
             ').'
           : ''
     $('availability').textContent =
-      issue || people[r] + ' is available for this slot.'
+      issue || people[r] + ' has no conflicting CRM booking.'
     $('availability').className = issue ? 'danger' : 'good'
     $('err').textContent = ''
     return issue
@@ -447,16 +604,110 @@ function eventInfo(id) {
   openForm(
     e.title,
     `<div class="line"><b>${dateLine(e)}</b> · ${zone()}<p>${people[e.rep]} · ${eventTypes[e.type]} ${l ? ' · ' + esc(l.name) : ''}</p></div><p class="line">${esc(e.notes) || 'No notes yet.'}</p>
- ${e.url ? '<p class="line">' + esc(new URL(e.url).hostname) + '</p>' : ''}
- <div class="row line">${e.type === 1 && l?.owner === e.rep && e.date + 'T' + e.start <= now() ? completeDemoAction(l) : ''}${join(e)}${action('download', 'Calendar file (.ics)', 'exportBooking(' + id + ')')}${e.url ? action('copy', 'Copy link', 'copyText(eventById(' + id + ').url)') : ''}${role === 2 ? '' : action('pencil', 'Edit', 'eventForm(0,' + id + ')')}${l && role !== 2 && l.owner === e.rep ? action('phone', 'Log call', 'callForm(' + e.lead + ')') : ''}</div>
+ ${e.type !== 2 ? invitationPanel(e) : e.googleId ? `<small>Google Calendar · ${esc(e.organizer)} · ${e.synced === e.revision ? 'Synced' : 'Update pending'}</small>${role !== 2 && e.synced !== e.revision ? btn('Retry Google sync', 'modal.close();sendBooking(eventById(' + e.id + '))') : ''}` : role === 2 ? '' : `<a class="button" target="_blank" rel="noopener noreferrer" href="${esc(invitations.calendarUrl(inviteData(e)))}">Open Google Calendar draft</a>`}
+ <div class="row line">${e.type === 1 && l?.owner === e.rep && e.date + 'T' + e.start <= now() ? completeDemoAction(l) : ''}${e.url || e.type === 2 ? join(e) : btn('Practice room', 'practice(' + id + ')')}${action('download', 'Calendar file (.ics)', 'exportBooking(' + id + ')')}${e.url ? action('copy', 'Copy link', 'copyText(eventById(' + id + ').url)') : ''}${role === 2 ? '' : action('pencil', 'Edit', 'eventForm(0,' + id + ')')}${l && role !== 2 && l.owner === e.rep ? action('phone', 'Log call', 'callForm(' + e.lead + ')') : ''}</div>
  ${role !== 2 ? action('trash-2', 'Remove booking', 'removeMeeting(' + id + ')', 'ghost danger') : ''}`,
   )
 }
-function removeMeeting(id) {
+function addMeetingContact() {
+  const f = $('editor').elements
+  const email = db.list[+f.lead.value]?.email
+  if (!email)
+    return error(
+      'Select a lead with a contact email or enter the guest address.',
+    )
+  try {
+    f.guests.value = invitations.guests(f.guests.value + ',' + email).join(', ')
+    $('err').textContent = ''
+  } catch (err) {
+    error(err.message)
+  }
+}
+function inviteData(e) {
+  return {
+    ...e,
+    guests: e.guests || [],
+    zone: e.zone || zone(),
+    startAt: e.startAt || invitations.time(e.date, e.start),
+    endAt: e.endAt || invitations.time(e.date, e.end),
+  }
+}
+function invitationPanel(e) {
+  const invite = inviteData(e)
+  return `<section class="googleInvite"><b>Invitation details</b>
+    <p class="invitePreview">${esc(invitations.text(invite))}</p>
+    <small>Guests · ${esc(invite.guests.join(', ') || 'None added')}</small>
+    <div class="row">${action('copy', 'Copy invitation', 'copyText(invitations.text(inviteData(eventById(' + e.id + '))))')}
+    ${role === 2 || e.googleId ? '' : `<a class="button primary" target="_blank" rel="noopener noreferrer" href="${esc(invitations.calendarUrl(invite))}">Open Google Calendar ${svg('arrow-up-right', 15)}</a>`}</div>
+    ${
+      e.googleId
+        ? `<small>Organizer · ${esc(e.organizer)} · ${e.synced === e.revision ? 'Synced' : 'Update pending'}</small>
+    ${role !== 2 && e.synced !== e.revision ? btn('Retry Google sync', 'modal.close();sendBooking(eventById(' + e.id + '))') : ''}`
+        : role === 2
+          ? ''
+          : `<small>Opens a new draft. Confirm the host account and guests, ${e.url ? '' : 'choose Add Google Meet video conferencing, '}then save and send in Google. For changes, edit the existing event in Google Calendar.</small>
+    ${!e.url ? action('link', 'Paste Meet link', 'attachMeet(' + e.id + ')') : ''}`
+    }
+    </section>`
+}
+function attachMeet(id) {
+  const e = eventById(id)
+  if (role === 2 || !e || !mayAssign(e.rep) || e.type === 2) return
+  openForm(
+    'Add Google Meet link',
+    field(
+      'url',
+      'Link from Google Calendar',
+      '',
+      'url',
+      'required placeholder="https://meet.google.com/abc-defg-hij"',
+    ),
+    (d) => {
+      const url = new URL(d.url)
+      if (
+        url.origin !== 'https://meet.google.com' ||
+        url.username ||
+        url.password ||
+        !/^\/[a-z]+-[a-z]+-[a-z]+\/?$/i.test(url.pathname)
+      )
+        return error('Paste the Google Meet joining link from your event.')
+      e.url = url.origin + url.pathname
+      commit('Meet link saved')
+      eventInfo(id)
+    },
+    'Save link',
+  )
+}
+async function removeMeeting(id) {
+  const booking = eventById(id)
+  if (
+    role === 2 ||
+    !booking ||
+    !mayAssign(booking.rep) ||
+    syncingMeetings.has(booking)
+  )
+    return
+  if (booking.googleId) {
+    if (!confirm('Cancel this Google Calendar meeting and notify guests?'))
+      return
+    const workspace = db
+    syncingMeetings.add(booking)
+    try {
+      await googleCalendar.sync(booking, true)
+      if (workspace !== db) return
+      db.events = db.events.filter((e) => e.id !== id)
+      commit('Meeting cancelled')
+    } catch (err) {
+      toast(err.message)
+    } finally {
+      syncingMeetings.delete(booking)
+    }
+    return
+  }
   if (
     role !== 2 &&
     confirm(
-      'Remove this calendar booking? The linked lead stays in its current stage.',
+      'Remove this CRM booking? The lead stays in its current stage. Cancel any Google Calendar event separately.',
     )
   ) {
     db.events = db.events.filter((e) => e.id !== id)

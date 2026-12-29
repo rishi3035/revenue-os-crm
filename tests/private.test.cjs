@@ -23,6 +23,7 @@ test('approval, authorization, team scope, callbacks and session revocation', as
   const server = createService({
     origin,
     admin,
+    googleClientID: 'test.apps.googleusercontent.com',
     filename: ':memory:',
     mail: async (to, subject, body) => inbox.set(to, body),
   })
@@ -150,6 +151,52 @@ test('approval, authorization, team scope, callbacks and session revocation', as
   assert.equal((await board(exec)).length, 1)
   const [saved] = await board(lead)
   assert.equal(saved.note, deal.note)
+  const booking = {
+    product,
+    expectedOwner: request.id,
+    deal: saved.id,
+    title: 'Demo',
+    zone: 'Asia/Kolkata',
+    startAt: Date.UTC(2035, 3, 15, 4),
+    endAt: Date.UTC(2035, 3, 15, 5),
+    organizer: 'personal@example.org',
+    guests: 'tpo@example.org, TPO@example.org',
+  }
+  await post('booking', booking, other, 403)
+  const meeting = await post('booking', booking, rep)
+  assert.equal(meeting.owner, request.id)
+  assert.deepEqual(meeting.guests, ['tpo@example.org'])
+  assert.equal(meeting.organizer, 'personal@example.org')
+  await post('booking', booking, rep, 409)
+  const ref = { id: meeting.id, revision: meeting.revision, product }
+  for (const cookie of [lead, other, exec]) {
+    assert.deepEqual((await post('board', { product }, cookie)).meetings, [])
+    for (const action of ['booking', 'remove-meeting', 'finish-meeting'])
+      await post(action, ref, cookie, 403)
+  }
+  await post(
+    'booking',
+    { ...booking, ...ref, organizer: 'company@example.org' },
+    rep,
+    409,
+  )
+  const updated = await post(
+    'booking',
+    { ...booking, ...ref, guests: 'new@example.org' },
+    rep,
+  )
+  assert.equal(updated.googleId, meeting.googleId)
+  await post('remove-meeting', ref, rep, 409)
+  await post('remove-meeting', { ...ref, revision: updated.revision }, rep)
+  const block = await post('booking', { ...booking, block: true }, rep)
+  assert.deepEqual(block.guests, [])
+  assert.ok(!block.url && !block.deal)
+  await post(
+    'remove-meeting',
+    { ...ref, id: block.id, revision: block.revision },
+    rep,
+  )
+
   assert.equal((await post('board', { product: 'HMW' }, rep)).deals.length, 0)
   await post(
     'save',
@@ -223,6 +270,9 @@ test('private routes require a trusted origin and an active session', async (t) 
     'approve',
     'delete',
     'email',
+    'booking',
+    'finish-meeting',
+    'remove-meeting',
   ]) {
     assert.equal((await post(action, { role: 'Admin' })).status, 401)
   }
@@ -234,6 +284,52 @@ test('private routes require a trusted origin and an active session', async (t) 
   for (const attr of ['__Host-', 'Secure', 'HttpOnly', 'SameSite=Strict'])
     assert.ok(header.includes(attr))
   const session = header.split(';')[0]
+  const workspace = await (
+    await post('board', { product: 'HMW' }, session)
+  ).json()
+  assert.equal(workspace.googleClientID, '')
+  const draft = {
+    product: 'HMW',
+    title: 'Placement team demo',
+    zone: 'Asia/Kolkata',
+    expectedOwner: workspace.me.id,
+    guests: 'tpo@example.org',
+    startAt: Date.UTC(2035, 3, 15, 4),
+    endAt: Date.UTC(2035, 3, 15, 5),
+  }
+  assert.equal(
+    (
+      await post(
+        'booking',
+        { ...draft, organizer: 'host@example.org' },
+        session,
+      )
+    ).status,
+    403,
+  )
+  const savedDraft = await (await post('booking', draft, session)).json()
+  assert.equal(savedDraft.title, draft.title)
+  assert.ok(!savedDraft.googleId && !savedDraft.organizer)
+  const editDraft = {
+    ...draft,
+    id: savedDraft.id,
+    revision: savedDraft.revision,
+  }
+  assert.equal(
+    (
+      await post(
+        'booking',
+        { ...editDraft, url: 'https://example.org/' },
+        session,
+      )
+    ).status,
+    400,
+  )
+  const url = 'https://meet.google.com/abc-defg-hij'
+  assert.equal(
+    (await (await post('booking', { ...editDraft, url }, session)).json()).url,
+    url,
+  )
   assert.equal(
     (await post('users', {}, session, 'https://outside.example')).status,
     403,

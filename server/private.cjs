@@ -52,7 +52,13 @@ function sendMail(to, subject, body) {
   })
 }
 
-function createService({ filename, origin, admin, mail = sendMail }) {
+function createService({
+  filename,
+  origin,
+  admin,
+  mail = sendMail,
+  googleClientID = process.env.GOOGLE_CLIENT_ID || '',
+}) {
   const secure = origin.startsWith('https://')
   check(
     new URL(origin).origin === origin &&
@@ -79,6 +85,17 @@ function createService({ filename, origin, admin, mail = sendMail }) {
       'active',
     )
   }
+  const meetings = require('./meetings.cjs').createMeetings({
+    db,
+    check,
+    field,
+    address,
+  })
+  check(
+    !googleClientID ||
+      /^[-a-z0-9]+\.apps\.googleusercontent\.com$/i.test(googleClientID),
+    'Invalid Google web client ID',
+  )
   const limits = new Map()
   function cleanup() {
     run('DELETE FROM tickets WHERE expires<=?', Date.now())
@@ -201,6 +218,15 @@ function createService({ filename, origin, admin, mail = sendMail }) {
     )
     check(me, 'Sign in again', 401)
     const user = (id) => get('SELECT * FROM users WHERE id=?', id)
+    if (['booking', 'finish-meeting', 'remove-meeting'].includes(action)) {
+      if (action === 'booking')
+        check(
+          d.expectedOwner === me.id,
+          'CRM account changed. Reload before booking.',
+        )
+      if (d.organizer) check(googleClientID)
+      return meetings.change(me.id, action, d)
+    }
     if (action === 'board' || action === 'save') {
       check(['CampusOS', 'HMW'].includes(d.product), 'Unknown workspace', 400)
       if (action === 'board') {
@@ -210,6 +236,8 @@ function createService({ filename, origin, admin, mail = sendMail }) {
         const ids = new Set(people.map((u) => u.id))
         return {
           me,
+          googleClientID,
+          meetings: meetings.list(me.id, d.product),
           people,
           deals: all(
             'SELECT * FROM deals WHERE product=? ORDER BY due IS NULL, due, id',
@@ -326,6 +354,15 @@ function createService({ filename, origin, admin, mail = sendMail }) {
         'Reassign all leads in both products first',
         409,
       )
+      check(
+        !get(
+          'SELECT id FROM meetings WHERE owner=? AND endAt>?',
+          target.id,
+          Date.now(),
+        ),
+        'Cancel or move upcoming meetings before deleting this account.',
+        409,
+      )
       run('DELETE FROM users WHERE id=?', target.id)
     } else if (action === 'suspend' || action === 'restore') {
       check(target.state === (action === 'restore' ? 'suspended' : 'active'))
@@ -364,6 +401,9 @@ function createService({ filename, origin, admin, mail = sendMail }) {
     ['/private.js', 'private.js'],
     ['/private.css', 'private.css'],
     ['/stages.js', '../src/stages.js'],
+    ['/invitations.js', '../src/invitations.js'],
+    ['/google-calendar.js', '../src/google-calendar.js'],
+    ['/meetings.js', 'meetings.js'],
   ])
   const server = http.createServer(async (req, res) => {
     res.setHeader('Cache-Control', 'no-store')
@@ -371,7 +411,10 @@ function createService({ filename, origin, admin, mail = sendMail }) {
     res.setHeader('X-Content-Type-Options', 'nosniff')
     res.setHeader(
       'Content-Security-Policy',
-      "default-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+      "default-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self';" +
+        (googleClientID
+          ? " script-src 'self' https://accounts.google.com/gsi/; frame-src 'self' https://accounts.google.com/gsi/; connect-src 'self' https://accounts.google.com/gsi/ https://www.googleapis.com; style-src 'self' https://accounts.google.com/gsi/style"
+          : ''),
     )
     try {
       const path = req.url.split('?')[0]

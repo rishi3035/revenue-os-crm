@@ -14,8 +14,9 @@ Replace the example addresses and origin. Create the database directory first an
 
 1. Open the CRM homepage at / and select **Sign in** or open /login with the bootstrap email. Click the email link and choose Continue. Links expire after 15 minutes and work once. Sessions expire after eight hours.
 2. On /workspace, choose **Create account** to send an invitation. Open **Accounts** at /users to manage users within your scope. Applicants can use /request. Review the email and identity independently before approving, especially for privileged roles. The administrator selects the role and team. Team names match exactly across both products.
-3. Use the directory to resend invitations, send a plain-text email or suspend or restore access. Only administrators can approve or decline requests and delete accounts. Suspension revokes sessions and outstanding links. Reassign leads in both products before deletion. Administrators cannot suspend or delete themselves. If invitation delivery fails after saving a user, fix mail delivery and resend the invitation.
+3. Use the directory to resend invitations, send a plain-text email or suspend or restore access. Only administrators can approve or decline requests and delete accounts. Suspension revokes sessions and outstanding links. Reassign leads in both products and resolve upcoming meetings before deletion. Administrators cannot suspend or delete themselves. If invitation delivery fails after saving a user, fix mail delivery and resend the invitation.
 4. Switch between CampusOS and HMW. Use Edit / move or drag a lead to Follow up later, choose a future time and add a note. Times display in each browser’s local time zone. Check Callbacks for due and upcoming calls. Refresh to see other users’ changes. Reminders are in-app.
+5. Use **Meetings** to book a demo or block time. All roles manage their own meetings. Employees can sign in to the CRM with a Zoho work mailbox and use a separate personal Google account to host calls. Follow the [Google Calendar and Meet guide](GOOGLE_CALENDAR.md) to enable automatic invitations or use Calendar drafts without configuration.
 
 | Role | Lead access in both products | User administration |
 | --- | --- | --- |
@@ -26,7 +27,7 @@ Replace the example addresses and origin. Create the database directory first an
 
 The server reads the current role and team from SQLite on each authenticated request. It enforces the scope on reads and changes, regardless of the role or team sent by the browser. Account requests never grant permissions. An approved user signs in through their own mailbox. Restrict access to the mail server and do not log sign-in links.
 
-The private service provides accounts and shared pipelines. It starts with empty pipelines and does not import browser data. The original dashboards, attendance, payroll and training tools remain separate demo features. GitHub Pages cannot host the private service. Keep real data out of the demo.
+The private service provides accounts, shared pipelines and private employee bookings. It starts with empty pipelines and does not import browser data. The original dashboards, attendance, payroll and training tools remain separate demo features. GitHub Pages cannot host the private service. Keep real data out of the demo.
 
 Run `node --test tests/private.test.cjs` with Node 24. Tests use an in-memory database and a fake mail transport.
 

@@ -179,6 +179,7 @@ function switchTheme() {
   }
 }
 function login(p = -1) {
+  googleCalendar.disconnect()
   reportMotion.disconnect()
   stopSession()
   focusSet = null
@@ -212,6 +213,7 @@ function commit(message = 'Changes saved') {
       ? message
       : 'Storage unavailable. Changes only last until you reload.',
   )
+  return saved
 }
 function toast(t) {
   $('toast').textContent = t

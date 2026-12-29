@@ -312,6 +312,7 @@ function seed(from = 0, list = [], logs = []) {
   }
 }
 function enter(r, id = 0, explicit = false) {
+  googleCalendar.disconnect()
   stopSession()
   focusSet = null
   profileId = id

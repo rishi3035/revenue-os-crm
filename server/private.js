@@ -10,6 +10,8 @@ let product = preferred === 'HMW' ? 'HMW' : 'CampusOS',
   deals,
   users,
   queue = false,
+  meetingView = false,
+  bookings = [],
   timer
 const escapeHTML = (value) =>
   String(value ?? '')
@@ -286,16 +288,21 @@ async function refresh() {
   const version = ++generation
   const result = await api('board', { product })
   if (version !== generation) return
-  ;({ me, people, deals } = result)
+  if (me && me.id !== result.me.id) {
+    googleCalendar.disconnect()
+    return location.reload()
+  }
+  ;({ me, people, deals, meetings: bookings } = result)
   document.querySelector('header').hidden = false
   const manager = accountPolicy.rolesFor(me).length > 0
   document.querySelector('nav').innerHTML =
     escapeHTML(me.name) +
     ' · ' +
     me.role +
-    '<a href="/workspace?product=' +
-    product +
-    '">Pipeline</a>' +
+    (path === '/workspace'
+      ? button('pipeline', 'Pipeline')
+      : '<a href="/workspace?product=' + product + '">Pipeline</a>') +
+    button('meetings', 'Meetings') +
     (manager
       ? '<a href="/users?product=' +
         product +
@@ -303,6 +310,10 @@ async function refresh() {
         button('add', 'Create account', '', 'primary')
       : '') +
     button('logout', 'Sign out')
+  if (meetingView) {
+    googleCalendar.configure(result.googleClientID)
+    return meetingPage()
+  }
   if (path === '/users') {
     if (!manager) return location.replace('/workspace?product=' + product)
     users = await api('users')
@@ -321,7 +332,11 @@ document.addEventListener('click', async (event) => {
   const user = users?.find((u) => u.id === id)
   try {
     switch (action) {
+      case 'meetings':
+        meetingView = true
+        break
       case 'logout':
+        googleCalendar.disconnect()
         await api('logout')
         location.replace('/login')
         return
@@ -338,13 +353,14 @@ document.addEventListener('click', async (event) => {
         queue = true
         break
       case 'pipeline':
+        meetingView = false
         queue = false
         break
       case 'product':
-        location.assign(
-          '/workspace?product=' + (product === 'HMW' ? 'CampusOS' : 'HMW'),
-        )
-        return
+        product = product === 'HMW' ? 'CampusOS' : 'HMW'
+        history.replaceState(null, '', path + '?product=' + product)
+        queue = false
+        break
       case 'add':
         return account()
       case 'approve':

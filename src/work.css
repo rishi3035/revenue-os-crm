@@ -544,3 +544,19 @@ button.plain.staffLabel {
     max-width: 160px;
   }
 }
+
+.googleInvite {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+  padding: 15px;
+  border: 1px solid var(--stroke);
+  border-radius: 15px;
+  background: var(--rail);
+  overflow-wrap: anywhere;
+}
+.googleInvite b { display: flex; align-items: center; gap: 8px }
+.googleInvite :is(label, p, small) { margin: 0 }
+.invitePreview { white-space: pre-line; overflow-wrap: anywhere }
+.meetSetup { margin: 6px }
+.meetSetup[hidden] { display:none }

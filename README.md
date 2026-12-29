@@ -2,7 +2,7 @@
 
 [CRM homepage](https://rishi3035.github.io/revenue-os-crm/) · [Sign in](https://rishi3035.github.io/revenue-os-crm/#login) · [Request access](https://rishi3035.github.io/revenue-os-crm/#request) · [Executive dashboard](https://rishi3035.github.io/revenue-os-crm/Dashboard.html)
 
-**Private team workspace** · [Setup and permissions](server/PRIVATE.md). Run the private service for email sign-in, account requests, admin tools and a shared pipeline. The links above open the public demo.
+**Private team workspace** · [Setup and permissions](server/PRIVATE.md). Run the private service for email sign-in, account requests, admin tools, shared pipelines and employee meetings. The links above open the public demo.
 
 ## Try account management
 
@@ -76,6 +76,10 @@ Employees and team leads can choose **Log call** from Overview, Today or the lea
 
 A booked demo offers a calendar slot. In Meetings use the top date button to jump to a day. Select a free slot, New meeting or Block time. Bookings use the browser’s time zone and check for overlaps per employee. Enter an HTTPS invitation link for quick joining. Without one, Join demo opens a local note-taking room. Download a calendar file for an individual booking. Meeting notes are excluded from the file.
 
+**Google Calendar and Meet** · Keep the CRM work email and use a separate personal Gmail account for demos. In the public demo, open **Meetings → New demo**, select a verified lead, add guests and choose **Save & set up Meet → Open Google Calendar**. Check the organizer, add Meet, then save and send in Google. Paste the link back in the CRM and use **Copy invitation** to share with the TPO. Use fictional details only. Google receives event details and guest addresses when you open the draft.
+
+For automatic Meet links, invitations, busy blocks and updates from the private CRM, follow the [Google Calendar setup and Workspace migration guide](server/GOOGLE_CALENDAR.md). A shared OAuth web client ID enables employees to connect their own calendar. Existing events stay with their original organizer. The public demo ships in draft mode.
+
 ## Read the dashboard
 
 The executive overview keeps bookings, monthly target and open issues visible. Employee results, pipeline and recent calls open in full below the chart. Select a heading to collapse or reopen it. Employees and leads see callbacks and an Open Today shortcut above revenue. The date filter controls the revenue chart, period totals, employee comparison and recent calls. Today and Yesterday compare two individual days. Longer ranges cover 7 days, 30 days, 13 weeks, 6 months or 12 months. Month-based ranges include the current partial month. The prior series shows the preceding period. Hover or use the arrow keys to inspect the chart. Select a point, plan or revenue figure for the underlying deals.
@@ -89,8 +93,10 @@ Open `index.html` or run `python3 -m http.server 4173 --directory docs` and visi
 The Playwright checks use isolated browser contexts, Python Playwright and Chromium at `/usr/bin/chromium`. Set `CRM_URL` to test another local port.
 
 ```sh
-node tests/attendance.cjs
-node tests/playbook.cjs
+node --test tests/*.cjs
+python3 tests/accounts.py
+python3 tests/google_meet.py
+python3 tests/daily.py
 python3 tests/playbook.py
 python3 tests/dummy.py
 python3 tests/presence.py

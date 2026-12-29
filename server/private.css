@@ -231,3 +231,11 @@ header nav a:hover {
     padding: 18px;
   }
 }
+.inviteText {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+main article + h2,
+main details {
+  margin-top: 24px;
+}

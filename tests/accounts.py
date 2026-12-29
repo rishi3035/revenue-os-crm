@@ -4,6 +4,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 from playwright.sync_api import sync_playwright
+from google_meet import mock_google
 
 root = Path(__file__).resolve().parents[1]
 with tempfile.TemporaryDirectory() as temp, sync_playwright() as p:
@@ -15,7 +16,7 @@ with tempfile.TemporaryDirectory() as temp, sync_playwright() as p:
         const origin = 'http://127.0.0.1:' + port
         const mail = async (to, subject, body) =>
           fs.writeFileSync(process.env.OUTBOX + '/' + to, body)
-        createService({filename:':memory:',origin,mail,admin:'admin@example.org'})
+        createService({filename:':memory:',origin,mail,admin:'admin@example.org',googleClientID:'test.apps.googleusercontent.com'})
           .listen(port,'127.0.0.1',()=>console.log(origin))
     """], cwd=root, env=dict(os.environ, OUTBOX=temp), stdout=subprocess.PIPE, text=True)
     try:
@@ -110,6 +111,32 @@ with tempfile.TemporaryDirectory() as temp, sync_playwright() as p:
         emp.locator('[data-stage="13"] [data-lead]').wait_for()
         click(emp,'Refresh')
         emp.get_by_text('After the semester').wait_for()
+        account,calendar,writes = mock_google(emp)
+        with emp.expect_response('https://accounts.google.com/gsi/client') as script:
+            click(emp,'Meetings')
+        script.value.finished()
+        click(emp,'Connect Google Calendar')
+        emp.get_by_text('Google Calendar · personal@example.org',exact=True).wait_for()
+        assert 'rep@example.org' in emp.locator('main').inner_text()
+        click(emp,'Pipeline')
+        emp.locator('.board').wait_for()
+        click(emp,'Meetings')
+        emp.get_by_text('Google Calendar · personal@example.org',exact=True).wait_for()
+        click(emp,'New demo')
+        emp.locator('[name=deal]').select_option(index=1)
+        emp.locator('[name=guests]').fill('guest@example.org')
+        emp.locator('[name=date]').fill('2036-03-04')
+        emp.locator('[name=start]').fill('10:00')
+        emp.locator('[name=end]').fill('11:00')
+        click(emp,'Create Meet & invite')
+        emp.get_by_text('Join Meet',exact=True).wait_for()
+        assert len(calendar) == 1 and len(writes) == 1
+        emp.once('dialog',lambda d:d.accept())
+        click(emp,'Cancel on Google')
+        emp.get_by_text('No upcoming bookings.').wait_for()
+        assert len(calendar) == 0
+        click(emp,'Pipeline')
+        emp.locator('.board').wait_for()
         lead.on('dialog',lambda d:d.accept())
         click(lead,'Suspend')
         lead.get_by_text('Restore',exact=True).wait_for()
