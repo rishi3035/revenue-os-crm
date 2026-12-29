@@ -77,13 +77,53 @@ const accessUI = (() => {
         <small>${index ? 'Startups & agencies' : 'Colleges & universities'}</small></span>${arrow}</a>`,
       )
       .join('')
-    const intro = `<section class="entryIntro"><div class="entryKicker">AIVI &nbsp; / &nbsp; Sales CRM</div>
-      <h1>Your sales<br><em>workspace.</em></h1>
-      <p>Manage leads, schedule callbacks and track revenue across CampusOS and HMW.</p>
-      ${landing ? '<div class="entryLinks">' + links(login, request) + '</div>' : ''}</section>`
-    const picker = `<section class="entryPanel"><h2>${demo ? 'Explore the demo' : 'Choose your workspace'}</h2>
-      ${choices}${demo ? '<a class="adminDemo" href="#admin">Open admin demo ' + arrow + '</a>' : ''}
+    const copy = isRequest
+      ? ['Join your', 'team.']
+      : reset
+        ? ['Recover', 'access.']
+        : ['Welcome', 'back.']
+    const sculpture = `<div class="sculpt"><canvas aria-hidden="true"></canvas><button class="spinSwitch" type="button" aria-label="Pause animation" title="Pause animation">Ⅱ</button></div>`
+    const intro = `<section class="entryIntro"><div class="entryKicker">AIVI Sales CRM</div>
+      <h1>${landing ? 'Revenue' : copy[0]}<br><em>${landing ? 'in motion.' : copy[1]}</em></h1>
+      ${
+        landing
+          ? `<p>Move leads forward, schedule demos and track every deal across CampusOS and HMW.</p>
+      <div class="entryLinks">${links(login, request)}</div>`
+          : sculpture
+      }</section>`
+    const picker = `<section class="entryPanel spaces" id="spaces"><div class="entryKicker">Workspaces</div><h2>${demo ? 'Explore the demo' : 'Choose your workspace'}</h2>
+      <div class="spaceGrid">${choices}</div>${demo ? '<a class="adminDemo" href="#admin">Open admin demo ' + arrow + '</a>' : ''}
       </section>`
+    const steps = [
+      [
+        'Pipeline',
+        'Know the next move.',
+        'Open a lead to see its history, change its stage or set a follow-up.',
+        'CampusOS',
+        'Follow-up call',
+        'Email sent',
+        'Demo scheduled',
+      ],
+      [
+        'Meetings',
+        'Turn a call into a demo.',
+        'Log the conversation, find a free slot and share the Meet invitation from the booking.',
+        'Calendar',
+        '10:00   Discovery call',
+        '11:30   Product demo',
+        '14:00   Pilot review',
+      ],
+      [
+        'Overview',
+        'See what closed.',
+        'Compare booked revenue with monthly targets. Drill into results by department or employee.',
+        'Monthly target',
+        '₹12L booked',
+        '₹15L target',
+        '80% reached',
+      ],
+    ]
+    const tour = `<section class="flight" id="workflow"><div class="entryKicker">Workflow</div>${steps.map(([tag, title, desc, caption, ...rows], i) => `<article class="moment"><div><small>0${i + 1} &nbsp; / &nbsp; ${tag}</small><h2>${title}</h2><p>${desc}</p></div><div class="miniScene"><span>${caption} · Example</span>${rows.map((r, j) => `<div style="--j:${j}"><i></i>${r}</div>`).join('')}</div></article>`).join('')}</section>`
     const product = new URLSearchParams(location.search).get('product')
     const workspace = `<label>Workspace<select name="workspace"><option value="0">CampusOS</option><option value="1" ${product === 'HMW' ? 'selected' : ''}>HMW</option></select></label>`
     const fields = token
@@ -100,12 +140,14 @@ const accessUI = (() => {
       <div class="entrySwitch">${isRequest || token || reset || savedDemo ? '<a href="' + login + '">Back to sign in</a>' : 'Need an account? <a href="' + request + '">Request access</a>'}</div>
       ${demo && credentials ? '<a class="adminDemo" href="#demo-login">Open a demo account ' + arrow + '</a>' : ''}
       </section>`
-    root.innerHTML = `<div class="crmEntry">
+    root.innerHTML = `<div class="crmEntry ${landing ? 'front' : 'gateway'}">
       <div class="entryHead"><a href="${home}" class="entryLogo">${logo}</a>
-      ${landing ? '' : '<a class="homeLink" href="' + home + '">Home</a>'}${theme}</div>
-      <div class="entryMain">${intro}${landing ? picker : form}</div>
+      ${landing ? `<nav><button data-scroll="workflow">Workflow</button><button data-scroll="spaces">Workspaces</button></nav><a class="navLogin" href="${login}">Sign in ${arrow}</a>` : '<a class="homeLink" href="' + home + '">Home</a>'}${theme}</div>
+      <div class="entryMain">${intro}${landing ? sculpture : form}</div>
+      ${landing ? `<div class="scrollBar"><button data-scroll="workflow">${arrow} Scroll to explore</button><span>CampusOS &nbsp; / &nbsp; HMW</span></div>${tour}${picker}<div class="closeout"><h2>Ready to get started?</h2><div class="entryLinks">${links(login, request)}</div></div>` : ''}
       <div class="entryFoot"><span>${demo ? 'Browser demo · Use fictional details only. No emails are sent.' : 'Private workspace · Access by invitation'}</span>
       ${demo && isRequest ? '<a href="#admin">Review demo requests</a>' : ''}</div></div>`
+    animateEntry(root.querySelector('.crmEntry'))
     const target = root.querySelector('form')
     if (!target) return
     const secret = target.elements.password
@@ -231,3 +273,164 @@ const accessUI = (() => {
   }
   return { entry, accountForm, bindRole, directory }
 })()
+
+// A trefoil swept with circular copper ribs, projected from 3D into the canvas.
+function animateEntry(host) {
+  const canvas = host.querySelector('canvas'),
+    ctx = canvas.getContext('2d')
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+  const control = host.querySelector('.spinSwitch')
+  const abort = new AbortController(),
+    options = { signal: abort.signal, passive: true }
+  let paused = reduce.matches,
+    phase = 0,
+    last = 0,
+    frame = 0,
+    x = 0,
+    y = 0,
+    px = 0,
+    py = 0,
+    scroll = 0,
+    travel = 0
+  const moments = [...host.querySelectorAll('.moment,.spaces,.closeout')]
+  const { cos, sin, hypot, PI } = Math
+  function render() {
+    const w = canvas.clientWidth
+    if (!w || !ctx) return
+    const size = Math.round(w * Math.min(devicePixelRatio, 1.8))
+    if (canvas.width !== size) canvas.width = canvas.height = size
+    ctx.setTransform(size / 8, 0, 0, size / 8, size / 2, size / 2)
+    ctx.clearRect(-4, -4, 8, 8)
+    const a = 0.34 + sin(phase) * 0.32 + py * 0.38 + travel * 0.92,
+      b = -0.25 + cos(phase * 0.88) * 0.22 + px * 0.43,
+      c = 0.43 + phase * 0.28 + travel * 1.4
+    const points = []
+    for (let k = 0; k < 308; k++) {
+      const t = (2 * PI * k) / 308
+      const u = sin(t) + 2 * sin(t * 2),
+        v = cos(t) - 2 * cos(t * 2),
+        z = -1.13 * sin(3 * t)
+      const Y = v * cos(a) - z * sin(a),
+        Z = v * sin(a) + z * cos(a)
+      const X = u * cos(b) + Z * sin(b)
+      points.push([
+        X * cos(c) - Y * sin(c),
+        X * sin(c) + Y * cos(c),
+        Z * cos(b) - u * sin(b),
+      ])
+    }
+    const disks = points
+      .map(([x, y, z], i) => {
+        const n = points[(i + 1) % 308],
+          p = points[(i + 307) % 308]
+        const dx = n[0] - p[0],
+          dy = n[1] - p[1],
+          dz = n[2] - p[2]
+        const angle = Math.atan2(dy, dx)
+        const scale = 13 / (13 - z)
+        return {
+          x: x * scale,
+          y: y * scale,
+          z,
+          angle,
+          r: 0.81 * scale,
+          tilt: Math.abs(dz) / hypot(dx, dy, dz),
+        }
+      })
+      .sort((a, b) => a.z - b.z)
+    for (const { x, y, z, angle, r, tilt } of disks) {
+      const light = Math.min(1, 0.57 + 0.19 * z + 0.14 * cos(angle * 2 + phase))
+      ctx.beginPath()
+      ctx.ellipse(x, y, r * (tilt + 0.046), r, angle, 0, 2 * PI)
+      const f = angle + PI / 2
+      const grad = ctx.createLinearGradient(
+        x - cos(f) * r,
+        y - sin(f) * r,
+        x + cos(f) * r,
+        y + sin(f) * r,
+      )
+      grad.addColorStop(0, '#ffb674')
+      grad.addColorStop(0.065, '#a1441b')
+      grad.addColorStop(0.31, '#3c130e')
+      grad.addColorStop(0.65, '#160c10')
+      grad.addColorStop(0.88, '#6d2613')
+      grad.addColorStop(1, '#ff9953')
+      ctx.fillStyle = grad
+      ctx.fill()
+      ctx.strokeStyle = `rgba(255,${Math.floor(106 + 94 * light)},${Math.floor(48 + 93 * light)},${0.19 + 0.8 * light})`
+      ctx.lineWidth = 0.0135
+      ctx.stroke()
+    }
+  }
+  function play(now) {
+    frame = 0
+    if (!host.isConnected || document.hidden) return
+    if (!paused) {
+      if (last && now - last < 32) {
+        frame = requestAnimationFrame(play)
+        return
+      }
+      travel = scroll
+      phase += Math.min(50, now - last) * 0.00054
+      px += (x - px) * 0.08
+      py += (y - py) * 0.08
+    }
+    last = now
+    render()
+    if (!paused && scroll < 1) frame = requestAnimationFrame(play)
+  }
+  function refresh() {
+    scroll = Math.min(1, Math.max(0, window.scrollY / innerHeight))
+    for (const el of moments)
+      el.classList.toggle(
+        'arrive',
+        reduce.matches || el.getBoundingClientRect().top < innerHeight * 0.94,
+      )
+    if (!frame) frame = requestAnimationFrame(play)
+  }
+  function label() {
+    control.textContent = paused ? '▶︎' : 'Ⅱ'
+    control.title = paused ? 'Play animation' : 'Pause animation'
+    control.setAttribute('aria-label', control.title)
+  }
+  control.onclick = () => {
+    paused = !paused
+    label()
+    refresh()
+  }
+  for (const btn of host.querySelectorAll('[data-scroll]'))
+    btn.onclick = () =>
+      host
+        .querySelector('#' + btn.dataset.scroll)
+        .scrollIntoView({ behavior: reduce.matches ? 'instant' : 'smooth' })
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      x = e.clientX / innerWidth - 0.5
+      y = e.clientY / innerHeight - 0.5
+    },
+    options,
+  )
+  for (const name of ['scroll', 'resize', 'pageshow'])
+    window.addEventListener(name, refresh, options)
+  document.addEventListener('visibilitychange', refresh, options)
+  reduce.addEventListener(
+    'change',
+    () => {
+      paused = reduce.matches
+      label()
+      refresh()
+    },
+    options,
+  )
+  const cleanup = new MutationObserver(() => {
+    if (!host.isConnected) {
+      cleanup.disconnect()
+      abort.abort()
+      cancelAnimationFrame(frame)
+    }
+  })
+  cleanup.observe(host.parentNode, { childList: true })
+  label()
+  refresh()
+}

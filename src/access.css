@@ -425,3 +425,384 @@
 .entryPanel :is(form, label, .passwordField, .passwordInput, input, select) {
   min-width: 0;
 }
+
+body .crmEntry {
+  --entryInk: #fff7ed;
+  --entryMuted: #c6bfbe;
+  --entryAccent: #ffab76;
+  --entryLine: #ffffff25;
+  --entryCard: #19171a;
+  --entryFill: #ffffff09;
+  background: #0f0e11;
+  overflow: clip;
+  isolation: isolate;
+  position: relative;
+}
+body.light .crmEntry {
+  background: #fff8ef;
+  --entryCard: #fffaf5;
+  --entryAccent: #ad461d;
+}
+.crmEntry * {
+  box-sizing: border-box;
+}
+.crmEntry .entryHead {
+  height: 92px;
+  padding: 0;
+  position: relative;
+  z-index: 2;
+  border-bottom: 1px solid var(--entryLine);
+}
+.crmEntry .entryHead nav {
+  display: flex;
+  gap: 30px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.crmEntry [data-scroll] {
+  background: none;
+  box-shadow: none;
+  border: 0;
+  font: inherit;
+  color: var(--entryMuted);
+  padding: 0;
+  cursor: pointer;
+}
+.crmEntry [data-scroll]:hover,
+.crmEntry .homeLink:hover {
+  color: var(--entryAccent);
+}
+.crmEntry .navLogin,
+.scrollBar button,
+.scrollBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.crmEntry .navLogin {
+  font-weight: 500;
+}
+.crmEntry .themeButton {
+  border: 1px solid var(--entryLine);
+  border-radius: 50%;
+  color: inherit;
+}
+.front .entryMain {
+  grid-template-columns: 46% 54%;
+  min-height: calc(100svh - 172px);
+  gap: 0;
+  padding: 0;
+}
+.front .entryIntro {
+  position: relative;
+  z-index: 1;
+  padding: 40px 0;
+}
+.crmEntry.front h1 {
+  font-size: clamp(72px, 8.45vw, 134px);
+  line-height: 0.98;
+  letter-spacing: -0.069em;
+  margin: 26px 0 30px;
+  font-weight: 500;
+}
+.crmEntry h1 em {
+  font:
+    italic 1.04em/0.97 Georgia,
+    serif;
+  letter-spacing: -0.067em;
+}
+.crmEntry .entryAction,
+.crmEntry .entryLink {
+  border-radius: 100px;
+  transition: background 0.25s;
+}
+.crmEntry .entryAction {
+  background: #ffae79;
+  border-color: #ffae79;
+  color: #24140b;
+}
+.crmEntry .entryAction:hover,
+.crmEntry .entryLink:hover {
+  background: #ffd2aa;
+  color: #24140b;
+}
+.sculpt {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1;
+  width: 110%;
+  margin-left: -4%;
+  align-self: center;
+}
+.front .sculpt {
+  width: min(110%, calc(100svh - 174px));
+  min-width: 80%;
+  justify-self: center;
+  margin: 0;
+}
+.sculpt:before {
+  content: '';
+  position: absolute;
+  inset: -15%;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse, #cc572235, transparent 67%),
+    radial-gradient(circle, #ffbd8c42 0.75px, transparent 1px) center/27px 27px;
+  mask-image: radial-gradient(ellipse, #000 35%, transparent 69%);
+}
+.sculpt canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.sculpt .spinSwitch {
+  position: absolute;
+  bottom: 8%;
+  right: 7%;
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  color: var(--entryInk);
+  border: 1px solid var(--entryLine);
+  background: var(--entryFill);
+  cursor: pointer;
+  font:
+    600 13px Outfit,
+    sans-serif;
+}
+.scrollBar {
+  min-height: 80px;
+  border-block: 1px solid var(--entryLine);
+  justify-content: space-between;
+}
+.scrollBar span,
+.scrollBar button[data-scroll],
+.moment small,
+.miniScene span {
+  font:
+    500 12px/1.5 Outfit,
+    sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--entryMuted);
+}
+.scrollBar svg {
+  transform: rotate(90deg);
+  color: var(--entryAccent);
+}
+.flight {
+  padding-top: 90px;
+}
+.moment {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 9%;
+  padding: 60px 0;
+  border-bottom: 1px solid var(--entryLine);
+}
+.moment small {
+  color: var(--entryAccent);
+}
+.crmEntry :is(.moment, .spaces, .closeout) h2 {
+  font-size: clamp(36px, 4.5vw, 74px);
+  line-height: 1.03;
+  letter-spacing: -0.05em;
+  font-weight: 500;
+  margin: 18px 0 26px;
+}
+.miniScene {
+  background: linear-gradient(145deg, #ee985322, transparent), var(--entryCard);
+  border: 1px solid var(--entryLine);
+  padding: clamp(22px, 3vw, 46px);
+  border-radius: 24px;
+}
+.miniScene div {
+  padding: 17px;
+  background: var(--entryFill);
+  border: 1px solid var(--entryLine);
+  border-radius: 12px;
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  white-space: pre;
+}
+.miniScene i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--entryAccent);
+}
+.miniScene div:nth-of-type(2) i {
+  background: #bc9dee;
+}
+.miniScene div:last-child i {
+  background: #63c7a1;
+}
+.crmEntry .spaces {
+  max-width: none;
+  width: 100%;
+  padding: 90px 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+.spaceGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.spaceGrid .productLink {
+  margin: 0 !important;
+  background: var(--entryCard);
+  padding: 20px;
+}
+.closeout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 60px 0;
+  border-block: 1px solid var(--entryLine);
+}
+.closeout .entryLinks {
+  margin: 0;
+}
+.crmEntry .gateway .entryPanel,
+.gateway .entryPanel {
+  border-radius: 24px;
+  box-shadow: 0 25px 80px #0002;
+}
+.gateway .entryMain {
+  grid-template-columns: 1fr 1fr;
+  gap: 6vw;
+}
+.gateway .entryIntro {
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.gateway .entryIntro h1 {
+  font-size: clamp(54px, 5.1vw, 80px);
+  position: relative;
+  z-index: 1;
+}
+.gateway .sculpt {
+  width: min(92%, 48vh);
+  margin: -6% 0 -3%;
+}
+.gateway .entryPanel h2 {
+  font-size: 36px;
+  font-weight: 500;
+}
+.gateway .entryPanel .entryAction {
+  border-radius: 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .entryIntro,
+  .gateway .entryPanel {
+    animation: frontIn 0.75s cubic-bezier(0.2, 0.75, 0.2, 1) backwards;
+  }
+  .sculpt {
+    animation: frontIn 1.1s 0.12s backwards;
+  }
+  .moment,
+  .spaces,
+  .closeout,
+  .miniScene div {
+    transition:
+      opacity 0.7s,
+      transform 0.8s cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+  .miniScene div {
+    transition-delay: calc(0.08s * var(--j));
+  }
+  :is(.moment, .spaces, .closeout):not(.arrive) {
+    opacity: 0;
+    transform: translateY(45px);
+  }
+  .moment:not(.arrive) .miniScene div {
+    opacity: 0;
+    transform: translateX(65px) rotate(4deg);
+  }
+  @keyframes frontIn {
+    from {
+      opacity: 0;
+      transform: translateY(21px);
+    }
+  }
+}
+@media (max-width: 870px) {
+  .crmEntry .entryHead {
+    height: 76px;
+    gap: 12px;
+  }
+  .crmEntry .entryHead nav {
+    display: none;
+  }
+  .front .entryMain,
+  .gateway .entryMain {
+    grid-template-columns: 100%;
+    min-height: 0;
+    gap: 0;
+  }
+  .gateway .entryIntro {
+    display: none;
+  }
+  .front .entryIntro {
+    padding: 52px 0 0;
+  }
+  .crmEntry.front h1 {
+    font-size: clamp(58px, 14vw, 88px);
+    margin: 18px 0 22px;
+  }
+  .front .sculpt {
+    width: 100%;
+    margin: 0;
+  }
+  .moment,
+  .spaceGrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .scrollBar span {
+    display: none;
+  }
+  .spaceGrid .productLink {
+    padding: 12px;
+  }
+  .crmEntry .spaces,
+  .closeout,
+  .moment {
+    padding: 42px 0;
+  }
+  .entryHead .entryLogo {
+    font-size: 20px;
+  }
+  .entryLogo svg {
+    width: 25px;
+    margin-right: 6px;
+  }
+  .crmEntry .navLogin svg {
+    display: none;
+  }
+  .crmEntry .navLogin {
+    font-size: 14px;
+  }
+  .crmEntry .entryLinks {
+    gap: 8px;
+  }
+  .crmEntry .entryLinks a {
+    font-size: 15px;
+    padding: 12px 15px;
+  }
+  .gateway .entryPanel h2 {
+    font-size: 29px;
+  }
+}
