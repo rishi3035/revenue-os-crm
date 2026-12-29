@@ -28,7 +28,7 @@ function requestEntry(r, i) {
   openForm(
     resume ? 'Resume your shift' : 'Check in for today',
     `<div class="welcomeClock">${svg('clock', 24)}<div><h3>${roster()[r][i]}</h3><p>${product} · ${roles[r]} · ${dayOf(today())}</p></div><b class="push">${clock(now().slice(11))}</b></div>
-  <p>Your CRM timer runs while this tab is visible and focused. It pauses when you switch tabs, close the site or go five minutes without interacting.</p>
+  <p>Your CRM timer runs while this tab is visible and focused. Joining a linked Meet during its scheduled time starts a work timer. For travel or research, start one in Attendance before switching tabs. Otherwise background time and inactivity after five minutes are excluded.</p>
   <p>${r ? 'Executives' : 'Your lead and executives'} can see CRM time and gaps of 30 minutes or more. Add context for calls, research or breaks in Attendance. No other sites or typed content are recorded.</p>
   <small>${transport ? 'Attendance sync is enabled.' : 'Demo · Stored only in this browser.'} Check out in Attendance when you finish.</small>`,
     () => {
@@ -150,10 +150,18 @@ function pulse(force, note) {
     r.end = ''
   }
   if (!r?.sessions || (r.end && type !== 'in')) return
-  const evt = { type, tab: clockTab, ...(type === 'note' ? { note } : {}) }
+  const evt = {
+    type,
+    tab: clockTab,
+    ...(type === 'note' ? { note } : type === 'work' ? note : {}),
+  }
   const cutoff =
     type === 'idle' ? Math.min(ts, lastInput + activityClock.idle) : ts
-  activityClock.record(r.sessions, evt, cutoff)
+  activityClock.record(
+    r.sessions,
+    { ...evt, dayEnd: new Date().setHours(24, 0, 0, 0) },
+    cutoff,
+  )
   if (type === 'out') r.end = localHour(ts)
   if (type !== 'note') {
     lastMode = type
@@ -220,6 +228,34 @@ function clockAction() {
   staffMonth = 0
   draw()
 }
+function workTimer() {
+  const current = personalClock().external
+  openForm(
+    'Work away from the CRM',
+    `<p>Count time while you travel, present a demo or research a lead. The timer runs even when this tab is closed. It stops at your limit, check-out or midnight.</p>
+    ${current ? '<p>Tracking ' + current.kind + ' until ' + localHour(current.end) + '. Starting a new timer ends the current one.</p>' + btn('End timer', "pulse('resume');modal.close();draw()") : ''}
+    <label>Activity<select name="kind">${activityClock.kinds.map((k) => '<option>' + k + '</option>').join('')}</select></label>
+    <label>Time limit<select name="minutes">${[15, 30, 45, 60, 90, 120, 180].map((n) => '<option value="' + n + '" ' + (n === 30 ? 'selected' : '') + '>' + n + ' minutes</option>').join('')}</select></label>
+    <small>Self-reported work appears in your day details. No location or browsing history is collected.</small>`,
+    (d) => {
+      pulse('work', { kind: d.kind, minutes: Number(d.minutes) })
+      $('modal').close()
+      draw()
+    },
+    'Start timer',
+  )
+}
+function trackMeeting(id) {
+  if (role === 2 || !sessionDay || personalClock().external) return
+  const e = eventById(id)
+  if (!e || !live(e) || !e.googleId) return
+  const minutes = Math.min(
+    180,
+    Math.floor((inviteData(e).endAt - Date.now()) / 60000),
+  )
+  if (minutes > 0)
+    pulse('work', { kind: e.type === 1 ? 'Demo' : 'Meeting', minutes })
+}
 function contextNote() {
   const shifts = ledger.days[today()]?.[staffKey()]?.sessions
   if (!shifts?.length) return
@@ -266,7 +302,9 @@ function paintClocks() {
   if (role && $('attendanceCount'))
     $('attendanceCount').textContent =
       staffNames().filter((_, i) => attended(staffRecord(i, today()))).length +
-      ' of ' + staffNames().length + ' checked in today'
+      ' of ' +
+      staffNames().length +
+      ' checked in today'
   for (const el of document.querySelectorAll('.syncIssue'))
     el.hidden = !syncError
 }
@@ -289,7 +327,7 @@ function shiftCard() {
   const running = r.start && !r.end
   return `<section class="box shiftCard"><div class="row">
  <div class="grow"><div class="row"><h2>My shift</h2><span class="stateDot" data-clock="state">${c.state}</span></div><p>${r.start ? 'Started ' + clock(r.start) : 'Start your shift to track CRM time'}${r.end ? ' · Finished ' + clock(r.end) : ''} · ${zone()}</p></div>
- ${running ? btn('Add context', 'contextNote()') : ''}${action('clock', running ? 'Check out' : 'Check in', 'clockAction()', 'primary')}</div>
+ ${running ? btn('Work timer', 'workTimer()') + btn('Add context', 'contextNote()') : ''}${action('clock', running ? 'Check out' : 'Check in', 'clockAction()', 'primary')}</div>
  <div class="clockValues">${[
    ['active', 'Time in CRM'],
    ['away', 'Time away'],
@@ -300,7 +338,7 @@ function shiftCard() {
        `<div><small>${text}</small><b data-clock="${k}">${timerText(c[k])}</b></div>`,
    )
    .join('')}</div>
- <p>Switching tabs or leaving the window pauses CRM time. It also pauses after 5 idle minutes. Time away can include calls, meetings and research.</p>
+ <p>Use Work timer for travel, demos or research. This time counts toward CRM time even with the tab closed. Other background time and inactivity after five minutes are excluded.</p>
  ${r.sessions?.length ? btn('View my day', 'viewDayReport(' + staffKey() + ",'" + today() + "')", 'plain textLink') : ''}</section>`
 }
 function staffScope() {
@@ -412,6 +450,7 @@ function viewDayReport(i, d) {
  <h3>${isManager(i) ? 'Team outcomes' : 'Sales activity'}</h3>
  <p>${rows.length} calls · ${connected(rows)} connected · ${booked(rows)} demos booked · ${meetings.length} scheduled meetings</p>
  <p>${bookedDeals.length} deals won · ${money(sum(bookedDeals))} booked ${d === today() ? ' · ' + leads.filter(late).length + ' callbacks overdue' : ''}</p>
+ <h3>Work timers</h3>${result.work.map((w) => '<p>' + w.kind + ' · ' + stamp(w.start) + ' – ' + stamp(w.end) + ' · ' + timerText(w.end - w.start) + '</p>').join('') || '<p>No work timers recorded.</p>'}
  <h3>Shift notes</h3>${note || '<p>No context added.</p>'}
  <h3>Time away from CRM</h3>
  <p>Includes time in other apps and inactivity. Gaps of at least 30 minutes are highlighted for review.</p>

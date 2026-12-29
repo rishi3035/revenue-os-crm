@@ -85,45 +85,40 @@ function createMeetings({ db, check, field, address }) {
     } catch {
       check(false, 'Invalid time zone', 400)
     }
-    const block = d.block === true
+    check(!d.block && !previous?.block, 'Only meetings can be booked.', 400)
     if (previous?.googleId)
       check(
-        previous.block === block && previous.organizer === d.organizer,
+        previous.organizer === d.organizer,
         'Use the original calendar and booking type.',
         409,
       )
     const data = {
       title: field(d.title, 150),
       zone,
-      block,
       guests: [],
       agenda: '',
       url: '',
     }
-    if (!block) {
-      if (Number(d.deal)) {
-        check(
-          db
-            .prepare(
-              'SELECT id FROM deals WHERE owner=? AND id=? AND product=?',
-            )
-            .get(owner, Number(d.deal), product),
-        )
-        data.deal = Number(d.deal)
-      }
-      try {
-        data.guests = guests(d.guests || '')
-      } catch (e) {
-        check(false, e.message, 400)
-      }
-      data.agenda = d.agenda ? field(d.agenda, 1200) : ''
-      data.url = link(d.url)
+    if (Number(d.deal)) {
+      check(
+        db
+          .prepare('SELECT id FROM deals WHERE owner=? AND id=? AND product=?')
+          .get(owner, Number(d.deal), product),
+      )
+      data.deal = Number(d.deal)
     }
+    try {
+      data.guests = guests(d.guests || '')
+    } catch (e) {
+      check(false, e.message, 400)
+    }
+    data.agenda = d.agenda ? field(d.agenda, 1200) : ''
+    check(!d.url, 'Google Meet links are generated when you sync.', 400)
+    data.url = previous?.url || ''
     if (d.organizer) {
       data.googleId = previous?.googleId || randomUUID().replaceAll('-', '')
       data.organizer = address(d.organizer)
       data.synced = previous?.synced || 0
-      data.url = previous?.url || ''
     }
     const args = [startAt, endAt, JSON.stringify(data)]
     const saved = row

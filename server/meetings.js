@@ -10,11 +10,11 @@ function meetingPage() {
         'connect',
         email ? 'Switch account' : 'Connect Google Calendar',
       ) + (email ? meetButton('disconnect', 'Disconnect') : '')
-    : 'Open a Calendar draft to save with your preferred Google account. Automatic updates require Google authorization.'
+    : 'Google Calendar setup is pending. CRM bookings will not send invitations.'
   const upcoming = bookings.filter((b) => b.endAt > Date.now())
   const past = bookings.filter((b) => b.endAt <= Date.now()).reverse()
   main.innerHTML = `<div class="row"><h1>Meetings</h1>${button('product', product === 'HMW' ? 'Open CampusOS' : 'Open HMW')}
-     ${meetButton('block', 'Block time', 0, 'push')}${meetButton('new', 'New demo', 0, 'primary')}</div>
+     ${meetButton('new', 'New demo', 0, 'primary')}</div>
     <article><b>Google Calendar · ${account}</b>
     <p>CRM sign-in · ${escapeHTML(me.email)}. You can host meetings with a different Gmail or Workspace account. Guests see the organizer’s email. Existing events stay with the original organizer.</p>
     ${email ? '<small>Connected in this tab. Reconnect after a reload or when Google access expires.</small>' : ''}
@@ -33,17 +33,8 @@ function bookingCard(e) {
     <div class="row">
     ${e.url ? '<a target="_blank" rel="noopener noreferrer" href="' + escapeHTML(e.url) + '">Join Meet</a>' : ''}
     ${e.block ? '' : action('copy', 'Copy invitation')}
-    ${
-      linked
-        ? e.synced !== e.revision
-          ? action('retry', 'Retry Google sync')
-          : ''
-        : '<a target="_blank" rel="noopener noreferrer" href="' +
-          escapeHTML(invitations.calendarUrl(e)) +
-          '">Open Google Calendar draft</a>'
-    }
-    ${action('edit', 'Edit')}${action('remove', linked ? 'Cancel on Google' : 'Remove from CRM')}</div>
-    ${linked ? '' : '<small>Save in Google Calendar' + (e.block ? '.' : ', add Google Meet and send to guests. Use Edit to paste the Meet link. Update an existing draft directly in Google.') + '</small>'}</article>`
+    ${linked && e.synced !== e.revision ? action('retry', 'Retry Google sync') : ''}
+    ${e.block ? '' : action('edit', 'Edit')}${action('remove', linked ? 'Cancel on Google' : 'Remove from CRM')}</div></article>`
 }
 async function verifyBooking(e) {
   const latest = await api('board', { product })
@@ -65,17 +56,15 @@ async function publishBooking(e) {
       organizer: e.organizer,
       url,
     })
-    notify(
-      e.block
-        ? 'Time blocked on Google Calendar.'
-        : 'Google Calendar updated. Your invitation is ready to copy.',
-    )
+    notify('Google Calendar updated. Your invitation is ready to copy.')
   } catch (err) {
     notify('Booking saved in CRM. ' + err.message)
   }
 }
-function scheduleBooking(block, old) {
+function scheduleBooking(old) {
   const account = googleCalendar.current()
+  if (googleCalendar.enabled() && !account)
+    throw Error('Connect Google Calendar first.')
   if (old?.googleId && old.organizer !== account)
     throw Error('Connect ' + old.organizer + ' to edit this booking.')
   const begin = old
@@ -84,45 +73,32 @@ function scheduleBooking(block, old) {
   if (!old && begin.getHours() === 23) begin.setHours(33, 0, 0, 0)
   const finish = old ? new Date(old.endAt) : new Date(+begin + 3600000)
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
-  const sync = !!old?.googleId || (!old && !!account)
-  const details = block
-    ? ''
-    : '<label>Linked lead<select name="deal">' +
-      option(0, 'No linked lead', 0) +
-      deals
-        .filter((d) => d.owner === me.id)
-        .map((d) => option(d.id, d.name, old?.deal))
-        .join('') +
-      '</select></label>' +
-      input(
-        'guests',
-        'Add guests',
-        old?.guests.join(', '),
-        'text',
-        'maxlength="3000" placeholder="tpo@example.org, guest@example.org"',
-      ) +
-      '<label>Agenda for guests<textarea name="agenda" maxlength="1200">' +
-      escapeHTML(old?.agenda) +
-      '</textarea></label>' +
-      (sync
-        ? ''
-        : input(
-            'url',
-            'Google Meet link',
-            old?.url,
-            'url',
-            'placeholder="https://meet.google.com/…"',
-          ))
+  const sync = !!account
+  const details =
+    '<label>Linked lead<select name="deal">' +
+    option(0, 'No linked lead', 0) +
+    deals
+      .filter((d) => d.owner === me.id)
+      .map((d) => option(d.id, d.name, old?.deal))
+      .join('') +
+    '</select></label>' +
+    input(
+      'guests',
+      'Add guests',
+      old?.guests.join(', '),
+      'text',
+      'maxlength="3000" placeholder="tpo@example.org, guest@example.org"',
+    ) +
+    '<label>Agenda for guests<textarea name="agenda" maxlength="1200">' +
+    escapeHTML(old?.agenda) +
+    '</textarea></label>'
   const hint = sync
-    ? (block
-        ? 'Block this slot as busy without inviting guests on '
-        : 'Save a Google Meet event and notify guests from ') +
-      escapeHTML(account)
-    : 'Save to CRM. To send invitations, open the Calendar draft after saving.'
+    ? 'Reserve time, add Meet and notify guests from ' + escapeHTML(account)
+    : 'CRM only. No invitations will be sent.'
   editor(
-    old ? 'Edit booking' : block ? 'Block time' : 'New demo',
+    old ? 'Edit booking' : 'New demo',
     details +
-      input('title', 'Title', old?.title || (block ? 'Focus time' : '')) +
+      input('title', 'Title', old?.title || '') +
       input(
         'date',
         'Date · ' + zone,
@@ -136,11 +112,9 @@ function scheduleBooking(block, old) {
       hint +
       '</small>',
     sync
-      ? block
-        ? 'Block on Google'
-        : old
-          ? 'Update & notify guests'
-          : 'Create Meet & invite'
+      ? old?.googleId
+        ? 'Update & notify guests'
+        : 'Create Meet & invite'
       : 'Save booking',
     async (data) => {
       if (sync && account !== googleCalendar.current())
@@ -149,7 +123,6 @@ function scheduleBooking(block, old) {
         ...data,
         product,
         zone,
-        block,
         expectedOwner: me.id,
         id: old?.id,
         revision: old?.revision,
@@ -160,12 +133,11 @@ function scheduleBooking(block, old) {
       if (sync) await publishBooking(result)
     },
   )
-  if (!block)
-    form.elements.deal.onchange = () => {
-      const lead = deals.find((d) => d.id === Number(form.elements.deal.value))
-      if (lead && !form.elements.title.value)
-        form.elements.title.value = lead.name + ' demo'
-    }
+  form.elements.deal.onchange = () => {
+    const lead = deals.find((d) => d.id === Number(form.elements.deal.value))
+    if (lead && !form.elements.title.value)
+      form.elements.title.value = lead.name + ' demo'
+  }
 }
 document.addEventListener('click', async (event) => {
   const el = event.target.closest('[data-meeting]')
@@ -181,11 +153,9 @@ document.addEventListener('click', async (event) => {
         googleCalendar.disconnect(true)
         break
       case 'new':
-        return scheduleBooking(false)
-      case 'block':
-        return scheduleBooking(true)
+        return scheduleBooking()
       case 'edit':
-        return scheduleBooking(item.block, item)
+        return scheduleBooking(item)
       case 'copy':
         try {
           await navigator.clipboard.writeText(invitations.text(item))
@@ -211,7 +181,7 @@ document.addEventListener('click', async (event) => {
           !confirm(
             item.googleId
               ? 'Cancel the Google event and notify guests?'
-              : 'Remove from CRM only? Cancel any Calendar draft separately.',
+              : 'Remove from CRM only?',
           )
         )
           return

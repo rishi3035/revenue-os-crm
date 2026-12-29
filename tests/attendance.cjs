@@ -84,7 +84,33 @@ try {
   app.close()
   app = createAttendance({ filename, now })
   assert.equal(read(executive)[0][0].note, 'Admissions meeting')
-  time += 86400000
+  const worker = person(1)
+  const work = (kind, minutes) =>
+    app.run(worker, 'POST', { type: 'work', tab: 'lead', kind, minutes })
+  assert.throws(() => work('Travel', 181), { status: 400 })
+  assert.throws(() => work('Unknown', 30), { status: 400 })
+  const startWork = time
+  work('Research', 15)
+  event('active', 5010, 'lead', worker)
+  event('active', 5020, 'lead', worker)
+  event('away', 5021, 'lead', worker)
+  const result = () => clock.totals(read(executive)[1], time)
+  time = startWork + 600000
+  assert.equal(result().state, 'Research')
+  assert.equal(result().active, 600000)
+  time += 600000
+  assert.equal(result().active, 900000)
+  assert.equal(result().away, 300000)
+  work('Travel', 120)
+  time += 60000
+  app.run(worker, 'POST', { type: 'resume', tab: 'lead' })
+  time += 30000
+  assert.equal(result().active, 960000)
+  time = Date.parse('2027-02-02T23:55:00+05:30')
+  work('Demo', 60)
+  time += 3600000
+  assert.equal(clock.totals(read(executive)[1], time, false).active, 1260000)
+
   assert.throws(
     () => app.run(person(1), 'POST', { type: 'active', tab: 'lead' }),
     { status: 409 },

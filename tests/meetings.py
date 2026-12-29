@@ -13,19 +13,19 @@ with sync_playwright() as p:
  def select(n,x):t.select_option('#editor [name='+n+']',x)
  try:
   t.locator('.choice').first.click();t.locator('.roles button').first.click();hit('Check in')
-  hit('Meetings');hit('Block time')
+  hit('Meetings');hit('New meeting');val('title','First call')
   shot('block')
   val('date','2027-02-23');val('start','09:10');val('end','10:10')
   t.locator('form .primary').last.click()
-  check("!modal.open && db.events.at(-1).title==='Focus time'")
+  check("!modal.open && db.events.at(-1).title==='First call'")
   hit('New meeting');val('title','Weekly demo');val('start','09:45');val('end','10:45')
   hit('Save booking')
   check('modal.open && document.getElementById("err").innerText.includes("busy")')
   val('start','10:10');val('end','11:00')
-  val('url','https://meet.google.com/abc-defg-hij')
+  assert not t.locator('#editor [name=url]').count()
   hit('Save booking')
   check("!modal.open && db.events.at(-1).title==='Weekly demo'")
-  assert t.locator('a[href="https://meet.google.com/abc-defg-hij"]').count()>0
+  assert not t.locator('a[href*="calendar.google.com"]').count()
   t.reload();t.evaluate('login(0);enter(1);navigate(3);goDay("2027-02-23")')
   check("db.events.at(-1).title==='Weekly demo'")
   t.locator('.evBody',has_text='Weekly demo').click(); 
@@ -33,7 +33,7 @@ with sync_playwright() as p:
    hit("Calendar file (.ics)")
   import pathlib
   ics=pathlib.Path(downloading.value.path()).read_text()
-  assert 'SUMMARY:Weekly demo' in ics and 'https://meet.google.com/abc-defg-hij' in ics and 'END:VEVENT' in ics
+  assert 'SUMMARY:Weekly demo' in ics and 'END:VEVENT' in ics
   print('Calendar file verified')
   hit('Edit');val('title','Department meeting');hit('Save changes')
   check("db.events.at(-1).title==='Department meeting'")

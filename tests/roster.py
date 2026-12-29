@@ -36,9 +36,9 @@ with sync_playwright() as runner:
                     assert result['team']==person and len(result['reps'])==5
                 if role==2:
                     assert len(result['reps'])==10
-        page.evaluate('enter(0,9);navigate(3);eventForm(2,-1,-1,"2031-09-11","11:00")')
+        page.evaluate('enter(0,9);navigate(3);eventForm(0,-1,-1,"2031-09-11","11:00");editor.elements.title.value="Demo"')
         page.locator('#editor button.primary').last.click()
-        assert page.evaluate('db.events.at(-1).rep===9 && db.events.at(-1).type===2')
+        assert page.evaluate('db.events.at(-1).rep===9 && db.events.at(-1).type===0')
         page.reload()
         page.evaluate(f'login({product});enter(0,9)')
         assert page.evaluate("events().some(e=>e.date==='2031-09-11'&&e.rep===9)")

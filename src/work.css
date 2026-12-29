@@ -558,5 +558,3 @@ button.plain.staffLabel {
 .googleInvite b { display: flex; align-items: center; gap: 8px }
 .googleInvite :is(label, p, small) { margin: 0 }
 .invitePreview { white-space: pre-line; overflow-wrap: anywhere }
-.meetSetup { margin: 6px }
-.meetSetup[hidden] { display:none }

@@ -36,7 +36,7 @@ const googleCalendar = (() => {
     if (!window.google?.accounts?.oauth2) {
       configure(clientID)
       throw Error(
-        'Google sign-in is unavailable. Check your connection or use a Calendar draft.',
+        'Google sign-in is unavailable. Check your connection and try again.',
       )
     }
     disconnect()
@@ -98,6 +98,8 @@ const googleCalendar = (() => {
   }
   // Use the same Calendar event ID on a retry, including after a lost response.
   async function sync(event, remove = false) {
+    if (!remove && (event.block || event.type === 2))
+      throw Error('Only meetings can be scheduled.')
     const account = current()
     if (!account || event.organizer !== account)
       throw Error(
@@ -174,6 +176,7 @@ const googleCalendar = (() => {
       })
       const payload = {
         summary: event.title,
+        transparency: 'opaque',
         description: event.agenda || '',
         start: datetime(event.startAt),
         end: datetime(event.endAt),
@@ -191,26 +194,20 @@ const googleCalendar = (() => {
           private: { revenueBooking: event.googleId, revenueRevision: version },
         },
       }
-      if (event.block || event.type === 2) {
-        payload.transparency = 'opaque'
-        payload.visibility = 'private'
-        delete payload.attendees
-      }
       if (!existing) {
         payload.id = event.googleId
-        if (!event.block && event.type !== 2)
-          payload.conferenceData = {
-            createRequest: {
-              requestId: key(),
-              conferenceSolutionKey: { type: 'hangoutsMeet' },
-            },
-          }
+        payload.conferenceData = {
+          createRequest: {
+            requestId: key(),
+            conferenceSolutionKey: { type: 'hangoutsMeet' },
+          },
+        }
       }
       result = existing
         ? await request('PATCH', path + update, payload, existing.etag)
         : await request('POST', update, payload)
     }
-    if (event.block || event.type === 2) return ''
+
     for (
       let i = 0;
       i < 5 &&

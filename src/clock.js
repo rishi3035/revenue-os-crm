@@ -4,6 +4,7 @@ const activityClock = (() => {
   const timeout = 25000,
     idle = 300000,
     review = 1800000
+  const kinds = ['Travel', 'Demo', 'Research', 'Meeting']
   function record(shifts, event, ts) {
     const { type, tab } = event
     let s = shifts.at(-1)
@@ -13,6 +14,24 @@ const activityClock = (() => {
       return
     }
     if (!s || s.out || ts < s.seen) return
+    if (['work', 'resume', 'out'].includes(type)) {
+      const last = s.work?.at(-1)
+      if (last && last.end > ts) last.end = ts
+      if (
+        type === 'work' &&
+        kinds.includes(event.kind) &&
+        Number.isInteger(event.minutes) &&
+        event.minutes > 0 &&
+        event.minutes <= 180
+      ) {
+        const end = Math.min(
+          ts + event.minutes * 60000,
+          event.dayEnd ?? Infinity,
+        )
+        ;(s.work ??= []).push({ kind: event.kind, start: ts, end })
+      }
+      if (type !== 'out') return
+    }
     if (type === 'note') {
       s.note = event.note.trim().slice(0, 240)
       return
@@ -35,6 +54,11 @@ const activityClock = (() => {
       longest = 0,
       gaps = []
     const last = shifts.at(-1)
+    const work = []
+    const external =
+      current && !last?.out && last?.work?.at(-1)?.end > ts
+        ? last.work.at(-1)
+        : null
     const live =
       last &&
       !last.out &&
@@ -47,18 +71,30 @@ const activityClock = (() => {
       longest = Math.max(longest, b - a)
     }
     for (const s of shifts) {
-      const end = Math.max(s.start, s.out ?? (current ? ts : s.seen))
+      const end = Math.max(
+        s.start,
+        s.out ??
+          (current
+            ? ts
+            : Math.max(s.seen, Math.min(ts, s.work?.at(-1)?.end ?? 0))),
+      )
       elapsed += end - s.start
-      let cursor = s.start
-      for (const [from, to] of s.spans) {
-        gap(cursor, from)
-        active += to - from
-        cursor = to
+      const intervals = [...s.spans]
+      if (s === last && live) intervals.push([s.seen, end])
+      for (const item of s.work || []) {
+        const until = Math.min(end, item.end)
+        if (until <= item.start) continue
+        work.push({ ...item, end: until })
+        intervals.push([item.start, until])
       }
-      if (s === last && live) {
-        gap(cursor, s.seen)
-        active += Math.max(0, end - s.seen)
-      } else gap(cursor, end)
+      // Union the intervals so a CRM heartbeat during research counts once.
+      let cursor = s.start
+      for (const [from, to] of intervals.sort((a, b) => a[0] - b[0])) {
+        gap(cursor, from)
+        active += Math.max(0, to - Math.max(cursor, from))
+        cursor = Math.max(cursor, to)
+      }
+      gap(cursor, end)
     }
     const missing = last && !last.out && !current
     const state = !last
@@ -78,13 +114,15 @@ const activityClock = (() => {
       away: Math.max(0, elapsed - active),
       longest,
       gaps,
-      state,
-      live,
+      state: external?.kind || state,
+      work,
+      external,
+      live: !!external || live,
       missing,
       flag: missing || longest >= review,
     }
   }
-  return { record, totals, timeout, idle, review }
+  return { kinds, record, totals, timeout, idle, review }
 })()
 if (typeof module !== 'undefined' && module.exports)
   module.exports = activityClock

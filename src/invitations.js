@@ -33,24 +33,6 @@ const invitations = (() => {
       throw Error('Choose a valid local meeting time.')
     return +value
   }
-  const stamp = (ms) =>
-    new Date(ms).toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z'
-  function calendarUrl(event) {
-    const link = new URL('https://calendar.google.com/calendar/render')
-    link.searchParams.set('action', 'TEMPLATE')
-    link.searchParams.set('text', event.title)
-    link.searchParams.set(
-      'dates',
-      stamp(event.startAt) + '/' + stamp(event.endAt),
-    )
-    link.searchParams.set('ctz', event.zone)
-    const details = [event.agenda, event.url].filter(Boolean).join('\n\n')
-    if (details) link.searchParams.set('details', details)
-    if (event.url) link.searchParams.set('location', event.url)
-    if (event.guests.length)
-      link.searchParams.set('add', event.guests.join(','))
-    return link.href
-  }
   function text(event) {
     const fmt = new Intl.DateTimeFormat('en-GB', {
       dateStyle: 'full',
@@ -66,6 +48,6 @@ const invitations = (() => {
       .filter(Boolean)
       .join('\n')
   }
-  return { guests, time, calendarUrl, text }
+  return { guests, time, text }
 })()
 if (typeof module !== 'undefined') module.exports = invitations

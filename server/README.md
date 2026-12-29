@@ -58,6 +58,8 @@ Use `server/transport.js` in the authenticated page before loading the applicati
 | `POST /api/attendance` with `{ "type": "in", "tab": "opaque-tab-id" }` | Starts or resumes the current user's shift. Repeated check-ins for an open shift are idempotent. |
 | `active`, `away`, `idle` | Use the same event shape. Foreground activity sends a pulse every 10 seconds. Pauses are sent immediately on blur, hide or page exit. |
 | `note` with an optional context string in the `note` field | Attaches up to 240 characters entered by the employee to the current shift. |
+| `work` | Include `kind` (Travel, Research, Demo or Meeting), `minutes` (integer 1–180) and `tab`. Starts a bounded work interval using server time. |
+| `resume` | Include `tab`. Ends the current work timer early and resumes normal tracking. |
 | `out` | Ends the shift. A later check-in creates another interval. |
 
 Responses contain `workspace`, `role`, `profileId` and `days[YYYY-MM-DD][staffIndex]`. Each value is a list of shifts. A shift stores its start, last observed time, optional end, last state, an opaque tab reference, foreground spans and any employee note. Use `activityClock.totals` in `src/clock.js` to aggregate the spans. Use server timestamps in milliseconds. No call discussions, salary fields, page content, visited URLs, pointer coordinates or keystrokes are sent by the attendance timer.
@@ -67,3 +69,5 @@ Responses contain `workspace`, `role`, `profileId` and `days[YYYY-MM-DD][staffIn
 Browser signals are estimates. The app can miss a final pulse on crash, offline use, abrupt close or device sleep. It discards gaps between active signals longer than 25 seconds. A single shift cannot credit two CRM tabs simultaneously. After five minutes without input, interaction resumes tracking. Shift duration includes breaks until check-out. The CRM timer excludes time away. The day report highlights continuous gaps of at least 30 minutes. Missing check-outs on earlier days are flagged separately.
 
 A gap may represent research, a meeting, a call or a connection problem. Review notes and customer outcomes with the person. The prototype does not calculate pay deductions or employment ratings from browser activity.
+
+Work timers count toward CRM time without foreground heartbeats. The server stores the selected activity and interval, clips it at midnight or check-out and merges overlapping foreground work. Managers see the activity in day details. A Meet join is a link click, not proof of presence. Travel and research are self-reported. No browsing history, GPS or meeting content is collected. Firebase deployments should implement the same events in the authenticated attendance adapter. The public demo stores attendance locally.

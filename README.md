@@ -34,7 +34,7 @@ The build includes the reader only. Keep actual guide files and responses outsid
 ## Attendance and pay
 
 1. Select an employee or team lead and choose **Check in**. Use **Attendance → Check out** to finish. Reopening the same shift preserves the original check-in. A later check-in after checkout creates a new shift. Executives skip check-in.
-2. **My shift** shows time in CRM, time away and elapsed shift time to the second. Switching tabs, minimizing the window, leaving the site or losing focus pauses CRM time. A five-minute input timeout also pauses the timer. The app observes activity signals only on this page. It does not record typed keys, screenshots or other websites. Use **Add context** for calls, research, breaks or other work. Team leads see their own five employees and themselves. Executives can review all twelve staff. In the browser-only demo managers can also correct attendance times. Recorded CRM activity remains separate from those corrections.
+2. **My shift** shows time in CRM, time away and elapsed shift time to the second. For travel, research, meetings or demos, choose **Attendance → Work timer**, pick an activity and a time limit and start the timer. It continues off-tab until you end it, check out, reach the limit or reach midnight. Joining a linked Meet from the CRM during its scheduled time starts a timer for the remaining full minutes, up to three hours, if no timer is running. Use **Work timer → End timer** when you finish early. These intervals show in day details and count once even when using the CRM simultaneously. Otherwise leaving the CRM or five minutes without input pauses CRM time. The app observes activity signals only on this page. It does not record typed keys, screenshots or other websites. Use **Add context** for calls, research, breaks or other work. Team leads see their own five employees and themselves. Executives can review all twelve staff. In the browser-only demo managers can also correct attendance times. Recorded CRM activity remains separate from those corrections.
 3. As an executive, open **Attendance → Payroll & targets**. Select a month, department or person. Employee progress uses individual booked revenue. Lead progress uses the total for their five employees. Department and company totals count each sale once.
 4. Select **Payslip** to review a sample monthly salary in INR. Enter any incentive and deduction, save the draft or use **Print / Save PDF**. Estimated pay equals salary plus incentive minus deductions. Attendance and targets inform the review. No automatic proration, tax rules, incentive policy or actual payments are applied.
 
@@ -76,11 +76,9 @@ Employees and team leads can choose **Log call** from Overview, Today or the lea
 
 ![Post-call update with an editable stage and reminder](Call-log.png)
 
-A booked demo offers a calendar slot. In Meetings use the top date button to jump to a day. Select a free slot, New meeting or Block time. Bookings use the browser’s time zone and check for overlaps per employee. Enter an HTTPS invitation link for quick joining. Without one, Join demo opens a local note-taking room. Download a calendar file for an individual booking. Meeting notes are excluded from the file.
+Select **New meeting** or **New demo** to reserve a slot. The CRM checks the employee’s existing bookings for overlaps. Connected meetings reserve busy time automatically. Bookings can also be exported to a calendar file without private CRM notes.
 
-**Google Calendar and Meet** · Use a separate personal Google account for meetings while keeping your existing CRM credentials. In the public demo, open **Meetings → New demo**, select a verified lead, add guests and choose **Save & set up Meet → Open Google Calendar**. Check the organizer, add Meet, then save and send in Google. Paste the link back in the CRM and use **Copy invitation** to share with the TPO. Use fictional details only. Google receives event details and guest addresses when you open the draft.
-
-For automatic Meet links, invitations, busy blocks and updates from the private CRM, follow the [Google Calendar setup and Workspace migration guide](server/GOOGLE_CALENDAR.md). A shared OAuth web client ID enables employees to connect their own calendar. Existing events stay with their original organizer. The public demo ships in draft mode.
+**Google Calendar and Meet** · Connect a Google account in **Meetings → Google Calendar**. Enter the guest list and agenda in the CRM and select **Create Meet & invite**. Google creates the event, generates its Meet link and sends invitations. Changes and cancellations are sent from the CRM. The connection requires a [one-time OAuth setup](server/GOOGLE_CALENDAR.md). Without configuration, bookings remain in the CRM and no invitations are sent.
 
 ## Read the dashboard
 
@@ -103,6 +101,7 @@ python3 tests/daily.py
 python3 tests/playbook.py
 python3 tests/dummy.py
 python3 tests/presence.py
+python3 tests/work_timer.py
 python3 tests/workflows.py
 python3 tests/roster.py
 python3 tests/dashboard.py

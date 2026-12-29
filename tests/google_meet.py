@@ -82,48 +82,43 @@ def test():
         lead = t.evaluate("db.list.find(l=>l.owner===0 && l.verified).id")
         t.select_option('[name=lead]',str(lead))
         fill('guests','invalid')
-        hit('Save & set up Meet')
+        hit('Save booking')
         assert 'valid guest' in t.locator('#err').inner_text()
         fill('guests','tpo@example.org, TPO@example.org; dean@example.org')
         fill('agenda','Public details & questions')
         fill('notes','CONFIDENTIAL')
         fill('start','10:00')
         fill('end','11:00')
-        hit('Save & set up Meet')
-        draft = t.get_by_role('link',name='Open Google Calendar').get_attribute('href')
-        args = parse_qs(urlparse(draft).query)
-        assert args['add']==['tpo@example.org,dean@example.org']
-        assert args['dates']==['20350101T043000Z/20350101T053000Z']
-        assert 'CONFIDENTIAL' not in draft
-        hit('Paste Meet link')
-        fill('url','https://meet.google.com/abc-defg-hij?authuser=1')
-        hit('Save link')
-        assert 'abc-defg-hij' in t.locator('.invitePreview').inner_text()
+        hit('Save booking')
+        assert not t.get_by_role('link',name='Open Google Calendar').count()
+        assert not t.get_by_text('Block time',exact=True).count()
+        assert t.evaluate('db.events.at(-1).guests') == ['tpo@example.org','dean@example.org']
         hit('Copy invitation')
         invitation = t.evaluate("window.copied")
-        assert 'https://meet.google.com/abc-defg-hij' in invitation
-        # Chromium may return the IANA alias Asia/Calcutta for Asia/Kolkata.
-        assert args['ctz'][0] in ('Asia/Kolkata', 'Asia/Calcutta')
-        assert args['ctz'][0] in invitation and 'Public details & questions' in invitation
+        assert 'Public details & questions' in invitation
         assert 'CONFIDENTIAL' not in invitation and '@example.org' not in invitation
         assert 'authuser=' not in invitation
         assert not writes
         t.keyboard.press('Escape')
         t.evaluate("googleCalendar.configure('test.apps.googleusercontent.com')")
         t.wait_for_function('!!window.google')
-        hit('Google Calendar')
-        hit('Connect Google Calendar')
-        t.wait_for_function("googleCalendar.current()==='personal@example.org'")
         hit('New meeting')
         fill('title','Demo for campus')
         fill('start','12:00')
         fill('guests','first@example.org')
         fill('agenda','A public topic')
         fill('notes','Private feedback')
+        assert not t.locator('#editor [name=url]').count()
+        hit('Connect Google Calendar')
+        t.wait_for_function("googleCalendar.current()==='personal@example.org'")
+        assert t.locator('[name=title]').input_value() == 'Demo for campus'
         hit('Create Meet & invite')
         t.locator('.invitePreview').wait_for()
         assert 'abc-defg-hij' in t.locator('.invitePreview').inner_text()
         assert len(writes)==1 and writes[0][0]=='POST'
+        assert writes[0][1]['transparency']=='opaque'
+        hit('Copy invitation')
+        assert 'https://meet.google.com/abc-defg-hij' in t.evaluate('window.copied')
         assert 'Private feedback' not in json.dumps(writes)
         assert writes[0][1]['attendees']==[{'email':'first@example.org'}]
         assert t.evaluate('googleCalendar.sync(db.events.at(-1))') == 'https://meet.google.com/abc-defg-hij'
@@ -139,15 +134,6 @@ def test():
             catch (e) { return e.message.includes('newer booking') }
         }""")
         assert len(writes) == 2, 'A stale tab cannot cancel a newer booking'
-        hit('Remove booking')
-        t.wait_for_function('!modal.open')
-        assert not calendar and writes[-1][0]=='DELETE'
-        hit('Block time')
-        fill('start','15:00')
-        hit('Block on Google')
-        t.wait_for_function('db.events.at(-1).synced===1')
-        assert 'conferenceData' not in writes[-1][1] and 'attendees' not in writes[-1][1]
-        assert writes[-1][1]['visibility']=='private'
         assert 'mock-access-token' not in t.evaluate("JSON.stringify(localStorage)")
         t.keyboard.press('Escape')
         account[0]='company@example.org'
@@ -156,12 +142,22 @@ def test():
         t.wait_for_function("googleCalendar.current()==='company@example.org'")
         t.evaluate('eventInfo(db.events.at(-1).id)')
         hit('Edit')
-        hit('Update Google block')
+        hit('Save & notify guests')
         assert 'personal@example.org' in t.locator('#err').inner_text()
-        assert len(writes)==4 and not errors, errors
+        assert len(writes)==2
+        t.keyboard.press('Escape')
+        account[0]='personal@example.org'
+        hit('Connected calendar')
+        hit('Switch Google account')
+        t.wait_for_function("googleCalendar.current()==='personal@example.org'")
+        t.evaluate('eventInfo(db.events.at(-1).id)')
+        hit('Remove booking')
+        t.wait_for_function('!modal.open')
+        assert not calendar and writes[-1][0]=='DELETE'
+        assert not errors, errors
         t.evaluate('login(0)')
         assert not t.evaluate('googleCalendar.current()')
-        print('Calendar draft, Meet creation, guest update, cancellation, block and account switch passed.')
+        print('Direct Meet creation, guest update, cancellation and account switch passed.')
 
 
 if __name__ == '__main__':

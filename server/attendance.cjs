@@ -89,25 +89,59 @@ function createAttendance({
     if (
       !input ||
       typeof input !== 'object' ||
-      Object.keys(input).some((k) => !['tab', 'type', 'note'].includes(k))
+      Object.keys(input).some(
+        (k) =>
+          !(
+            input.type === 'work'
+              ? ['tab', 'type', 'kind', 'minutes']
+              : ['tab', 'type', 'note']
+          ).includes(k),
+      )
     )
       problem(400)
     const { type, tab, note } = input
     if (
-      !['in', 'out', 'active', 'idle', 'away', 'note'].includes(type) ||
+      ![
+        'in',
+        'out',
+        'active',
+        'idle',
+        'away',
+        'note',
+        'work',
+        'resume',
+      ].includes(type) ||
       typeof tab !== 'string' ||
       !/^[a-zA-Z0-9_-]{1,80}$/.test(tab)
     )
       problem(400)
     if (type === 'note' && (typeof note !== 'string' || note.length > 240))
       problem(400)
+    const { kind, minutes } = input
+    if (
+      type === 'work' &&
+      (!clock.kinds.includes(kind) ||
+        !Number.isInteger(minutes) ||
+        minutes < 1 ||
+        minutes > 180)
+    )
+      problem(400)
+    let dayEnd = ts + (type === 'work' ? minutes : 0) * 60000
+    if (type === 'work' && format.format(dayEnd) !== date) {
+      let lo = ts
+      while (dayEnd - lo > 1) {
+        const mid = Math.floor((lo + dayEnd) / 2)
+        if (format.format(mid) === date) lo = mid
+        else dayEnd = mid
+      }
+    }
     database.exec('BEGIN IMMEDIATE')
     try {
       const shifts = JSON.parse(
         get.get(workspace, userId, date)?.sessions || '[]',
       )
       if (type !== 'in' && (!shifts.length || shifts.at(-1).out)) problem(409)
-      clock.record(shifts, { type, tab, note }, ts)
+      clock.record(shifts, { type, tab, note, kind, minutes, dayEnd }, ts)
       save.run(workspace, userId, date, JSON.stringify(shifts))
       database.exec('COMMIT')
       result.days[date] = { [id]: shifts }

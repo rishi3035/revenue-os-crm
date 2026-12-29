@@ -28,7 +28,13 @@ out=f"""<!doctype html>
 <body><div id="root"></div><dialog id="modal"></dialog><div id="toast" role="status"></div>
 <script>const glyphs={dumps(packed)}
 {code}
-googleCalendar.configure({dumps(client_id)})
+googleCalendar.configure(window.revenueGoogleClientId || {dumps(client_id)})
+if (!googleCalendar.enabled() && location.hostname.endsWith('.vercel.app')) {{
+  fetch('/api/calendar-config', {{cache:'no-store'}})
+    .then(response => response.ok && response.json())
+    .then(config => googleCalendar.configure(config?.clientId))
+    .catch(() => {{ /* The CRM remains usable offline. */ }})
+}}
 boot()
 </script></body></html>"""
 Path("../docs").mkdir(exist_ok=True)

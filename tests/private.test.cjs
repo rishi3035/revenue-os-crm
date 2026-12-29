@@ -188,15 +188,7 @@ test('approval, authorization, team scope, callbacks and session revocation', as
   assert.equal(updated.googleId, meeting.googleId)
   await post('remove-meeting', ref, rep, 409)
   await post('remove-meeting', { ...ref, revision: updated.revision }, rep)
-  const block = await post('booking', { ...booking, block: true }, rep)
-  assert.deepEqual(block.guests, [])
-  assert.ok(!block.url && !block.deal)
-  await post(
-    'remove-meeting',
-    { ...ref, id: block.id, revision: block.revision },
-    rep,
-  )
-
+  await post('booking', { ...booking, block: true }, rep, 400)
   assert.equal((await post('board', { product: 'HMW' }, rep)).deals.length, 0)
   await post(
     'save',
@@ -325,10 +317,15 @@ test('private routes require a trusted origin and an active session', async (t) 
     ).status,
     400,
   )
-  const url = 'https://meet.google.com/abc-defg-hij'
   assert.equal(
-    (await (await post('booking', { ...editDraft, url }, session)).json()).url,
-    url,
+    (
+      await post(
+        'booking',
+        { ...editDraft, url: 'https://meet.google.com/abc-defg-hij' },
+        session,
+      )
+    ).status,
+    400,
   )
   assert.equal(
     (await post('users', {}, session, 'https://outside.example')).status,
