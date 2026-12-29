@@ -48,6 +48,13 @@ const invitations = (() => {
       .filter(Boolean)
       .join('\n')
   }
-  return { guests, time, text }
+  function shareLinks(event) {
+    if (!event.url || (event.googleId && event.synced !== event.revision)) return ''
+    const subject = encodeURIComponent(event.title.replace(/[\r\n]+/g, ' '))
+    const message = encodeURIComponent(text(event))
+    return `<a class="button" rel="noreferrer" href="mailto:?subject=${subject}&amp;body=${message}">Share by email</a>
+      <a class="button" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${message}">Share on WhatsApp</a>`
+  }
+  return { guests, time, text, shareLinks }
 })()
 if (typeof module !== 'undefined') module.exports = invitations

@@ -6,7 +6,7 @@ Employees use their existing CRM credentials. In **Meetings** they can authorize
 
 ## What employees do
 
-Open **Meetings → Google Calendar → Connect Google Calendar**. Choose the organizer account in Google’s consent window. Employees need no developer account or key. In **New meeting** or **New demo**, enter the time, guests and public agenda. Select **Create Meet & invite**. Google Calendar marks the slot busy, generates the Meet link and handles invitations. Use **Copy invitation** to share the details with the TPO. The invitation text excludes guest addresses and CRM notes.
+Open **Meetings → Google Calendar → Connect Google Calendar**. Choose the organizer account in Google’s consent window. Employees need no developer account or key. In **New meeting** or **New demo**, enter the time, guests and public agenda. Select **Create Meet & invite**. Google Calendar marks the slot busy, generates the Meet link and handles invitations. Use **Copy invitation**, **Share by email** or **Share on WhatsApp** to share the details with the TPO. The share buttons open a prepared message. Choose the recipient, review the details and send it. Google already emails the guests you added. The invitation text excludes guest addresses and CRM notes.
 
 Without an OAuth client ID, bookings remain local to the CRM and no invitations are sent. The site cannot authorize a Google account using an email address alone.
 

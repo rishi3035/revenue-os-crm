@@ -118,7 +118,15 @@ def test():
         assert len(writes)==1 and writes[0][0]=='POST'
         assert writes[0][1]['transparency']=='opaque'
         hit('Copy invitation')
-        assert 'https://meet.google.com/abc-defg-hij' in t.evaluate('window.copied')
+        shared = t.evaluate('window.copied')
+        assert 'https://meet.google.com/abc-defg-hij' in shared
+        assert 'first@example.org' not in shared and 'Private feedback' not in shared
+        mail = urlparse(t.get_by_role('link',name='Share by email').get_attribute('href'))
+        whatsapp = urlparse(t.get_by_role('link',name='Share on WhatsApp').get_attribute('href'))
+        assert mail.scheme == 'mailto' and not mail.path
+        assert parse_qs(mail.query) == {'subject':['Demo for campus'], 'body':[shared]}
+        assert whatsapp.hostname == 'wa.me' and parse_qs(whatsapp.query) == {'text':[shared]}
+        assert t.evaluate('document.body.scrollWidth<=innerWidth && modal.scrollWidth<=modal.clientWidth+1')
         assert 'Private feedback' not in json.dumps(writes)
         assert writes[0][1]['attendees']==[{'email':'first@example.org'}]
         assert t.evaluate('googleCalendar.sync(db.events.at(-1))') == 'https://meet.google.com/abc-defg-hij'

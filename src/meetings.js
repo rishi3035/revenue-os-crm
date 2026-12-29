@@ -587,6 +587,7 @@ function invitationPanel(e) {
     <p class="invitePreview">${esc(invitations.text(invite))}</p>
     <small>Guests · ${esc(invite.guests.join(', ') || 'None added')}</small>
     <div class="row">${action('copy', 'Copy invitation', 'copyText(invitations.text(inviteData(eventById(' + e.id + '))))')}
+    ${invitations.shareLinks(invite)}
     </div>
     ${
       e.googleId

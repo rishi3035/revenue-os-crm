@@ -32,7 +32,7 @@ function bookingCard(e) {
     ${e.guests.length ? '<small>Guests · ' + escapeHTML(e.guests.join(', ')) + '</small>' : ''}
     <div class="row">
     ${e.url ? '<a target="_blank" rel="noopener noreferrer" href="' + escapeHTML(e.url) + '">Join Meet</a>' : ''}
-    ${e.block ? '' : action('copy', 'Copy invitation')}
+    ${e.block ? '' : action('copy', 'Copy invitation') + invitations.shareLinks(e)}
     ${linked && e.synced !== e.revision ? action('retry', 'Retry Google sync') : ''}
     ${e.block ? '' : action('edit', 'Edit')}${action('remove', linked ? 'Cancel on Google' : 'Remove from CRM')}</div></article>`
 }
