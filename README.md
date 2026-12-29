@@ -48,7 +48,7 @@ The build includes the reader only. Keep actual guide files and responses outsid
 
 ![CampusOS demo profiles](Profiles.png)
 
-The top bar opens Overview, Pipeline, Colleges or Companies, Today, Call log, Meetings and Attendance. Open **More** for Team (managers only), Demos, Deals, Playbook and Settings. On a phone use the menu at the top. Open **Pipeline** or the directory to use **Add College** in CampusOS or **Add Lead** in HMW. **Search CRM** in the directory finds pages, leads and contacts. Ctrl+K or ⌘K opens it anywhere in the workspace. Select a name to see next steps, contact details and a timeline. Use **Edit details** to change the record.
+The top bar opens Overview, Pipeline, Colleges or Companies, Today, Call log, Meetings and Attendance. On a phone, swipe the tabs or tap the grid button to open **All sections**. Team is available to managers. Open **Pipeline** or the directory to use **Add College** in CampusOS or **Add Lead** in HMW. **Search CRM** in the directory finds pages, leads and contacts. Ctrl+K or ⌘K opens it anywhere in the workspace. Select a name to see next steps, contact details and a timeline. Use **Edit details** to change the record.
 
 Employees open Today with their callback queue. Team leads open Overview with their department selected. Their sales records are scoped to their own team. Executives open Overview with the previous full month in Monthly target. All three roles can move leads from Pipeline using drag and drop or Move. A move opens a form for review before saving.
 

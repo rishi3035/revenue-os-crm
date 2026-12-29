@@ -23,13 +23,29 @@ with sync_playwright() as p:
                     const pill = nav.querySelector('.slider').getBoundingClientRect()
                     const active = nav.querySelector('.active').getBoundingClientRect()
                     return nav.offsetWidth && bar.scrollWidth <= bar.clientWidth + 1 &&
-                        nav.scrollWidth <= nav.clientWidth + 1 && tabs.length === (role ? 12 : 11) &&
+                        (innerWidth <= 720
+                          ? nav.scrollWidth > nav.clientWidth && nav.offsetHeight <= 54 &&
+                            [...tabs].every(el=>el.offsetTop===tabs[0].offsetTop)
+                          : nav.scrollWidth <= nav.clientWidth + 1) && tabs.length === (role ? 12 : 11) &&
                         !bar.querySelector('.moreTab, .mobileMenu') &&
                         [...tabs].every(el=>el.offsetWidth && el.scrollWidth<=el.clientWidth+1) &&
                         Math.abs(pill.top-active.top)<1 &&
                         !!nav.querySelector('[data-tab="9"]') === !!role &&
                         Math.abs(pill.left-active.left)<1 && Math.abs(pill.width-active.width)<1
                 }"""), (product, role, width)
+            t.set_viewport_size({'width': 360, 'height': 810})
+            t.get_by_role('button',name='All sections').click()
+            menu = t.locator('.sectionGrid')
+            assert menu.locator('button').count() == (12 if role else 11)
+            assert menu.get_by_text('Team',exact=True).count() == int(role>0)
+            menu.get_by_text('Settings',exact=True).click()
+            assert t.evaluate("""() => {
+                const nav = document.querySelector('nav.pills')
+                const tab = nav.querySelector('.active').getBoundingClientRect()
+                return page===11 && !modal.open && tab.right <= nav.getBoundingClientRect().right &&
+                    Math.abs(nav.querySelector('.slider').getBoundingClientRect().left-tab.left)<1
+            }""")
+            t.evaluate('navigate(0)')
             # Each action lives in the section where it applies, including on phones.
             for width in (390, 1366):
                 t.set_viewport_size({'width': width, 'height': 810})

@@ -1,8 +1,16 @@
 // One role-aware tab list serves every viewport.
+const workspaceTabs = () => [0, 1, 5, 4, 2, 3, 8, ...(role ? [9] : []), 6, 7, 10, 11]
+function showSections() {
+  const items = workspaceTabs().map(i =>
+    `<button type="button" ${i === page ? 'aria-current="page"' : ''} onclick="modal.close();navigate(${i});positionSlider()">${svg(symbols[i], 19)}${esc(pages[i])}</button>`
+  )
+  openForm('All sections', '<div class="sectionGrid">' + items.join('') + '</div>')
+}
 function workspaceShell(overdue) {
-  const tabs = [0, 1, 5, 4, 2, 3, 8, ...(role ? [9] : []), 6, 7, 10, 11]
+  const tabs = workspaceTabs()
   const identity = `<button class="identity" title="Choose workspace" aria-label="Choose workspace · ${product} · ${viewerRole()}" onclick="login()"><span class="brandMark">${mark()}</span><span class="brandText">${brand}<small>${product} · ${viewerRole()}</small></span></button>`
-  const nav = `<nav class="pills" aria-label="Main"><i class="slider"></i>${tabs.map((i) => `<button type="button" data-tab="${i}" class="tab" onclick="navigate(${i})">${pages[i]}</button>`).join('')}</nav>`
+  const nav = `<div class="sectionBar"><nav class="pills" aria-label="Main"><i class="slider"></i>${tabs.map((i) => `<button type="button" data-tab="${i}" class="tab" onclick="navigate(${i})">${pages[i]}</button>`).join('')}</nav>
+    <button type="button" class="sectionPicker" aria-label="All sections" aria-haspopup="dialog" onclick="showSections()">${svg('layout-grid', 19)}</button></div>`
   const tools = `<div class="tools">
     ${checkShortcut()}
     ${themeButton()}<button class="icon notify" title="Notifications" aria-label="Notifications" onclick="notifications()">${svg('bell', 18)}<b>${overdue || ''}</b></button>

@@ -54,11 +54,18 @@ function positionSlider(slide = false) {
   const pill = bar?.querySelector('.slider')
   const active = bar?.querySelector('.tab.active')
   if (!active || !bar.offsetWidth) return
-  const from = slide && !reduced() ? pill.getBoundingClientRect() : null
+  const mobile = matchMedia('(max-width: 720px)').matches
+  if (mobile) {
+    const left = active.offsetLeft
+    const right = left + active.offsetWidth
+    if (left < bar.scrollLeft || right > bar.scrollLeft + bar.clientWidth)
+      bar.scrollLeft = (left + right - bar.clientWidth) / 2
+  }
+  const from = !mobile && slide && !reduced() ? pill.getBoundingClientRect() : null
   const bounds = bar.getBoundingClientRect()
   const to = active.getBoundingClientRect()
   for (const animation of pill.getAnimations()) animation.cancel()
-  pill.style.left = to.left - bounds.left - bar.clientLeft + 'px'
+  pill.style.left = to.left - bounds.left - bar.clientLeft + bar.scrollLeft + 'px'
   pill.style.top = to.top - bounds.top - bar.clientTop + 'px'
   pill.style.height = to.height + 'px'
   pill.style.width = to.width + 'px'
