@@ -101,8 +101,7 @@ const roster = () =>
         ['Ananya Roy', 'Rishabh Sen'],
       ]
 // Stage IDs are persisted in leads and call history. Display order is independent.
-const stageOrder = () =>
-  h ? [7, 0, 1, 2, 3, 4, 5, 6] : [7, 0, 1, 2, 8, 3, 12, 5, 9, 4, 10, 11, 6]
+const stageOrder = () => salesStages(h).order
 const isWonStage = (s) => s === 6 || s === 11
 const isOpenStage = (s) => s !== 7 && !isWonStage(s)
 const closing = (l) => (h ? [4, 5] : [5, 9, 4, 10]).includes(l.stage)
@@ -334,32 +333,7 @@ function enter(r, id = 0, explicit = false) {
   dept = who = -1
   people = roster()[0]
   plans = h ? [18000, 59988, 150000] : [99999, 179999, 249999, 450000]
-  stages = h
-    ? [
-        'Start',
-        'Passive scan run',
-        'Score DM / email',
-        'Follow-up',
-        'Trial verified',
-        'Proposal',
-        'Closed won',
-        'Not interested',
-      ]
-    : [
-        'Start',
-        'Follow-up call',
-        'Email sent',
-        'Demo scheduled',
-        'Warm lead',
-        'MOU sent',
-        'Closed',
-        'Not interested',
-        'Confirm demo time',
-        'MOU signed',
-        'Pilot',
-        'Paid',
-        'Demo completed',
-      ]
+  stages = salesStages(h).labels
   const firstVisit = !memory[h]
   db = memory[h] || loadWorkspace()
   viewDay = today()

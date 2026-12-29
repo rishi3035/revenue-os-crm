@@ -214,6 +214,7 @@ function callForm(id) {
    ${quoteFields()}<label>Discussion <textarea name="note" maxlength="2000" rows="2" placeholder="What did they say? (optional)"></textarea></label>
    <div id="callbackFields"><div class="row"><strong>Next callback</strong><small id="reminderHint" class="push"></small></div>
    <div class="row snoozeOptions">${[1, 24, 72].map((n, i) => btn(['In 1 hour', 'Tomorrow', 'In 3 days'][i], 'setReminder(' + n + ')')).join('')}${btn('Clear', 'setReminder(0)')}</div>
+   ${monthButtons()}
    <input aria-label="Next callback" name="due" type="datetime-local" value="${esc(future)}"></div>
    <details class="moreCall"><summary>Add next step</summary>${field('next', 'Next step', '', 'text', 'maxlength="240" placeholder="e.g. Share pricing by Friday"')}</details>
    <div id="callSummary" class="line" aria-live="polite"></div>`,
@@ -259,6 +260,7 @@ function callForm(id) {
       )
         return
       if (!backdated) {
+        if (missingCallback(s, d.due)) return error('Choose a future callback time for Follow up later.')
         if (!h && out === 4 && s !== 3 && !(s === l.stage && quoteStage(s)))
           return error(
             'Choose Demo scheduled for a booking. Confirm pricing after the demo.',
@@ -274,6 +276,7 @@ function callForm(id) {
             verified: true,
           })
         l.owner = owner
+        if (s === deferredStage) l.callbackNote = d.next.trim() || d.note.trim().slice(0, 240) || l.callbackNote || ''
         l.due = d.due
         move(l, s)
         l.lastTouch = d.time

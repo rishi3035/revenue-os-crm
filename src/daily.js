@@ -57,7 +57,7 @@ function callbackCard(lead, later, count, inSet = false) {
     <p>${[l.contact, displayPhone(l), role ? repName(l.owner) : ''].filter(Boolean).map(esc).join(' · ')}</p>`
         : ''
     }
-    <p class="dailyNote">${esc(prompt)}</p>
+    <p class="dailyNote">${esc(l?.callbackNote || prompt)}</p>
     <div class="row dailyActions">${button}
     ${l ? btn('View details', 'detail(' + l.id + ')', button ? 'ghost' : 'primary') : btn('View upcoming', 'showQueue(2)')}
     ${!role && count && !inSet ? action('target', 'Focus on ' + Math.min(count, 3) + (count === 1 ? ' call' : ' calls'), 'startFocus()', 'push') : ''}</div>

@@ -393,7 +393,7 @@ function pipelineCard(l, i) {
   return `<div class="card" draggable="true" ondragstart="event.dataTransfer.setData('text/aivi','${l.id}')">
  <div class="row"><button class="plain grow" onclick="detail(${l.id})"><small>${esc(l.area) || 'New lead'} · ${planLabels()[l.plan]}</small><b>${esc(l.name)}</b></button>${icon('pencil', 'Edit details', 'editLead(' + l.id + ')')}</div>
  <div class="row dealValue">${dealLabel(l)}<label class="stagePick">Move ${svg('chevron-down', 12)}${stageMenu('Move stage', l.stage, 'let n=+this.value;this.value=' + i + ';detail(' + l.id + ',n)')}</label></div>
- ${callPreview(l)}
+ ${l.callbackNote ? '<p>' + esc(l.callbackNote) + '</p>' : callPreview(l)}
  <div class="row ownerLine"><span class="avatar" title="${repName(l.owner)}">${l.owner < 0 ? '—' : initials(people[l.owner])}</span><small class="${late(l) ? 'danger' : ''}">${l.due ? niceDate(l.due) : l.won ? 'Won ' + niceDate(l.won) : repName(l.owner)}</small><div class="push">${role === 2 ? '' : icon('phone', 'Log call', 'callForm(' + l.id + ')') + icon('calendar-plus', 'Schedule', 'eventForm(0,-1,' + l.id + ')')}</div></div>
  </div>`
 }
@@ -409,6 +409,7 @@ function moreCards(i, count) {
 function laneItems(ls, i) {
   const items = ls.filter((l) => l.stage === i)
   // A newly added account should be visible immediately in Start.
+  if (i === deferredStage) items.sort((a, b) => (a.due || 'z').localeCompare(b.due || 'z'))
   if (i === 0)
     items.sort(
       (a, b) =>

@@ -17,7 +17,7 @@ const field = (name, title, v = '', type = 'text', extra = '') =>
           'Confirm demo time',
           'MOU sent',
           'MOU signed',
-          'Warm lead',
+          'Qualified lead',
           'Pilot started',
           'Paid',
           'Closed',
@@ -42,6 +42,19 @@ function error(t) {
   $('err').textContent = t
   $('err').scrollIntoView()
 }
+function monthButtons() {
+  return '<div class="row snoozeOptions">' + [1, 2, 3].map(n =>
+    btn('In ' + n + (n === 1 ? ' month' : ' months'), 'chooseMonth(' + n + ')')
+  ).join('') + '</div>'
+}
+function chooseMonth(n) {
+  const input = $('editor').elements.due
+  input.value = day(callbackMonth(n))
+  input.dispatchEvent(new Event('input', { bubbles: true }))
+}
+function missingCallback(s, due) {
+  return s === deferredStage && (!due || due <= now() || !Number.isFinite(Date.parse(due)))
+}
 function move(l, s) {
   if (l.stage !== s)
     l.changes = [
@@ -53,6 +66,7 @@ function move(l, s) {
   } else l.won = ''
   if (!isOpenStage(s)) l.due = ''
   if (l.stage !== s) delete l.legacyPilot
+  if (s !== deferredStage) delete l.callbackNote
   l.stage = s
   if (l.owner < 0 && role === 0 && (s || l.verified)) l.owner = profileId
 }
@@ -90,7 +104,7 @@ function editLead(id, destination) {
         ),
         l.plan,
       )
-    }${fresh ? '' : '<label>Pipeline stage' + stageMenu('stage', destination ?? l.stage) + '</label>'}${role > 0 && !fresh ? pick('owner', 'Assign employee', people, l.owner, 'Open pool') : ''}</div>${fresh ? '' : quoteFields()}<h3>Decision maker</h3><div class="grid">${field('contact', 'Name', l.contact) + field('title', 'Role', l.title) + field('phone', 'Phone', l.phone, 'tel') + field('email', 'Email', l.email, 'email')}</div>${field('link', 'LinkedIn profile', l.link, 'url')}<label class="row"><input type="checkbox" name="verified" ${l.verified ? 'checked' : ''}>Verified phone or LinkedIn profile</label><p>Verify the contact to advance. You can mark a lead Not interested at any time. ${role === 0 && l.owner < 0 && !fresh ? 'Verifying claims this lead for you.' : ''}</p>${fresh ? '' : field('due', 'Callback or re-contact time', l.due, 'datetime-local')}`,
+    }${fresh ? '' : '<label>Pipeline stage' + stageMenu('stage', destination ?? l.stage) + '</label>'}${role > 0 && !fresh ? pick('owner', 'Assign employee', people, l.owner, 'Open pool') : ''}</div>${fresh ? '' : quoteFields()}<h3>Decision maker</h3><div class="grid">${field('contact', 'Name', l.contact) + field('title', 'Role', l.title) + field('phone', 'Phone', l.phone, 'tel') + field('email', 'Email', l.email, 'email')}</div>${field('link', 'LinkedIn profile', l.link, 'url')}<label class="row"><input type="checkbox" name="verified" ${l.verified ? 'checked' : ''}>Verified phone or LinkedIn profile</label><p>Verify the contact to advance. You can mark a lead Not interested at any time. ${role === 0 && l.owner < 0 && !fresh ? 'Verifying claims this lead for you.' : ''}</p>${fresh ? '' : field('due', 'Callback time · required for Follow up later', l.due, 'datetime-local') + monthButtons() + field('callbackNote', 'Callback note', l.callbackNote, 'text', 'maxlength="240" placeholder="e.g. Call after budget approval"')}`,
     ({ students, ...d }) => {
       let next = {
           ...l,
@@ -116,6 +130,7 @@ function editLead(id, destination) {
         return error('Verify a decision maker before advancing.')
       if (s && s !== 7 && role && next.owner < 0)
         return error('Assign an employee first.')
+      if (missingCallback(s, d.due)) return error('Choose a future callback time for Follow up later.')
       if (!fresh) {
         showQuote(l, s)
         if (!applyQuote(next)) return
@@ -142,6 +157,7 @@ function editLead(id, destination) {
     },
     fresh ? 'Add to open pool' : 'Save changes',
   )
+  if (destination === deferredStage) $('editor').elements.due.focus()
   if (!fresh && !h) {
     const form = $('editor')
     const sync = () => showQuote(l, +form.elements.stage.value)

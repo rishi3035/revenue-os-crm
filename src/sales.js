@@ -597,7 +597,7 @@ function planScripts() {
       .join('') +
     panel(
       'Working a lead',
-      '<p>Add a verified phone or personal LinkedIn profile before advancing a lead. Drag left to mark it Not interested. Use Log call to set a callback, or schedule a demo in Meetings. Time blocks reserve availability without a meeting link.</p>',
+      '<p>Add a verified phone or personal LinkedIn profile before advancing a lead. Choose Follow up later for a scheduled callback. Use Not interested for a firm decline. Use Log call to set a callback, or schedule a demo in Meetings. Time blocks reserve availability without a meeting link.</p>',
     )
   )
 }

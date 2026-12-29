@@ -2,6 +2,8 @@
 
 [Open the CRM](https://rishi3035.github.io/revenue-os-crm/) · [Executive dashboard](https://rishi3035.github.io/revenue-os-crm/Dashboard.html)
 
+**Private team workspace** · [Setup and permissions](server/PRIVATE.md). Run the private service for email sign-in, account requests, admin tools and a shared pipeline. The links above open the public demo.
+
 Choose CampusOS or HMW and a demo profile. Each workspace has ten employees, two team leads and two executives. Use the profile menu to switch people. The two products keep separate sales records, calendars, attendance and payslip drafts.
 
 **Use fictional data only.** This is a public front-end demo. The profile picker simulates roles and provides no access control. Changes are stored in this browser on the current site. No information is sent to a production CRM, payment provider or payroll system.
@@ -42,9 +44,11 @@ Employees open Today with their callback queue. Team leads open Overview with th
 
 Colleges in CampusOS and Companies in HMW are directories. A stage describes where one record is in the sales process. New leads start in the open pool. Verify a contact by phone or LinkedIn to advance. Team leads and executives can assign records individually or in bulk.
 
-**CampusOS** uses Not interested → Start → Follow-up call → Email sent → Confirm demo time → Demo scheduled → Demo completed → MOU sent → MOU signed → Warm lead → Pilot → Paid → Closed. Drag left from Start to park a college. Paid and Closed count as won, with the booking date preserved when moving between them. Legacy Pilot live bookings keep their original dates in Closed. The new Pilot stage is still open.
+**CampusOS** uses Not interested → Follow up later → New lead → Follow-up call → Email sent → Awaiting demo confirmation → Demo scheduled → Demo completed → MOU sent → MOU signed → Qualified lead → Pilot in progress → Payment received → Closed won. The final two stages count as won and preserve the original booking date.
 
-**HMW** places Not interested to the left of Start and keeps its scan, score, follow-up, trial, proposal and Closed won stages.
+**HMW** uses Not interested → Follow up later → New lead → Scan completed → Score shared → Follow-up in progress → Trial verified → Proposal sent → Closed won.
+
+Drag a card to **Follow up later** or choose it from the stage menu. Select one, two or three months or enter a future date and time. Add the customer’s instructions and save. The lead stays open and appears in Upcoming until the callback is due. Use **Not interested** for a firm decline that clears the reminder.
 
 ## Visits and annual pricing
 

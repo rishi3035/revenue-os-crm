@@ -24,6 +24,7 @@ const colors = [
   '#d5d996',
   '#82d5a1',
   '#6acfc7',
+  '#64c5cd',
 ]
 const badge = (s) =>
   `<span class="badge" style="--tone:${colors[s]}"><i></i>${stages[s]}</span>`
@@ -96,6 +97,7 @@ const active = (l) => isOpenStage(l.stage)
 const dueBy = (l, date) => active(l) && l.due && l.due.slice(0, 10) <= date
 const dueNow = (l) => dueBy(l, today())
 const stale = (l) =>
+  !(l.stage === deferredStage && l.due > now()) &&
   active(l) &&
   (l.lastTouch || lastCalls.get(l.id)?.time || l.added || today()).slice(
     0,

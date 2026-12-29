@@ -1,4 +1,4 @@
-const beforeDemo = (s) => [0, 1, 2, 8].includes(s)
+const beforeDemo = (s) => [0, 1, 2, 8, deferredStage].includes(s)
 let viewDay, miniMonth, mode
 const pad = (n) => String(n).padStart(2, '0')
 const hhmm = (m) => pad(Math.floor(m / 60)) + ':' + pad(m % 60)
