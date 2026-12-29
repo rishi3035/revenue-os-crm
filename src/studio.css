@@ -347,8 +347,6 @@ form > p {
 }
 .slider {
   position: absolute;
-  top: 3px;
-  bottom: 3px;
   z-index: -1;
   border-radius: 20px;
   background: var(--rail);
@@ -404,12 +402,6 @@ form > p {
 .popover button.current {
   background: var(--p);
   color: var(--a);
-}
-.moreMenu {
-  right: 0;
-}
-.mobile {
-  display: none;
 }
 .access header {
   justify-content: start;
@@ -1472,18 +1464,12 @@ tr:nth-child(3n) .avatar,
   #content {
     margin-top: 18px;
   }
-  .topbar .pills {
-    display: none;
-  }
   .main header.topbar {
     flex-wrap: nowrap;
     padding: 8px;
     border-radius: 17px;
     gap: 5px;
     min-height: 50px;
-  }
-  .topbar .mobile {
-    display: block;
   }
   .main header .identity {
     gap: 6px;
@@ -1498,8 +1484,7 @@ tr:nth-child(3n) .avatar,
     gap: 5px;
   }
   .tools button,
-  .tools button.icon,
-  .topbar .mobile .icon {
+  .tools button.icon {
     height: 32px;
     width: 32px;
     padding: 6px;
@@ -1746,17 +1731,13 @@ tr:nth-child(3n) .avatar,
 }
 @media (max-width: 385px) {
   .tools button,
-  .tools button.icon,
-  .topbar .mobile .icon {
+  .tools button.icon {
     width: 29px;
     height: 29px;
     padding: 4px;
   }
   .tools {
     gap: 3px;
-  }
-  .topbar .mobile .icon {
-    width: 22px;
   }
   .identity small {
     font-size: 9px;

@@ -1,24 +1,15 @@
-// The top bar is shared by both products. All pages are also reachable
-// from the phone menu, with the same role restrictions as the desktop bar.
-const mainTabs = [0, 1, 5, 4, 2, 3, 8]
+// One role-aware tab list serves every viewport.
 function workspaceShell(overdue) {
-  const extra = [...(role ? [9] : []), 6, 7, 10, 11]
-  const tab = (i, primary = false) =>
-    `<button type="button" data-tab="${i}" class="${primary ? 'tab' : 'menuItem'}" onclick="navigate(${i})">${primary ? '' : svg(symbols[i], 16)}${pages[i]}</button>`
-  const dropdown = (ids, name, trailing = '') =>
-    `<div class="popover ${name}" id="${name}" hidden>${ids.map((i) => tab(i)).join('')}${trailing}</div>`
-  const mobile = `<div class="mobile menuBox"><button type="button" class="icon" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMenu('mobileMenu',this)">${svg('menu')}</button>
-    ${dropdown([...mainTabs, ...extra], 'mobileMenu', action('arrow-left', 'Workspace', 'login()'))}</div>`
+  const tabs = [0, 1, 5, 4, 2, 3, 8, ...(role ? [9] : []), 6, 7, 10, 11]
   const identity = `<button class="identity" title="Choose workspace" aria-label="Choose workspace · ${product} · ${roles[role]}" onclick="login()"><span class="brandMark">${mark()}</span><span class="brandText">${brand}<small>${product} · ${roles[role]}</small></span></button>`
-  const nav = `<nav class="pills" aria-label="Main"><i class="slider"></i>${mainTabs.map((i) => tab(i, true)).join('')}
-    <div class="menuBox"><button type="button" class="tab moreTab" aria-expanded="false" aria-controls="moreMenu" onclick="toggleMenu('moreMenu',this)">More ${svg('chevron-down', 13)}</button>${dropdown(extra, 'moreMenu')}</div></nav>`
+  const nav = `<nav class="pills" aria-label="Main"><i class="slider"></i>${tabs.map((i) => `<button type="button" data-tab="${i}" class="tab" onclick="navigate(${i})">${pages[i]}</button>`).join('')}</nav>`
   const tools = `<div class="tools">
     ${checkShortcut()}
     ${themeButton()}<button class="icon notify" title="Notifications" aria-label="Notifications" onclick="notifications()">${svg('bell', 18)}<b>${overdue || ''}</b></button>
     <button class="profileButton" title="${profileName()} · Switch profile" aria-label="Workspace and profile" onclick="profileMenu()">${initials(profileName())}<i></i></button>
   </div>`
   return `<div class="main workArea">
-  <header class="topbar">${mobile}${identity}${nav}${tools}</header>
+  <header class="topbar">${identity}${nav}${tools}</header>
   ${role === 2 ? '' : '<div class="mobileContext">' + checkShortcut() + '</div>'}
   <p class="syncIssue danger" hidden>Attendance sync unavailable. Times may be incomplete.</p>
   <main id="content" data-page="${page}"></main><footer>${titleProduct()} · Demo workspace · Fictional data · ${linkTo('Switch profile', 'login(h)')}</footer></div>`
@@ -26,17 +17,10 @@ function workspaceShell(overdue) {
 function highlightPage(slide) {
   for (const el of document.querySelectorAll('[data-tab]')) {
     const current = Number(el.dataset.tab) === page
-    el.classList.toggle(
-      el.classList.contains('tab') ? 'active' : 'current',
-      current,
-    )
+    el.classList.toggle('active', current)
     if (current) el.setAttribute('aria-current', 'page')
     else el.removeAttribute('aria-current')
   }
-  const more = document.querySelector('.moreTab')
-  const inMore = !mainTabs.includes(page)
-  more.classList.toggle('active', inMore)
-  more.title = inMore ? 'More · ' + pages[page] : 'More'
   positionSlider(slide)
 }
 // Keep the header and keyboard focus when changing tabs. Rebuild it

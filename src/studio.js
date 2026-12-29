@@ -58,8 +58,16 @@ function positionSlider(slide = false) {
   const to = active.getBoundingClientRect()
   for (const animation of pill.getAnimations()) animation.cancel()
   pill.style.left = to.left - bounds.left - bar.clientLeft + 'px'
+  pill.style.top = to.top - bounds.top - bar.clientTop + 'px'
+  pill.style.height = to.height + 'px'
   pill.style.width = to.width + 'px'
-  if (!from?.width || !to.width || Math.abs(from.left - to.left) < 1) return
+  if (
+    !from?.width ||
+    !to.width ||
+    Math.abs(from.top - to.top) > 1 ||
+    Math.abs(from.left - to.left) < 1
+  )
+    return
 
   const dx = from.left - to.left
   const frame = (x, w) => ({

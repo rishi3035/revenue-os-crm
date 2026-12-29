@@ -1,4 +1,4 @@
-/* The login scene is separate from the shared workspace background. */
+/* Sign-in and every workspace share one architectural scene. */
 @media screen {
   body {
     --scene: url(backgrounds/login.webp);
@@ -12,7 +12,6 @@
     font-size: 15px;
   }
   body.work {
-    --scene: url(studio.jpg);
     --glow: #ffb48f;
     --accent: #9b3e1b;
     --base: #2a2720;
@@ -77,14 +76,6 @@
       color-mix(in srgb, var(--wash) 76%, transparent)
     );
   }
-  /* One fixed photo fills the viewport, including long lists. Keep the
-     soft focus on the scene so individual panels never need to blur it. */
-  body.work::before {
-    inset: -10px;
-    background-position: center 52%;
-    transform: scaleX(-1);
-    filter: blur(5px) saturate(0.64) sepia(0.27);
-  }
   body.work.dark {
     --ink: #fffaf0;
     --text: #ded8cc;
@@ -98,17 +89,6 @@
     --line: #ffab80;
     --gradient: linear-gradient(120deg, #ffbc8c, #f69f75);
   }
-  body.work.dark::after {
-    background:
-      linear-gradient(
-        180deg,
-        #1b150bdf,
-        #2a210eac 28%,
-        #21180884 65%,
-        #171004b5
-      ),
-      #31271242;
-  }
   body.work.light {
     --ink: #292419;
     --text: #574f42;
@@ -120,9 +100,6 @@
     --rail: #61482415;
     --strong: #352c20;
     --onStrong: #fff;
-  }
-  body.work.light::after {
-    background: #ece6dacc;
   }
   /* Use the tinted surfaces without blurring the page again for each card. */
   .work .box,

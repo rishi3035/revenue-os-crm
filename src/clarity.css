@@ -945,3 +945,57 @@ dialog.quickCall {
     min-height: 58px;
   }
 }
+
+/* Keep all sections in sight. Give navigation a full row when the
+   account controls and the tabs no longer fit side by side. */
+@media screen {
+  .workArea .topbar .pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    min-width: 0;
+    max-width: 100%;
+    border-radius: 21px;
+    row-gap: 2px;
+  }
+  .workArea .topbar .pills .tab {
+    padding: 8px clamp(6px, calc(2vw - 21px), 13px);
+    font-size: 13px;
+  }
+}
+@media screen and (max-width: 1399px) {
+  .workArea header.topbar {
+    flex-wrap: wrap;
+    row-gap: 7px;
+  }
+  .workArea .topbar .pills {
+    order: 4;
+    flex: 1 1 100%;
+  }
+  .workArea .topbar .pills .tab {
+    flex: 1 0 auto;
+    justify-content: center;
+    padding-inline: 8px;
+  }
+}
+@media screen and (max-width: 940px) {
+  .workArea .topbar .pills .tab {
+    flex-basis: 16.66%;
+    padding: 8px 4px;
+    font-size: 12.5px;
+  }
+}
+@media screen and (max-width: 720px) {
+  .workArea .topbar .pills .tab {
+    flex-basis: 25%;
+  }
+}
+@media screen and (max-width: 535px) {
+  .workArea .topbar .pills .tab {
+    flex-basis: 33.33%;
+    white-space: normal;
+    line-height: 1.2;
+    min-height: 34px;
+    padding: 4px 2px;
+  }
+}

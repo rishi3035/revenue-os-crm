@@ -13,7 +13,7 @@ with sync_playwright() as p:
     for product in (0, 1):
         for role in (0, 1, 2):
             t.evaluate(f'login({product});enter({role})')
-            for width in (721, 1021, 1200, 1280, 1366, 1440, 1536):
+            for width in (320, 390, 535, 536, 720, 721, 940, 941, 1021, 1400, 1200, 1280, 1366, 1440, 1536):
                 t.set_viewport_size({'width': width, 'height': 820})
                 t.evaluate('positionSlider()')
                 assert t.evaluate("""() => {
@@ -24,6 +24,9 @@ with sync_playwright() as p:
                     const active = nav.querySelector('.active').getBoundingClientRect()
                     return nav.offsetWidth && bar.scrollWidth <= bar.clientWidth + 1 &&
                         nav.scrollWidth <= nav.clientWidth + 1 && tabs.length === (role ? 12 : 11) &&
+                        !bar.querySelector('.moreTab, .mobileMenu') &&
+                        [...tabs].every(el=>el.offsetWidth && el.scrollWidth<=el.clientWidth+1) &&
+                        Math.abs(pill.top-active.top)<1 &&
                         !!nav.querySelector('[data-tab="9"]') === !!role &&
                         Math.abs(pill.left-active.left)<1 && Math.abs(pill.width-active.width)<1
                 }"""), (product, role, width)
@@ -64,16 +67,8 @@ with sync_playwright() as p:
                 t.keyboard.press('Control+k')
                 assert t.evaluate("document.activeElement===$('lookup')")
                 t.keyboard.press('Escape')
-            more = t.locator('.moreTab')
-            more.click()
-            assert more.get_attribute('aria-expanded') == 'true'
-            t.locator('#moreMenu [data-tab="10"]').press('Enter')
-            assert t.evaluate("""() => page === 10 && $('moreMenu').hidden &&
-                document.activeElement === document.querySelector('.moreTab.active') &&
-                document.activeElement.getAttribute('aria-expanded') === 'false'""")
-            more.click()
-            t.keyboard.press('Escape')
-            assert t.locator('#moreMenu').is_hidden()
+            t.locator('nav [data-tab="10"]').press('Enter')
+            assert t.evaluate("""page===10 && document.activeElement === document.querySelector('nav .tab.active')""")
         t.evaluate('navigate(1)')
         assert t.evaluate("""() => {
             const start = $('stage0'), other = $('stage1')
@@ -97,17 +92,9 @@ with sync_playwright() as p:
         t.locator('#logQuery').fill('not-in-this-workspace')
         assert t.evaluate("logPage===0 && $('logResults').textContent.includes('No matching records')")
         t.set_viewport_size({'width': 640, 'height': 320})
-        menu = t.get_by_role('button', name='Open navigation')
-        menu.click()
-        t.locator('.mobileMenu button').first.focus()
-        t.keyboard.press('Escape')
-        assert t.evaluate("document.activeElement.getAttribute('aria-label')==='Open navigation'")
-        menu.click()
-        t.locator('.mobileMenu [data-tab="11"]').click()
-        assert t.evaluate("page===11 && document.querySelector('.mobileMenu').hidden")
-        menu.click()
+        t.locator('nav [data-tab="11"]').click()
+        assert t.evaluate("page===11")
         t.set_viewport_size({'width': 1366, 'height': 820})
-        t.wait_for_function("document.querySelector('.mobileMenu').hidden")
     assert not errors, errors
-    print('Navigation, search, batching and landscape mobile menu verified in both workspaces.')
+    print('Navigation, search, batching and landscape mobile tabs verified in both workspaces.')
     browser.close()

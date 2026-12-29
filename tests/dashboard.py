@@ -26,7 +26,7 @@ with sync_playwright() as p:
         const appended = content.querySelectorAll('tbody tr').length
         window.dispatchEvent(new Event('beforeprint'))
         return shell === document.querySelector('nav.pills') &&
-            document.querySelector('.mobileMenu .current').dataset.tab === '7' &&
+            shell.querySelector('.active').dataset.tab === '7' &&
             shell.querySelector('[aria-current=page]').dataset.tab === '7' &&
             document.querySelector('.slider').getAnimations().length <= 1 &&
             content.getAnimations({subtree:true}).length <= 13 &&
@@ -110,8 +110,7 @@ with sync_playwright() as p:
         assert t.evaluate("modal.open && editor.elements.stage.value==='2'")
         t.keyboard.press('Escape')
         t.set_viewport_size({'width':375,'height':810})
-        t.get_by_role('button',name='Open navigation').click()
-        t.locator('.mobileMenu button').first.click()
+        t.locator('.pills button').first.click()
         assert t.evaluate('page===0 && document.body.scrollWidth<=375')
         t.set_viewport_size({'width':1280,'height':800})
         print('Dashboard, team, pipeline and accounts verified for workspace',product)
