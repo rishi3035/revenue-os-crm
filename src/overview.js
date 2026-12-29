@@ -12,17 +12,14 @@ function workspaceShell(overdue) {
   const identity = `<button class="identity" title="Choose workspace" aria-label="Choose workspace · ${product} · ${roles[role]}" onclick="login()"><span class="brandMark">${mark()}</span><span class="brandText">${brand}<small>${product} · ${roles[role]}</small></span></button>`
   const nav = `<nav class="pills" aria-label="Main"><i class="slider"></i>${mainTabs.map((i) => tab(i, true)).join('')}
     <div class="menuBox"><button type="button" class="tab moreTab" aria-expanded="false" aria-controls="moreMenu" onclick="toggleMenu('moreMenu',this)">More ${svg('chevron-down', 13)}</button>${dropdown(extra, 'moreMenu')}</div></nav>`
-  const add = 'Add ' + (h ? 'Lead' : 'College')
   const tools = `<div class="tools">
-    <button class="find" aria-label="Search pages and leads" title="Search pages and leads" onclick="searchAll()">${svg('search', 17)}<span>Search</span><kbd>⌘K</kbd></button>
-    ${flagsButton()}${role === 2 ? icon('printer', 'Print', 'window.print()') : checkShortcut()}
-    <button class="primary newBtn" aria-label="${add}" title="${add}" onclick="detail(-1)">${svg('plus', 17)}<span>New</span></button>
+    ${checkShortcut()}
     ${themeButton()}<button class="icon notify" title="Notifications" aria-label="Notifications" onclick="notifications()">${svg('bell', 18)}<b>${overdue || ''}</b></button>
     <button class="profileButton" title="${profileName()} · Switch profile" aria-label="Workspace and profile" onclick="profileMenu()">${initials(profileName())}<i></i></button>
   </div>`
   return `<div class="main workArea">
   <header class="topbar">${mobile}${identity}${nav}${tools}</header>
-  <div class="mobileContext">${flagsButton() + checkShortcut()}</div>
+  ${role === 2 ? '' : '<div class="mobileContext">' + checkShortcut() + '</div>'}
   <p class="syncIssue danger" hidden>Attendance sync unavailable. Times may be incomplete.</p>
   <main id="content" data-page="${page}"></main><footer>${titleProduct()} · Demo workspace · Fictional data · ${linkTo('Switch profile', 'login(h)')}</footer></div>`
 }
@@ -64,7 +61,6 @@ function prepareWorkspace() {
   closeMenus()
   menu?.previousElementSibling?.focus({ preventScroll: true })
   document.querySelector('.notify b').textContent = overdue || ''
-  refreshFlags()
   if (changed) {
     content.dataset.page = page
     highlightPage(true)
@@ -144,8 +140,8 @@ function leadSummary(id) {
   const list = entries.sort((a, b) => b.time.localeCompare(a.time)).slice(0, 10)
   openForm(
     l.name,
-    `<div class="leadActions row">${role === 2 ? '' : logAction(id) + meetLink(id)}${role === 0 && l.owner === profileId ? action('plus', 'Log visit', 'visitForm(-1,' + id + ')') : ''}${action('pencil', 'Edit details', 'editLead(' + id + ')', role === 2 ? 'primary' : '')}</div>
- <div class="row">${badge(l.stage)} <span>${repName(l.owner)}</span> <strong class="push">${money(dealValue(l))} · ${planLabels()[l.plan]}</strong></div>${studentBreakdown(l)}
+    `<div class="leadActions row">${completeDemoAction(l)}${role === 2 ? '' : logAction(id) + meetLink(id)}${role === 0 && l.owner === profileId ? action('plus', 'Log visit', 'visitForm(-1,' + id + ')') : ''}${action('pencil', 'Edit details', 'editLead(' + id + ')', role === 2 ? 'primary' : '')}</div>
+ <div class="row">${badge(l.stage)} <span>${repName(l.owner)}</span> <strong class="push">${dealLabel(l)} · ${planLabels()[l.plan]}</strong></div>${studentBreakdown(l)}
  <div class="nextTask"><h3>Next step</h3><p>${!active(l) ? stages[l.stage] + (l.won ? ' · Booked ' + niceDate(l.won) : '') : esc(latest?.next) || (!l.verified ? 'Verify the decision maker' : l.due ? 'Call ' + esc(l.contact) : nextEvents.length ? 'Prepare for your meeting' : 'Set a follow-up or log your next call')}</p>
  ${l.due ? '<b class="' + (late(l) ? 'danger' : 'good') + '">Callback · ' + niceDate(l.due) + '</b>' : ''}${nextEvents.map(agendaEntry).join('')}</div>
  <div class="contactSummary"><h3>${esc(l.contact) || 'No contact yet'} ${l.verified ? '<small class="good">Verified</small>' : ''}</h3><p>${[l.title, displayPhone(l), l.email].filter(Boolean).map(esc).join(' · ')}</p>
@@ -161,6 +157,6 @@ function explainPipeline() {
     'How to read the pipeline',
     `<h3>Open value</h3><p>The total deal value of leads still in progress. These are potential sales. Not interested and won leads are excluded.</p>
  ${h ? '' : '<h3>Pilot</h3><p>The college is trying the product. Its annual value stays open until Paid or Closed. Earlier records marked Pilot live were already booked in the old CRM and appear under Closed.</p>'}
- <h3>Won revenue</h3><p>${h ? 'Closed won marks a booking.' : 'Paid or Closed records a booking. Moving from Paid to Closed keeps the first booking date and counts the value once.'} ${h ? 'Booked revenue uses plan prices.' : 'From demo confirmation, the annual value is students × fee per student per year. Earlier records without pricing retain their plan estimate.'} It is separate from cash received.</p>`,
+ <h3>Won revenue</h3><p>${h ? 'Closed won marks a booking.' : 'Paid or Closed records a booking. Moving from Paid to Closed keeps the first booking date and counts the value once.'} ${h ? 'Booked revenue uses plan prices.' : 'After the demo, annual value is the student count × ₹200. GST is pending and excluded from totals. Earlier bookings keep their recorded values.'} It is separate from cash received.</p>`,
   )
 }

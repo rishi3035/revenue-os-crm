@@ -357,6 +357,7 @@ function attendance() {
               )
               .join(''),
           ),
+        action('printer', 'Print payroll', 'window.print()', 'printAction'),
       )
     )
   }

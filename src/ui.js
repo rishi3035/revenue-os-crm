@@ -23,6 +23,7 @@ const colors = [
   '#83d7de',
   '#d5d996',
   '#82d5a1',
+  '#6acfc7',
 ]
 const badge = (s) =>
   `<span class="badge" style="--tone:${colors[s]}"><i></i>${stages[s]}</span>`

@@ -12,7 +12,7 @@ def svg(nodes):
 packed={k:svg(icons[k]) for k in sorted(names) if k in icons}
 print('missing',names-set(packed))
 style='\n'.join(Path(f+'.css').read_text() for f in ['style','studio','work','clarity','themes','playbook'])
-# Embed the original shared studio once for both staff roles.
+# Embed the original shared studio once for all three roles.
 studio = b64encode(Path('studio.jpg').read_bytes()).decode()
 style = style.replace('url(studio.jpg)', 'url(data:image/jpeg;base64,' + studio + ')')
 for image in Path('backgrounds').glob('*.webp'):

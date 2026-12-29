@@ -254,8 +254,7 @@ form > p {
   font-size: 13px;
   white-space: nowrap;
 }
-.tools .icon,
-.tools .find {
+.tools .icon {
   background: var(--elevated);
   border: 1px solid var(--stroke);
   font-weight: 400;
@@ -265,19 +264,6 @@ form > p {
 .tab:hover {
   background-color: var(--rail);
   border-color: var(--stroke);
-}
-.tools button.primary {
-  padding: 7px 16px;
-}
-kbd {
-  font: 500 10px Outfit;
-  border: 1px solid var(--stroke);
-  border-radius: 7px;
-  padding: 3px 5px;
-  background: var(--elevated);
-}
-.tools .find {
-  padding: 6px 7px 6px 12px;
 }
 .notify,
 .profileButton {
@@ -1377,14 +1363,6 @@ tr:nth-child(3n) .avatar,
 }
 
 @media (max-width: 1250px) {
-  .tools kbd,
-  .tools .find span {
-    display: none;
-  }
-  .tools button.find {
-    padding: 8px;
-    width: 36px;
-  }
   .pills .tab {
     padding: 8px 11px;
   }
@@ -1399,13 +1377,6 @@ tr:nth-child(3n) .avatar,
   }
 }
 @media (max-width: 1120px) {
-  .tools .primary span {
-    display: none;
-  }
-  .tools button.primary {
-    width: 36px;
-    padding: 8px;
-  }
   .pills .tab {
     padding: 8px 9px;
   }
@@ -1446,15 +1417,6 @@ tr:nth-child(3n) .avatar,
   }
   .topbar .identity {
     margin-right: auto;
-  }
-  .tools .primary span,
-  .tools .find span {
-    display: block;
-  }
-  .tools button.primary,
-  .tools button.find {
-    width: auto;
-    padding: 8px 14px;
   }
   .heroControls {
     margin-left: 0;
@@ -1535,14 +1497,8 @@ tr:nth-child(3n) .avatar,
   .tools {
     gap: 5px;
   }
-  .tools .primary span,
-  .tools .find span {
-    display: none;
-  }
   .tools button,
   .tools button.icon,
-  .tools button.find,
-  .main header .primary,
   .topbar .mobile .icon {
     height: 32px;
     width: 32px;
@@ -1791,8 +1747,6 @@ tr:nth-child(3n) .avatar,
 @media (max-width: 385px) {
   .tools button,
   .tools button.icon,
-  .tools button.find,
-  .main header .primary,
   .topbar .mobile .icon {
     width: 29px;
     height: 29px;

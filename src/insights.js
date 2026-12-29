@@ -462,7 +462,7 @@ function dashboard() {
           .join(''),
       ),
     ) +
-    `<details class="explain box"><summary>How these numbers are calculated</summary><p>Booked revenue is the value of won deals${h ? '' : ' (students × fee per year, or the plan estimate when no student pricing is saved)'}, grouped by close date and current owner. The selected range ends on ${dayOf(reportEnd())} and compares consecutive periods. Six and twelve months include this month to date. Each target bar shows cumulative bookings for two more days. The monthly goal is ${money(goalPerRep())} per employee. Demos count calls marked as booked. The monthly change uses the full previous month. Payments are separate from bookings. ₹1L = ₹1,00,000. ₹1Cr = ₹1,00,00,000.</p></details>`
+    `<details class="explain box"><summary>How these numbers are calculated</summary><p>Booked revenue is the value of won deals${h ? '' : ' (₹200 per student per year before GST for new quotes, with earlier bookings kept at their saved value)'}, grouped by close date and current owner. The selected range ends on ${dayOf(reportEnd())} and compares consecutive periods. Six and twelve months include this month to date. Each target bar shows cumulative bookings for two more days. The monthly goal is ${money(goalPerRep())} per employee. Demos count calls marked as booked. The monthly change uses the full previous month. Payments are separate from bookings. ₹1L = ₹1,00,000. ₹1Cr = ₹1,00,00,000.</p></details>`
   const liveSection =
     `<div class="row sectionTitle"><h2>Live pipeline</h2><small>Current stages and callbacks</small></div>` +
     liveMetrics(ls) +
@@ -471,6 +471,7 @@ function dashboard() {
     return (
       top +
       `<div class="detailStack">
+  <div class="row sectionTitle"><h2>Reports</h2>${action('printer', 'Print overview', 'window.print()', 'push printAction')}</div>
   <details open><summary>Monthly results by employee and department · ${mon(month)}</summary>${report}</details>
   <details open><summary>Pipeline breakdown and callbacks</summary>${liveSection + urgent(ls)}</details>
   <details open><summary>Recent calls and employee activity</summary>${recentPanel(selectedCalls)}</details></div>`

@@ -1217,14 +1217,6 @@ dialog h2 {
   .crumb {
     font-size: 12px;
   }
-  button.find {
-    width: auto;
-    padding: 8px;
-  }
-  kbd,
-  .find span {
-    display: none;
-  }
   .calLayout {
     grid-template-columns: minmax(0, 1fr);
   }

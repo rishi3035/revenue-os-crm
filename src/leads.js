@@ -21,6 +21,7 @@ const field = (name, title, v = '', type = 'text', extra = '') =>
           'Pilot started',
           'Paid',
           'Closed',
+          'Demo completed',
         ]),
   ],
   connectedOut = (i) => ![0, 1, 6].includes(i)
@@ -85,13 +86,12 @@ function editLead(id, destination) {
             (h
               ? ['Builder', 'Agency', 'Enterprise']
               : ['Starter', 'Growth', 'Pro', 'University'])[i] +
-            (h ? ' · ' : ' · estimate ') +
-            money(v),
+            (h ? ' · ' + money(v) : ''),
         ),
         l.plan,
       )
     }${fresh ? '' : '<label>Pipeline stage' + stageMenu('stage', destination ?? l.stage) + '</label>'}${role > 0 && !fresh ? pick('owner', 'Assign employee', people, l.owner, 'Open pool') : ''}</div>${fresh ? '' : quoteFields()}<h3>Decision maker</h3><div class="grid">${field('contact', 'Name', l.contact) + field('title', 'Role', l.title) + field('phone', 'Phone', l.phone, 'tel') + field('email', 'Email', l.email, 'email')}</div>${field('link', 'LinkedIn profile', l.link, 'url')}<label class="row"><input type="checkbox" name="verified" ${l.verified ? 'checked' : ''}>Verified phone or LinkedIn profile</label><p>Verify the contact to advance. You can mark a lead Not interested at any time. ${role === 0 && l.owner < 0 && !fresh ? 'Verifying claims this lead for you.' : ''}</p>${fresh ? '' : field('due', 'Callback or re-contact time', l.due, 'datetime-local')}`,
-    ({ students, annualRate, ...d }) => {
+    ({ students, ...d }) => {
       let next = {
           ...l,
           ...d,
@@ -117,7 +117,7 @@ function editLead(id, destination) {
       if (s && s !== 7 && role && next.owner < 0)
         return error('Assign an employee first.')
       if (!fresh) {
-        showQuote(l, quoteStage(s))
+        showQuote(l, s)
         if (!applyQuote(next)) return
         move(next, s)
       }
@@ -144,7 +144,7 @@ function editLead(id, destination) {
   )
   if (!fresh && !h) {
     const form = $('editor')
-    const sync = () => showQuote(l, quoteStage(+form.elements.stage.value))
+    const sync = () => showQuote(l, +form.elements.stage.value)
     form.oninput = sync
     form.elements.stage.onchange = sync
     sync()

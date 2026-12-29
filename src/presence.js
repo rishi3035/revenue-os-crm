@@ -334,8 +334,10 @@ function dayRow(i, d) {
       (mayCorrect(i) ? btn('Edit', 'correctTime(' + i + ",'" + d + "')") : ''),
   )
 }
+const registerIds = () =>
+  staffScope().filter((i) => staffFilter < 0 || staffFilter === i)
 function dailyRegister() {
-  const ids = staffScope().filter((i) => staffFilter < 0 || staffFilter === i)
+  const ids = registerIds()
   const rows = ids.map((i) => staffRecord(i, staffDate)),
     stats = rows.map((r) => clockResult(r, staffDate))
   const dateControl = `<input aria-label="Attendance date" type="date" value="${staffDate}" min="${key(11)}-01" max="${today()}" onchange="if(this.value&&this.checkValidity()){staffDate=this.value;staffMonth=Array.from({length:12},(_,i)=>key(i)).indexOf(staffDate.slice(0,7));fetchMonth(key(staffMonth));draw()}">`
@@ -363,10 +365,11 @@ function dailyRegister() {
             timerText(stats.reduce((a, x) => a + x.active, 0)),
             'Tracked shifts only',
           ),
-          metric(
+          stat(
             'Needs review',
             stats.filter((x) => x.flag).length,
             '30+ min gap or missed check-out',
+            'reviewPanel(true)',
           ),
         )
       : '') +
@@ -428,35 +431,34 @@ function reviewIds() {
         (who < 0 || who === i),
     )
 }
-function reviewFlags() {
-  const ids = reviewIds()
-  return ids.filter((i) => clockResult(staffRecord(i, today())).flag)
-}
-function flagsButton() {
-  if (!role) return ''
-  const count = reviewFlags().length
-  return `<button title="Attendance review" class="reviewButton ${count ? 'attention' : ''}" onclick="reviewPanel()">${svg('flag', 15)}<span class="reviewCount">${count} to review</span></button>`
+function reviewFlags(ids = reviewIds(), date = today()) {
+  return ids.filter((i) => clockResult(staffRecord(i, date), date).flag)
 }
 function refreshFlags() {
-  if (!role) return
-  const n = reviewFlags().length
-  if ($('briefFlags')) $('briefFlags').textContent = n
-  for (const el of document.querySelectorAll('.reviewCount')) {
-    el.textContent = n + ' to review'
-    el.parentElement.classList.toggle('attention', n > 0)
-  }
+  const count = $('briefFlags')
+  if (count) count.textContent = reviewFlags().length
 }
-function reviewPanel() {
-  const ids = reviewFlags()
+function reviewPanel(fromRegister = false) {
+  if (!role) return
+  // The dashboard looks at today's sales team. The daily register has
+  // its own department, staff member and date filters.
+  const date = fromRegister ? staffDate : today()
+  const ids = reviewFlags(fromRegister ? registerIds() : reviewIds(), date)
+  const openAttendance = fromRegister
+    ? ''
+    : btn(
+        'Open attendance',
+        'modal.close();staffDepartment=dept;staffFilter=who;attendanceTab=staffMonth=0;staffDate=today();navigate(8)',
+      )
   openForm(
-    'Attendance review · Today',
+    'Attendance review · ' + (date === today() ? 'Today' : dayOf(date)),
     `<p>Check long gaps against sales activity and notes. A call, demo or research can take someone outside the CRM.</p>${
       ids
         .map((i) => {
-          const c = clockResult(staffRecord(i, today()))
-          return `<div class="line row"><b>${staffNames()[i]}</b><span class="attention">${timerText(c.longest)} away</span>${btn('Day details', 'viewDayReport(' + i + ",'" + today() + "')", 'push')}</div>`
+          const c = clockResult(staffRecord(i, date), date)
+          return `<div class="line row"><b>${staffNames()[i]}</b><span class="attention">${c.missing ? 'Missing check-out' : timerText(c.longest) + ' away'}</span>${btn('Day details', 'viewDayReport(' + i + ",'" + date + "')", 'push')}</div>`
         })
-        .join('') || empty('No gaps of 30 minutes or more')
-    }${btn('Open attendance', 'modal.close();staffDepartment=dept;staffFilter=who;attendanceTab=staffMonth=0;staffDate=today();navigate(8)')}`,
+        .join('') || empty('No attendance issues for this selection')
+    }${openAttendance}`,
   )
 }

@@ -319,9 +319,9 @@ function eventForm(
    .join('')}</select></label>
  ${field('url', 'Meeting link (optional)', e.url, 'url', 'placeholder="https://meet.google.com/…"')}
  <small>Use an HTTPS invitation link to join in a new tab. Leave it blank for a practice room.</small></div>
- ${quoteFields()}<label>Agenda or notes<textarea rows="2" name="notes">${esc(e.notes)}</textarea></label><small>Saved only to this workspace in your browser. No invitations are sent.</small>
+ <label>Agenda or notes<textarea rows="2" name="notes">${esc(e.notes)}</textarea></label><small>Saved only to this workspace in your browser. No invitations are sent.</small>
  `,
-    ({ students, annualRate, ...d }) => {
+    (d) => {
       let value = {
         ...d,
         title: d.title.trim(),
@@ -361,8 +361,6 @@ function eventForm(
       let l = db.list[value.lead]
       if (value.type === 1 && l && beforeDemo(l.stage) && !l.verified)
         return error('Verify the lead’s contact before moving it to a demo.')
-      if (value.type === 1 && l && !isWonStage(l.stage) && !applyQuote(l))
-        return
       if (value.type === 1 && l && beforeDemo(l.stage)) move(l, 3)
       if (l && value.type === 1) l.lastTouch = now()
       if (old) Object.assign(old, value)
@@ -389,8 +387,6 @@ function eventForm(
   function check() {
     let d = Object.fromEntries(new FormData(form)),
       r = +(d.rep ?? profileId)
-    const linked = db.list[+d.lead]
-    showQuote(linked, d.type === '1' && linked && !isWonStage(linked.stage))
     $('meetingOnly').hidden = d.type === '2'
     f.url.disabled = d.type === '2'
     form.querySelector('button.primary').textContent = old
@@ -451,7 +447,7 @@ function eventInfo(id) {
     e.title,
     `<div class="line"><b>${dateLine(e)}</b> · ${zone()}<p>${people[e.rep]} · ${eventTypes[e.type]} ${l ? ' · ' + esc(l.name) : ''}</p></div><p class="line">${esc(e.notes) || 'No notes yet.'}</p>
  ${e.url ? '<p class="line">' + esc(new URL(e.url).hostname) + '</p>' : ''}
- <div class="row line">${join(e)}${action('download', 'Calendar file (.ics)', 'exportBooking(' + id + ')')}${e.url ? action('copy', 'Copy link', 'copyText(eventById(' + id + ').url)') : ''}${role === 2 ? '' : action('pencil', 'Edit', 'eventForm(0,' + id + ')')}${l && role !== 2 && l.owner === e.rep ? action('phone', 'Log call', 'callForm(' + e.lead + ')') : ''}</div>
+ <div class="row line">${e.type === 1 && l?.owner === e.rep && e.date + 'T' + e.start <= now() ? completeDemoAction(l) : ''}${join(e)}${action('download', 'Calendar file (.ics)', 'exportBooking(' + id + ')')}${e.url ? action('copy', 'Copy link', 'copyText(eventById(' + id + ').url)') : ''}${role === 2 ? '' : action('pencil', 'Edit', 'eventForm(0,' + id + ')')}${l && role !== 2 && l.owner === e.rep ? action('phone', 'Log call', 'callForm(' + e.lead + ')') : ''}</div>
  ${role !== 2 ? action('trash-2', 'Remove booking', 'removeMeeting(' + id + ')', 'ghost danger') : ''}`,
   )
 }
@@ -497,9 +493,11 @@ async function copyText(t) {
 function demos() {
   const upcoming = events().filter((e) => e.type === 1 && !ended(e)),
     ids = new Set(upcoming.map((e) => e.lead))
-  const need = visible().filter(
+  const accounts = visible()
+  const scheduled = h ? [] : accounts.filter((l) => l.stage === 3)
+  const need = accounts.filter(
     (l) =>
-      (l.stage === 3 || (l.stage !== 0 && beforeDemo(l.stage))) &&
+      ((h && l.stage === 3) || (l.stage !== 0 && beforeDemo(l.stage))) &&
       !ids.has(l.id),
   )
   return (
@@ -516,7 +514,19 @@ function demos() {
               'primary',
             )),
     ) +
-    `<div class="grid metrics">${metric('Scheduled demos', upcoming.length, 'Upcoming or in progress')}${metric('To be scheduled', need.length, 'Follow-up through demo stage')}</div>` +
+    `<div class="grid metrics">${metric('Scheduled demos', upcoming.length, 'Upcoming or in progress')}${metric('To be scheduled', need.length, h ? 'Follow-up through demo stage' : 'Before a demo is booked')}</div>` +
+    (scheduled.length
+      ? panel(
+          'Demo follow-up',
+          '<p>After the demo, confirm the student count to calculate the annual price.</p>' +
+            scheduled
+              .map(
+                (l) =>
+                  `<div class="row line demoRow"><div class="grow">${linkTo(esc(l.name), 'detail(' + l.id + ')')}<small>${repName(l.owner)} · ${ids.has(l.id) ? 'On the calendar' : 'No upcoming slot'}</small></div>${!ids.has(l.id) && role !== 2 ? action('calendar-plus', 'Schedule', 'eventForm(1,-1,' + l.id + ')') : ''}${completeDemoAction(l)}</div>`,
+              )
+              .join(''),
+        )
+      : '') +
     panel(
       'Scheduled demos',
       upcoming.map(agendaEntry).join('') || empty('No upcoming demos'),
@@ -524,25 +534,14 @@ function demos() {
     ) +
     panel(
       'To be scheduled',
-      table(
-        (h ? 'Company' : 'College') + '|Stage|Employee|Next step',
-        need
-          .map((l) =>
-            tr(
-              linkTo(esc(l.name), 'detail(' + l.id + ')'),
-              badge(l.stage),
-              people[l.owner] || 'Open pool',
-              role === 2
-                ? 'Review'
-                : action(
-                    'calendar-plus',
-                    'Schedule',
-                    'eventForm(1,-1,' + l.id + ')',
-                  ),
-            ),
-          )
-          .join(''),
-      ),
+      need
+        .map(
+          (l) => `<div class="row line demoRow">
+        <div class="grow">${linkTo(esc(l.name), 'detail(' + l.id + ')')}<small>${repName(l.owner)}</small></div>
+        ${badge(l.stage)}${role === 2 ? '' : action('calendar-plus', 'Schedule', 'eventForm(1,-1,' + l.id + ')')}
+      </div>`,
+        )
+        .join('') || empty('No pending demos'),
     )
   )
 }

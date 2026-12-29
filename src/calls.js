@@ -259,11 +259,13 @@ function callForm(id) {
       )
         return
       if (!backdated) {
-        if (!h && out === 4 && !quoteStage(s))
+        if (!h && out === 4 && s !== 3 && !(s === l.stage && quoteStage(s)))
           return error(
-            'Choose Demo scheduled or a later stage for a booked demo.',
+            'Choose Demo scheduled for a booking. Confirm pricing after the demo.',
           )
-        showQuote(l, quoteRequired(s, out))
+        if (!h && out === 15 && !quoteStage(s))
+          return error('Choose Demo completed or a later stage.')
+        showQuote(l, quoteDestination(s, out))
         if (!applyQuote(l)) return
         if (verify)
           Object.assign(l, {
@@ -293,7 +295,8 @@ function callForm(id) {
           ? 'Earlier call added to history'
           : 'Call saved · ' + stages[s],
       )
-      if (!backdated && out === 4 && s === 3) offerMeeting(id)
+      if (!backdated && out === 4 && (s === 3 || quoteStage(s)))
+        offerMeeting(id)
     },
     'Save call',
   )
@@ -337,16 +340,17 @@ function callForm(id) {
         10,
         11,
         6,
+        demoCompleteStage,
       ][+f.out.value] ?? l.stage
     if (
-      [2, 3].includes(+f.out.value) &&
+      ([2, 3].includes(result) || (!h && [4, 15].includes(result))) &&
       stageOrder().indexOf(l.stage) > stageOrder().indexOf(stage)
     )
       stage = l.stage
     if (h && +f.out.value === 7 && beforeDemo(l.stage)) stage = 3
     f.stage.value = stage
     summarize()
-    if (result === 4 && !$('quote')?.hidden && !h)
+    if (result === 15 && !h && !$('quote').hidden)
       $('quote').scrollIntoView({
         block: 'nearest',
         behavior: reduced() ? 'instant' : 'smooth',
@@ -354,13 +358,13 @@ function callForm(id) {
   }
   // A historical note never modifies today's quote. Routine calls on
   // legacy accounts may still be logged without repricing the account.
-  function quoteRequired(s, out) {
-    return out === 4 || (quoteStage(s) && s !== l.stage)
+  function quoteDestination(s, out) {
+    return out !== 4 && (out === 15 || s !== l.stage) ? s : null
   }
   function summarize() {
     const s = +f.stage.value,
       older = last && last.time > f.time.value
-    showQuote(l, !older && quoteRequired(s, +f.out.value))
+    showQuote(l, older ? null : quoteDestination(s, +f.out.value))
     $('reminderHint').textContent = manual
       ? ''
       : future

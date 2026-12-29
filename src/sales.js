@@ -38,7 +38,7 @@ function showList(kind, s = -1) {
       ls
         .map(
           (l) =>
-            `<div class="row line"><button type="button" class="plain grow" onclick="detail(${l.id})">${esc(l.name)}<small>${repName(l.owner)} · ${stages[l.stage]} ${isWonStage(l.stage) ? dayOf(l.won) : l.due ? ' · ' + niceDate(l.due) : ''}</small></button><strong>${money(dealValue(l))}</strong></div>`,
+            `<div class="row line"><button type="button" class="plain grow" onclick="detail(${l.id})">${esc(l.name)}<small>${repName(l.owner)} · ${stages[l.stage]} ${isWonStage(l.stage) ? dayOf(l.won) : l.due ? ' · ' + niceDate(l.due) : ''}</small></button><strong>${dealLabel(l)}</strong></div>`,
         )
         .join(''),
   )
@@ -250,7 +250,7 @@ function urgent(ls) {
               '">' +
               niceDate(x.due) +
               '</span>',
-            money(dealValue(x)),
+            dealLabel(x),
             logAction(x.id),
           ),
         )
@@ -359,7 +359,7 @@ function todayPage() {
   let focus = l
     ? panel(
         esc(l.name),
-        `<p>${esc(l.area)} · ${repName(l.owner)}</p><div class="inset grid"><div><small>Primary contact</small><h3>${esc(l.contact) || '—'}</h3><p>${esc(displayPhone(l))}</p></div><div><small>${planNames()[l.plan]}</small><h3>${money(dealValue(l))}</h3></div></div><small>Last call</small><p>${esc(noteText(lastCalls.get(l.id)))}</p><div class="row line">${role === 2 ? '' : meetLink(l.id)}${btn('View details', 'detail(' + l.id + ')')}</div>`,
+        `<p>${esc(l.area)} · ${repName(l.owner)}</p><div class="inset grid"><div><small>Primary contact</small><h3>${esc(l.contact) || '—'}</h3><p>${esc(displayPhone(l))}</p></div><div><small>${planNames()[l.plan]}</small><h3>${dealLabel(l)}</h3></div></div><small>Last call</small><p>${esc(noteText(lastCalls.get(l.id)))}</p><div class="row line">${role === 2 ? '' : meetLink(l.id)}${btn('View details', 'detail(' + l.id + ')')}</div>`,
         badge(l.stage),
       )
     : ''
@@ -451,7 +451,7 @@ function directoryTable() {
     batchedTable(
       (role ? 'Select|' : '') +
         (h ? 'Company' : 'College') +
-        '|Contact|Stage|Plan|Employee|Callback|Action',
+        '|Contact|Stage|Value|Employee|Callback|Action',
       ls,
       (l) =>
         tr(
@@ -470,7 +470,7 @@ function directoryTable() {
             '</small>',
           esc(l.contact) || '—',
           badge(l.stage),
-          money(dealValue(l)),
+          dealLabel(l),
           repName(l.owner),
           niceDate(l.due),
           logAction(l.id),
@@ -538,7 +538,7 @@ function deals() {
             planNames()[l.plan],
             repName(l.owner),
             niceDate(l.won),
-            money(dealValue(l)),
+            dealLabel(l),
           ),
       ),
     )
@@ -568,15 +568,17 @@ function playbook() {
 }
 function planScripts() {
   return (
-    kpis(
-      ...plans.map((v, i) =>
-        metric(
-          planNames()[i],
-          money(v),
-          h ? 'Plan value' : 'Estimate before student pricing',
-        ),
-      ),
-    ) +
+    (h
+      ? kpis(
+          ...plans.map((v, i) =>
+            metric(planNames()[i], money(v), 'Plan value'),
+          ),
+        )
+      : metric(
+          'Annual campus pricing',
+          studentPriceLabel(),
+          'Per student per year · Confirm the student count after the demo.',
+        )) +
     [
       h
         ? 'Hi [Name], would you like a walkthrough of the launch readiness report for your app?'

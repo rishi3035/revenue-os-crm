@@ -1,5 +1,4 @@
 /* Working surfaces use the active theme and role palette. */
-.workArea .tools .reviewButton,
 .workArea .myClock {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -11,9 +10,6 @@
 .attention,
 .workArea button.attention {
   color: var(--attention);
-}
-.workArea .tools .newBtn {
-  white-space: nowrap;
 }
 .workArea #content {
   margin-top: 24px;
@@ -537,7 +533,9 @@ body .popover {
 }
 @media print {
   .workArea header.topbar,
-  .work .reviewButton {
+  .work .mobileContext,
+  .work .searchCRM,
+  .work .printAction {
     display: none !important;
   }
 }
@@ -642,7 +640,6 @@ dialog.quickCall {
   }
 }
 @media (max-width: 675px) {
-  .workArea .topbar .tools .reviewButton,
   .workArea .topbar .tools .myClock {
     display: none;
   }
@@ -764,7 +761,7 @@ dialog.quickCall {
 .workArea .tools button {
   flex: none;
 }
-.workArea .tools :is(.reviewButton, .myClock) {
+.workArea .tools .myClock {
   padding: 7px 10px;
   width: auto;
   font-size: 13px;
@@ -780,83 +777,14 @@ dialog.quickCall {
   width: min(230px, calc(100vw - 48px));
   max-height: min(75dvh, calc(100dvh - 146px));
 }
-@media (max-width: 1520px) {
-  .workArea .tools button.find {
-    padding: 8px;
-    width: 36px;
-  }
-  .workArea .tools .find :is(kbd, span) {
-    display: none;
-  }
-}
-@media (max-width: 1420px) {
-  .workArea .tools .reviewCount {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-}
-@media (min-width: 1021px) and (max-width: 1320px) {
-  .workArea .tools .newBtn span {
-    display: none;
-  }
-  .workArea .tools .newBtn {
-    padding: 8px;
-    width: 36px;
-  }
-  .workArea header.topbar,
-  .workArea .tools {
-    gap: 5px;
-  }
-}
 @media (max-width: 720px) {
-  .workArea .tools button.find {
-    width: 32px;
-    padding: 6px;
-  }
   .workArea .identity small {
     font-size: 10px;
   }
 }
-@media (max-width: 430px) {
-  .workArea .identity .brandText {
-    display: none;
-  }
-  .workArea .identity .brandMark {
-    display: inline-flex;
-  }
-}
-@media (max-width: 385px) {
-  .workArea .tools button.find {
-    width: 29px;
-    padding: 4px;
-  }
-}
-
-@media (min-width: 1021px) and (max-width: 1199px) {
-  .workArea header.topbar {
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .topbar .pills {
-    order: 4;
-    flex: 1 0 100%;
-    justify-content: center;
-  }
-  .topbar .pills .tab {
-    padding: 8px 2vw;
-    font-size: 14px;
-  }
-  .workArea .tools .newBtn span,
-  .workArea .tools .find span {
-    display: inline;
-  }
-  .workArea .tools .newBtn,
-  .workArea .tools button.find {
-    width: auto;
-    padding: 7px 14px;
+@media (max-width: 350px) {
+  .workArea .identity small {
+    font-size: 9px;
   }
 }
 .booked .strip {
@@ -906,6 +834,10 @@ dialog.quickCall {
 .quoteLine {
   padding: 10px 0;
 }
+.demoRow small {
+  display: block;
+}
+.demoRow .grow,
 .visitPanel .grow,
 .visitRow .grow {
   min-width: min(190px, 100%);
@@ -968,6 +900,7 @@ dialog.quickCall {
   .fieldSummary .plain {
     padding: 6px;
   }
+  .demoRow .grow,
   .visitPanel .grow {
     flex-basis: 100%;
   }
@@ -983,6 +916,10 @@ dialog.quickCall {
 .visitDialog #editor > button.primary {
   margin-top: 8px;
 }
+#quote .rate {
+  color: var(--ink);
+  font-weight: 550;
+}
 #quote input {
   scroll-margin-block: 16px;
 }
@@ -990,16 +927,10 @@ dialog.quickCall {
   scroll-margin-block: 12px;
 }
 @media (max-width: 550px) {
-  .visitDialog #editor .grid:first-of-type,
-  #quote .grid {
+  .visitDialog #editor .grid:first-of-type {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
-  }
-  #quote .grid label {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
   }
   #quote {
     padding: 6px 10px 10px;

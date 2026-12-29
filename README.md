@@ -10,7 +10,7 @@ Choose CampusOS or HMW and a demo profile. Each workspace has ten employees, two
 
 ## Appearance and daily practice
 
-Use the sun or moon in the top bar to change mode. This preference applies to both products and the sign-in screens in this browser. Employees and team leads share the original office photo and warm palette. Executives see gold and charcoal mountains. The workspace and profile pickers share a separate architectural background.
+Use the sun or moon in the top bar to change mode. This preference applies to both products and the sign-in screens in this browser. All three roles share the original office photo and warm palette. The workspace and profile pickers share a separate architectural background.
 
 In **CampusOS → Playbook**, use **Overview** to practise a daily question and review selling points and buyer priorities. **Pitchbook** has the short pitch, acting scripts and a comparison table. **Q&A** supports bilingual search, category filters and copying a response. Switch the material between English and Hinglish. **Plans & scripts** retains the CRM examples. HMW keeps its own playbook.
 
@@ -26,7 +26,7 @@ The build includes the reader only. Keep actual guide files and responses outsid
 3. As an executive, open **Attendance → Payroll & targets**. Select a month, department or person. Employee progress uses individual booked revenue. Lead progress uses the total for their five employees. Department and company totals count each sale once.
 4. Select **Payslip** to review a sample monthly salary in INR. Enter any incentive and deduction, save the draft or use **Print / Save PDF**. Estimated pay equals salary plus incentive minus deductions. Attendance and targets inform the review. No automatic proration, tax rules, incentive policy or actual payments are applied.
 
-**Review gaps in context.** A continuous gap of 30 minutes or more appears under **To review**. Day details show time away alongside call results, scheduled meetings, won deals and staff notes. An inactive tab alone cannot tell you whether someone worked. Timers use recent foreground signals. Crashes, network loss and sleep can cause missing time. Missing check-outs are flagged in the register for previous days. Sample historical shifts have no recorded CRM time.
+**Review gaps in context.** In **Attendance**, select **Needs review** to see long gaps and missing check-outs for the selected day and staff. Day details show time away alongside call results, scheduled meetings, won deals and staff notes. An inactive tab alone cannot tell you whether someone worked. Timers use recent foreground signals. Crashes, network loss and sleep can cause missing time. Missing check-outs are flagged in the register for previous days. Sample historical shifts have no recorded CRM time.
 
 **Test shared attendance** with Node.js 24 by running `node server/demo.cjs` and opening http://127.0.0.1:4311/ in two browsers. Use one as an employee and the other as a manager. The [dummy backend guide](server/README.md) documents local SQLite storage, role scopes and the optional server adapter. GitHub Pages uses browser storage. The loopback demo shares attendance only and uses fictional identities.
 
@@ -36,13 +36,13 @@ The build includes the reader only. Keep actual guide files and responses outsid
 
 ![CampusOS demo profiles](Profiles.png)
 
-The top bar opens Overview, Pipeline, Colleges or Leads, Today, Call log, Meetings and Attendance. Open **More** for Team (managers only), Demos, Deals, Playbook and Settings. On a phone use the menu at the top. Add college in CampusOS or Add lead in HMW creates a record. Select a name to see next steps, contact details and a timeline. Use **Edit details** to change the record.
+The top bar opens Overview, Pipeline, Colleges or Companies, Today, Call log, Meetings and Attendance. Open **More** for Team (managers only), Demos, Deals, Playbook and Settings. On a phone use the menu at the top. Open **Pipeline** or the directory to use **Add College** in CampusOS or **Add Lead** in HMW. **Search CRM** in the directory finds pages, leads and contacts. Ctrl+K or ⌘K opens it anywhere in the workspace. Select a name to see next steps, contact details and a timeline. Use **Edit details** to change the record.
 
 Employees open Today with their callback queue. Team leads open Overview with their department selected and can switch to all departments. Executives open Overview with the previous full month in Monthly target. All three roles can move leads from Pipeline using drag and drop or Move. A move opens a form for review before saving.
 
 Colleges in CampusOS and Companies in HMW are directories. A stage describes where one record is in the sales process. New leads start in the open pool. Verify a contact by phone or LinkedIn to advance. Team leads and executives can assign records individually or in bulk.
 
-**CampusOS** uses Not interested → Start → Follow-up call → Email sent → Confirm demo time → Demo scheduled → MOU sent → MOU signed → Warm lead → Pilot → Paid → Closed. Drag left from Start to park a college. Paid and Closed count as won, with the booking date preserved when moving between them. Legacy Pilot live bookings keep their original dates in Closed. The new Pilot stage is still open.
+**CampusOS** uses Not interested → Start → Follow-up call → Email sent → Confirm demo time → Demo scheduled → Demo completed → MOU sent → MOU signed → Warm lead → Pilot → Paid → Closed. Drag left from Start to park a college. Paid and Closed count as won, with the booking date preserved when moving between them. Legacy Pilot live bookings keep their original dates in Closed. The new Pilot stage is still open.
 
 **HMW** places Not interested to the left of Start and keeps its scan, score, follow-up, trial, proposal and Closed won stages.
 
@@ -50,7 +50,9 @@ Colleges in CampusOS and Companies in HMW are directories. A stage describes whe
 
 In **Today → Field & client visits → Log visit**, employees can plan or complete a field or client visit for today. Choose an assigned account or type a prospect name. Enter the time, location and optional notes. The visit appears in Today, History and the linked account timeline. Managers can review visits in their selected scope. Location and channel filters include visits linked to matching accounts.
 
-For CampusOS, enter **Students to onboard** and **Fee per student per year** when booking a demo by call or calendar, or advancing a college to Demo scheduled or a later stage. One annual quote per college follows the deal through the pipeline. The preview multiplies the student count by the fee in INR. **Overview** shows open student quotes, students to onboard and booked students in the selected period. Select a figure for the colleges and rates. Paid and Closed count once. Existing deals without student pricing keep their plan estimates. HMW continues to use plan prices.
+In CampusOS, booking a demo requires no pricing. After the demo, open the college or **More → Demos → Demo follow-up**, select **Complete demo**, enter **Students to onboard** and select **Confirm pricing**. You can also choose **Demo completed** in the pipeline or as a call result. Moving directly to a later stage asks you to confirm the demo took place.
+
+The rate is **₹200 + GST per student per year**. For example, 500 students gives an annual base amount of ₹1,00,000. GST is pending and excluded from totals. Unconfirmed colleges contribute no estimated revenue. **Overview** shows open student quotes, students to onboard and booked students in the selected period. Select a figure for the colleges and rates. Paid and Closed count once. Earlier bookings keep their recorded values. HMW continues to use plan prices.
 
 Visits, quotes and sales records in the public demo stay in the same browser and workspace. Switching demo profiles there allows managers to see the results. The shared attendance server does not sync sales records between devices.
 
@@ -90,4 +92,4 @@ python3 tests/fieldwork.py
 python3 tests/viewport.py
 ```
 
-The active tab slides between features. Cards appear in sequence, totals count up and charts draw on entry. Both modes respect reduced motion preferences. Executive reports open at full height. Select a report heading to collapse or reopen it. The login scene was generated separately. Outfit and Lucide licenses are embedded.
+The active tab slides between features. Cards appear in sequence, totals count up and charts draw on entry. Both modes respect reduced motion preferences. Executives can print from **Overview → Reports** and **Attendance → Payroll & targets**. Executive reports open at full height. Select a report heading to collapse or reopen it. The login scene was generated separately. Outfit and Lucide licenses are embedded.

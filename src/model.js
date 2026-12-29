@@ -102,7 +102,7 @@ const roster = () =>
       ]
 // Stage IDs are persisted in leads and call history. Display order is independent.
 const stageOrder = () =>
-  h ? [7, 0, 1, 2, 3, 4, 5, 6] : [7, 0, 1, 2, 8, 3, 5, 9, 4, 10, 11, 6]
+  h ? [7, 0, 1, 2, 3, 4, 5, 6] : [7, 0, 1, 2, 8, 3, 12, 5, 9, 4, 10, 11, 6]
 const isWonStage = (s) => s === 6 || s === 11
 const isOpenStage = (s) => s !== 7 && !isWonStage(s)
 const closing = (l) => (h ? [4, 5] : [5, 9, 4, 10]).includes(l.stage)
@@ -357,6 +357,7 @@ function enter(r, id = 0, explicit = false) {
         'MOU signed',
         'Pilot',
         'Paid',
+        'Demo completed',
       ]
   const firstVisit = !memory[h]
   db = memory[h] || loadWorkspace()

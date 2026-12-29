@@ -111,8 +111,10 @@ with sync_playwright() as p:
         check("!modal.open && db.list.some(l=>l.owner<0 && l.stage===7)")
         if not product:
             t.evaluate('detail(0,11)')
+            check("$('quote').disabled && !editor.checkValidity()")
+            t.check('#demoDone')
             t.fill('[name=students]', '400')
-            t.fill('[name=annualRate]', '625')
+            check("$('annualValue').textContent===money(80000) && !editor.elements.annualRate")
             hit('Save changes')
             check("db.list[0].stage===11 && db.list[0].won===today() && !db.list[0].due")
             t.evaluate("db.list[0].won=shift(today(),-2); detail(0,6)")

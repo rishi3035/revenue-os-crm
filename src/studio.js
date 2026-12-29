@@ -364,13 +364,18 @@ function extendHistory(list, from = 0, to = people.length) {
   }
 }
 
+const addRecord = () =>
+  action('plus', h ? 'Add Lead' : 'Add College', 'detail(-1)', 'primary')
+
 function pipeline() {
   const open = snapshot().filter(active)
   return (
     heading(
       'Pipeline',
       open.length + ' active leads · ' + short(sum(open)) + ' open value',
-      scope() + action('book-open', 'How values work', 'explainPipeline()'),
+      scope() +
+        action('book-open', 'How values work', 'explainPipeline()') +
+        addRecord(),
     ) +
     `<div class="row leadTools">${segment(['Board', 'All deals', 'Won & lost'], boardMode, (i) => 'boardMode=' + i + ';draw()')}${values('All sources', ['Open pool', 'Assigned'], subset, 'subset=this.value;board()')}${geography()}${searchField('board()')}</div><div id="steps"></div><div id="board" class="board"></div>`
   )
@@ -378,7 +383,7 @@ function pipeline() {
 function pipelineCard(l, i) {
   return `<div class="card" draggable="true" ondragstart="event.dataTransfer.setData('text/aivi','${l.id}')">
  <div class="row"><button class="plain grow" onclick="detail(${l.id})"><small>${esc(l.area) || 'New lead'} · ${planLabels()[l.plan]}</small><b>${esc(l.name)}</b></button>${icon('pencil', 'Edit details', 'editLead(' + l.id + ')')}</div>
- <div class="row dealValue">${money(dealValue(l))}<label class="stagePick">Move ${svg('chevron-down', 12)}${stageMenu('Move stage', l.stage, 'let n=+this.value;this.value=' + i + ';detail(' + l.id + ',n)')}</label></div>
+ <div class="row dealValue">${dealLabel(l)}<label class="stagePick">Move ${svg('chevron-down', 12)}${stageMenu('Move stage', l.stage, 'let n=+this.value;this.value=' + i + ';detail(' + l.id + ',n)')}</label></div>
  ${callPreview(l)}
  <div class="row ownerLine"><span class="avatar" title="${repName(l.owner)}">${l.owner < 0 ? '—' : initials(people[l.owner])}</span><small class="${late(l) ? 'danger' : ''}">${l.due ? niceDate(l.due) : l.won ? 'Won ' + niceDate(l.won) : repName(l.owner)}</small><div class="push">${role === 2 ? '' : icon('phone', 'Log call', 'callForm(' + l.id + ')') + icon('calendar-plus', 'Schedule', 'eventForm(0,-1,' + l.id + ')')}</div></div>
  </div>`
@@ -461,7 +466,9 @@ function directory() {
         ' · ' +
         ls.filter(active).length +
         ' open',
-      scope(),
+      scope() +
+        action('search', 'Search CRM', 'searchAll()', 'searchCRM') +
+        addRecord(),
     ) +
     `<div class="grid accountMetrics">${cards}</div><div class="row leadTools">${segment(['Cards', 'List'], directoryMode, (i) => 'directoryMode=' + i + ';draw()')}
  ${stageMenu('Stage', filter, 'filter=+this.value;directoryRows()', 'All stages')}${geography()}${searchField('directoryRows()')}${segment(['Open first', 'Value', 'Recent', 'A–Z'], accountSort, (i) => 'accountSort=' + i + ';draw()')}</div><div id="directory"></div>`
@@ -498,12 +505,11 @@ function directoryRows(limit = 30) {
       const spark = values
         ? curve(values.map((v, i) => [i * 9, 28 - (v * 25) / max]))
         : ''
-      const amount = dealValue(l)
       return `<div class="box accountCard"><div class="row">
   <span class="avatar" style="background:${['#f3dec5', '#dbdccc', '#d7e5f4', '#d3e9df', '#f8d8c9'][l.id % 5]}">${esc(initials(l.name))}</span>
   <button class="plain grow" onclick="detail(${l.id})">${esc(l.name)}<small>${esc(l.area) || 'No location'} · ${planLabels()[l.plan]}</small></button>
   ${role && !isWonStage(l.stage) ? `<input type="checkbox" aria-label="Select ${esc(l.name)}" value="${l.id}">` : ''}</div>
-  <div class="row planPrice"><div><small>${h ? 'Plan value' : priced(l) ? 'Annual value' : 'Plan estimate'}</small><b>${money(amount)}</b></div>${spark ? `<svg class="spark push" role="img" aria-label="Weekly calls over 12 weeks" viewBox="0 0 100 32"><title>Weekly calls · ${values.join(', ')}</title><path d="${spark}L99 31H0Z" fill="currentColor" opacity=".11"/><path class="trace" d="${spark}" pathLength="1" stroke="currentColor" stroke-width="1.35" fill="none"/></svg>` : '<small class="push">No recent calls</small>'}</div>
+  <div class="row planPrice"><div><small>${h ? 'Plan value' : isWonStage(l.stage) ? 'Booked value' : 'Annual value'}</small><b>${dealLabel(l)}</b></div>${spark ? `<svg class="spark push" role="img" aria-label="Weekly calls over 12 weeks" viewBox="0 0 100 32"><title>Weekly calls · ${values.join(', ')}</title><path d="${spark}L99 31H0Z" fill="currentColor" opacity=".11"/><path class="trace" d="${spark}" pathLength="1" stroke="currentColor" stroke-width="1.35" fill="none"/></svg>` : '<small class="push">No recent calls</small>'}</div>
   ${callPreview(l)}<div class="row">${badge(l.stage)}<button class="plain push" title="${repName(l.owner)}" onclick="detail(${l.id})">${l.owner >= 0 ? people[l.owner].split(' ')[0] : 'Pool'}</button></div></div>`
     })
     .join('')

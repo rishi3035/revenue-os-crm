@@ -318,14 +318,6 @@ button.plain.staffLabel {
     padding: 8px clamp(7px, calc(2vw - 13px), 12px);
     font-size: 12.5px;
   }
-  .tools .find kbd,
-  .tools .find span {
-    display: none;
-  }
-  .tools button.find {
-    width: 35px;
-    padding: 8px;
-  }
 }
 @media (max-width: 1020px) {
   .periodSummary button > span {

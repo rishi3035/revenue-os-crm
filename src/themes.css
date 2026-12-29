@@ -1,4 +1,4 @@
-/* The login scene is separate from the two workspace themes. */
+/* The login scene is separate from the shared workspace background. */
 @media screen {
   body {
     --scene: url(backgrounds/login.webp);
@@ -9,23 +9,14 @@
     --tone-weight: 100%;
     --attention: #ffcb8e;
     --wash: #08101c;
-    --title-wash: 75%;
-    --sky-wash: 26%;
     font-size: 15px;
   }
-  body:is([data-terrain='employee'], [data-terrain='lead']) {
+  body.work {
     --scene: url(studio.jpg);
     --glow: #ffb48f;
     --accent: #9b3e1b;
     --base: #2a2720;
     --shade: #241e15;
-  }
-  body[data-terrain='executive'] {
-    --scene: url(backgrounds/executive.webp);
-    --glow: #ffd394;
-    --accent: #874916;
-    --base: #252630;
-    --shade: #10131d;
   }
   body.dark {
     --success: #8de2ba;
@@ -48,8 +39,6 @@
   body.light {
     color-scheme: light;
     --wash: #f9fbff;
-    --title-wash: 86%;
-    --sky-wash: 42%;
     --bg: #eff3f8;
     --ink: #161f32;
     --text: #415067;
@@ -88,35 +77,15 @@
       color-mix(in srgb, var(--wash) 76%, transparent)
     );
   }
-  body[data-terrain='executive']::before {
-    /* Keep the ridgeline in the space above the first row of cards. */
-    background-size: cover;
-    background-position: 62% 56%;
-    height: clamp(420px, 54vh, 640px);
-    mask-image: linear-gradient(black 65%, transparent);
-  }
-  body[data-terrain='executive']::after {
-    background:
-      linear-gradient(
-        to right,
-        color-mix(in srgb, var(--wash) var(--title-wash), transparent) 15%,
-        color-mix(in srgb, var(--wash) var(--sky-wash), transparent) 72%
-      ),
-      linear-gradient(
-        color-mix(in srgb, var(--wash) 45%, transparent),
-        transparent 145px,
-        var(--bg) 610px
-      );
-  }
   /* One fixed photo fills the viewport, including long lists. Keep the
      soft focus on the scene so individual panels never need to blur it. */
-  body.work:not([data-terrain='executive'])::before {
+  body.work::before {
     inset: -10px;
     background-position: center 52%;
     transform: scaleX(-1);
     filter: blur(5px) saturate(0.64) sepia(0.27);
   }
-  body.work.dark:not([data-terrain='executive']) {
+  body.work.dark {
     --ink: #fffaf0;
     --text: #ded8cc;
     --glass: rgba(24, 22, 16, 0.78);
@@ -129,7 +98,7 @@
     --line: #ffab80;
     --gradient: linear-gradient(120deg, #ffbc8c, #f69f75);
   }
-  body.work.dark:not([data-terrain='executive'])::after {
+  body.work.dark::after {
     background:
       linear-gradient(
         180deg,
@@ -140,7 +109,7 @@
       ),
       #31271242;
   }
-  body.work.light:not([data-terrain='executive']) {
+  body.work.light {
     --ink: #292419;
     --text: #574f42;
     --glass: #fffdf4e0;
@@ -152,7 +121,7 @@
     --strong: #352c20;
     --onStrong: #fff;
   }
-  body.work.light:not([data-terrain='executive'])::after {
+  body.work.light::after {
     background: #ece6dacc;
   }
   /* Use the tinted surfaces without blurring the page again for each card. */
@@ -180,8 +149,7 @@
     content-visibility: auto;
     contain-intrinsic-block-size: auto 187px;
   }
-  .work .topbar .icon,
-  .work .topbar .find {
+  .work .topbar .icon {
     background: var(--glass);
   }
   .brandMark,
@@ -218,15 +186,6 @@
   }
   .light .agenda .marker svg {
     color: color-mix(in srgb, var(--tone) 40%, var(--ink));
-  }
-}
-@media screen and (max-width: 850px) {
-  body[data-terrain='executive']::after {
-    background: linear-gradient(
-      110deg,
-      color-mix(in srgb, var(--wash) 85%, transparent),
-      color-mix(in srgb, var(--wash) 54%, transparent)
-    );
   }
 }
 @media screen and (max-width: 480px) {

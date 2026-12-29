@@ -1,82 +1,145 @@
-// CampusOS pricing belongs to a college. Quotes use integer paise so the
-// same rate is used in the pipeline, reports, trends and payroll targets.
-const quoteStage = (s) => !h && (s === 3 || [5, 9, 4, 10, 11, 6].includes(s))
+// Stage and outcome IDs are stored in browser data. Append new IDs without
+// renumbering any previous meetings, pipeline stages or call outcomes.
+const demoCompleteStage = 12
+const studentRatePaise = 20000
+const studentPriceLabel = () => money(studentRatePaise / 100) + ' + GST'
+const quoteStage = (s) =>
+  !h && [demoCompleteStage, 5, 9, 4, 10, 11, 6].includes(s)
+function validCount(students, rate = studentRatePaise) {
+  return (
+    Number.isSafeInteger(students) &&
+    students > 0 &&
+    Number.isSafeInteger(rate) &&
+    rate > 0 &&
+    Number.isSafeInteger(students * rate)
+  )
+}
 function priced(l) {
   return (
-    !h &&
-    Number.isSafeInteger(l.students) &&
-    l.students > 0 &&
+    quoteStage(l.stage) &&
     Number.isSafeInteger(l.ratePaise) &&
-    l.ratePaise > 0 &&
-    Number.isSafeInteger(l.students * l.ratePaise)
+    (isWonStage(l.stage) || l.ratePaise === studentRatePaise) &&
+    validCount(l.students, l.ratePaise)
   )
 }
 function dealPaise(l) {
-  return priced(l) ? l.students * l.ratePaise : plans[l.plan] * 100
+  if (priced(l)) return l.students * l.ratePaise
+  // Preserve historical sales that were booked using plan values. Open
+  // colleges without a confirmed count do not contribute a plan estimate.
+  return h || isWonStage(l.stage) ? plans[l.plan] * 100 : 0
 }
 const dealValue = (l) => dealPaise(l) / 100
+function dealLabel(l) {
+  const value = dealValue(l)
+  if (!value) return 'Pending'
+  return (
+    money(value) +
+    (priced(l) && l.ratePaise === studentRatePaise ? ' + GST' : '')
+  )
+}
 const studentTotal = (rows) => rows.reduce((n, l) => n + l.students, 0)
 function quoteFields() {
   if (h) return ''
-  return `<fieldset id="quote" hidden disabled>
+  return `<label class="row" id="demoCheck" hidden><input id="demoDone" type="checkbox" disabled>I confirm the demo is complete</label>
+  <fieldset id="quote" hidden disabled>
     <legend>Annual student pricing</legend>
-    <div class="grid">${field('students', 'Students to onboard', '', 'number', 'required step="1" min="1" inputmode="numeric" placeholder="e.g. 500"')}
-    ${field('annualRate', 'Fee per student per year (₹)', '', 'number', 'required step="0.01" min="0.01" inputmode="decimal" placeholder="e.g. 1200"')}</div>
-    <div class="row"><span>Annual deal value</span><output class="push" id="annualValue" aria-live="polite"></output></div>
+    <p class="rate">${studentPriceLabel()} per student per year</p>
+    ${field('students', 'Students to onboard', '', 'number', 'required step="1" min="1" inputmode="numeric" placeholder="e.g. 500"')}
+    <div class="row"><span>Annual amount before GST</span><output class="push" id="annualValue" aria-live="polite"></output></div>
+    <small>GST pending · Tax is excluded from the annual amount.</small>
   </fieldset>`
 }
-function quoteInput() {
-  const f = $('editor').elements
-  const students = f.students.valueAsNumber
-  const rate = f.annualRate.valueAsNumber
-  const ratePaise = Math.round(rate * 100)
-  return { students, ratePaise: rate === ratePaise / 100 ? ratePaise : 0 }
-}
-function showQuote(l, required) {
+function showQuote(l, stage) {
   const group = $('quote')
   if (!group) return
-  const enabled = !!l && !!required
-  group.hidden = group.disabled = !enabled
-  if (!enabled) return
-  const f = $('editor').elements
+  // Saving other details or moving Paid → Closed must not reprice an old sale.
+  const historical =
+    isWonStage(l.stage) && isWonStage(stage) && l.ratePaise !== studentRatePaise
+  const needed = quoteStage(stage) && !historical
+  const skip = needed && stage !== demoCompleteStage && !quoteStage(l.stage)
+  const done = $('demoDone')
+  $('demoCheck').hidden = done.disabled = !skip
+  done.required = skip
+  if (!skip) done.checked = false
+  group.hidden = group.disabled = !needed || (skip && !done.checked)
+  if (group.disabled) return
+  const input = $('editor').elements.students
   if (group.dataset.lead !== String(l.id)) {
-    f.students.value = l.students ?? ''
-    f.annualRate.value = l.ratePaise ? l.ratePaise / 100 : ''
+    input.value = l.students ?? ''
     group.dataset.lead = l.id
   }
-  const quote = quoteInput()
-  $('annualValue').textContent = priced(quote) ? money(dealValue(quote)) : '—'
+  const count = input.valueAsNumber
+  $('annualValue').textContent = validCount(count)
+    ? money((count * studentRatePaise) / 100)
+    : '—'
 }
 function applyQuote(l) {
-  if (h || $('quote').disabled) return true
-  const quote = quoteInput()
-  if (!priced(quote)) {
-    error(
-      'Enter a positive whole student count and a valid annual fee in rupees with up to two decimal places.',
-    )
+  if (h) return true
+  if ($('demoDone').required && !$('demoDone').checked) {
+    error('Confirm that the demo is complete before advancing.')
     return false
   }
-  Object.assign(l, quote)
+  if ($('quote').disabled) return true
+  const count = $('editor').elements.students.valueAsNumber
+  if (!validCount(count)) {
+    error('Enter a positive whole number of students.')
+    return false
+  }
+  l.students = count
+  l.ratePaise = studentRatePaise
   return true
+}
+const canCompleteDemo = (l) =>
+  !h && l?.stage === 3 && l.verified && l.owner >= 0 && inScope(l.owner)
+function completeDemoAction(l) {
+  if (!canCompleteDemo(l)) return ''
+  return action(
+    'circle-check',
+    'Complete demo',
+    'completeDemo(' + l.id + ')',
+    'primary',
+  )
+}
+function completeDemo(id) {
+  const l = db.list[id]
+  if (!canCompleteDemo(l)) return
+  openForm(
+    'Complete demo',
+    `<h3>${esc(l.name)}</h3><p>Confirm the number of students after the demo to save this college’s annual price.</p>` +
+      quoteFields(),
+    () => {
+      if (!applyQuote(l)) return
+      move(l, demoCompleteStage)
+      l.lastTouch = now()
+      commit('Demo completed · ' + dealLabel(l) + ' per year')
+    },
+    'Confirm pricing',
+  )
+  const form = $('editor')
+  form.oninput = () => showQuote(l, demoCompleteStage)
+  form.oninput()
+  form.elements.students.focus({ preventScroll: true })
 }
 function studentBreakdown(l) {
   if (h) return ''
-  return priced(l)
-    ? `<p class="quoteLine">${currencyFormat.format(l.students)} students × ${money(l.ratePaise / 100)} per student per year = <b>${money(dealValue(l))}</b></p>`
-    : '<p>Using the plan price until student pricing is entered.</p>'
+  if (priced(l))
+    return `<p class="quoteLine">${currencyFormat.format(l.students)} ${l.students === 1 ? 'student' : 'students'} × ${money(l.ratePaise / 100)} per year = <b>${money(dealValue(l))}</b>${l.ratePaise === studentRatePaise ? ' · GST pending' : ' · Historical booking'}</p>`
+  if (isWonStage(l.stage))
+    return '<p>Historical booking at the original plan price.</p>'
+  return `<p class="quoteLine">${studentPriceLabel()} per student per year · ${quoteStage(l.stage) ? 'Edit details to confirm the student count.' : 'Confirm the student count after the demo.'}</p>`
 }
 function projections(ls) {
-  return ls.filter((l) => priced(l) && active(l) && quoteStage(l.stage))
+  return ls.filter((l) => priced(l) && active(l))
 }
 function showPricing(won) {
   const rows = won ? trend.accounts.filter(priced) : projections(snapshot())
   openForm(
     won ? 'Booked students · ' + rangeLabels[trendRange] : 'Open annual quotes',
     `<p>${currencyFormat.format(studentTotal(rows))} students · ${money(sum(rows))} a year</p>
-    <p>Only colleges with student pricing are included. ${won ? 'Paid and closed sales count once.' : 'Open quotes stay in the pipeline until Paid or Closed.'}</p>` +
+    <p>Only confirmed student prices are included. GST is pending and excluded from totals. ${won ? 'Paid and closed sales count once.' : 'Open quotes stay in the pipeline until Paid or Closed.'}</p>` +
       (rows.length
         ? table(
-            'College|Employee|Students|Fee / year|Annual value',
+            'College|Employee|Students|Fee / student|Annual value',
             rows
               .map((l) =>
                 tr(
@@ -195,5 +258,5 @@ function fieldSummary(ls) {
     won = trend.accounts.filter(priced)
   const item = (label, value, caption, fn) =>
     `<button class="plain" onclick="${fn}"><small>${label}</small><strong>${value}</strong><small>${caption}</small></button>`
-  return `<section aria-label="Field activity" class="box fieldSummary">${item('Visits today', rows.filter((v) => v.done).length + ' of ' + rows.length, 'Completed', 'visitHistory()')}${h ? '' : item('Students to onboard', currencyFormat.format(studentTotal(open)), open.length + (open.length === 1 ? ' open quote' : ' open quotes'), 'showPricing(false)') + item('Projected annual value', money(sum(open)), 'Open student quotes', 'showPricing(false)') + item('Students booked', currencyFormat.format(studentTotal(won)), rangeLabels[trendRange], 'showPricing(true)')}</section>`
+  return `<section aria-label="Field activity" class="box fieldSummary">${item('Visits today', rows.filter((v) => v.done).length + ' of ' + rows.length, 'Completed', 'visitHistory()')}${h ? '' : item('Students to onboard', currencyFormat.format(studentTotal(open)), open.length + (open.length === 1 ? ' open quote' : ' open quotes'), 'showPricing(false)') + item('Projected annual value', money(sum(open)), 'Before GST · Tax pending', 'showPricing(false)') + item('Students booked', currencyFormat.format(studentTotal(won)), rangeLabels[trendRange], 'showPricing(true)')}</section>`
 }
